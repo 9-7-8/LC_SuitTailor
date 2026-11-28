@@ -6,6 +6,6 @@ BASE="$APPDATA/Thunderstore Mod Manager/DataFolder/LethalCompany/profiles"
 [ $# -eq 0 ] && set -- HomeBase-dev 2026.11.27.01
 while tasklist //FI "IMAGENAME eq Lethal Company.exe" //NH | grep -qi "lethal company"; do sleep 5; done
 for p in "$@"; do
-  mkdir -p "$BASE/$p/BepInEx/plugins/SuitTailor"
-  cp "$DLL" "$BASE/$p/BepInEx/plugins/SuitTailor/" && echo "installed into $p"
+  mkdir -p "$BASE/$p/BepInEx/plugins/9_7_8-SuitTailor"
+  cp "$DLL" "$BASE/$p/BepInEx/plugins/9_7_8-SuitTailor/" && echo "installed into $p"
 done
