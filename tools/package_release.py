@@ -14,7 +14,7 @@ manifest = {
     "name": "SuitTailor",
     "version_number": version,
     "website_url": "https://github.com/9-7-8/LC_SuitTailor",
-    "description": "Design your own suit in a new Suits tab of MoreCompany's cosmetics screen: colours and stripes or checks for every part, saved designs, share codes and 164 presets. Wear it with the Tailored Suit; works in multiplayer.",
+    "description": "Custom suit maker: design your own suits with colours, stripes, textures and glow for every part. 164 preset suits, saved designs and share codes. A Suits tab in MoreCompany cosmetics; works in multiplayer.",
     "dependencies": ["BepInEx-BepInExPack-5.4.2305", "notnotnotswipez-MoreCompany-1.14.0"],
 }
 assert len(manifest["description"]) <= 250, len(manifest["description"])
