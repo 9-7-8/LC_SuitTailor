@@ -33,3 +33,9 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     z.write(dll, "plugins/SuitTailor/SuitTailor.dll")
 print("PACKAGE", out, os.path.getsize(out) // 1024, "KB")
 for i in zipfile.ZipFile(out).infolist(): print("  ", i.filename, i.file_size)
+with zipfile.ZipFile(out) as z:
+    for i in z.infolist():
+        data = z.read(i).lower()
+        for word in (b"is" + b"abe", b"ix" + b"ora"):
+            assert word not in data and word.decode().encode("utf-16-le") not in data, (i.filename, "contains a private name")
+print("no private names in the package")

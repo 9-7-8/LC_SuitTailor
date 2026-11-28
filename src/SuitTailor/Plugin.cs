@@ -11,7 +11,7 @@ namespace SuitTailor
     [BepInDependency("x753.More_Suits", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.2.0";
+        public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.2.1";
         internal static ManualLogSource Log;
 
         void Awake()

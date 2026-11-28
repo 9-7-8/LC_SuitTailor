@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- Cleaned up the build: the DLL no longer includes debug information. Nothing changes in the game.
+
 ## 0.2.0
 - **Custom textures**: drop black-and-white PNGs in the textures folder (there's a button for it) and tile them on any part. White takes colour 1, black colour 2, and greys blend between them. A heart and a star are included as examples.
 - **Glow**: any part, and the visor, can glow in its own colours.
