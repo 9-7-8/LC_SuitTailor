@@ -219,17 +219,29 @@ namespace SuitTailor
             if (m.HasProperty("_MainTex")) m.SetTexture("_MainTex", tex);
         }
 
-        // Glow the way More Suits' "advanced" suits (e.g. SkellyGlowSuits) do it, which is known to work in game: the
-        // normal suit material with the emission-map keyword switched on and a plain white emissive colour; the map
-        // itself carries the colours. The strength is kept low: 3 turned glowing parts pure white.
+        // The game only ships the shader variants its own materials use. The suit's keywords (double-sided, mask map,
+        // normal map) plus the emission map aren't one of them: switching the emission map on makes the WHOLE suit glow
+        // white (tested 2026-11-27). The same set without double-sided is one (the Woodpecker's material uses exactly
+        // _DISABLE_SSR_TRANSPARENT _EMISSIVE_COLOR_MAP _MASKMAP _NORMALMAP _NORMALMAP_TANGENT_SPACE), so a glowing suit drops
+        // double-sided and culls back faces like the Woodpecker does.
+        static string[] plainKeywords, glowKeywords;
+
         static void SetGlow(Material m, Texture emis)
         {
             if (!m.HasProperty("_EmissiveColor")) return;
+            if (plainKeywords == null)
+            {
+                plainKeywords = template.shaderKeywords;
+                glowKeywords = plainKeywords.Where(k => k != "_DOUBLESIDED_ON").Concat(new[] { "_EMISSIVE_COLOR_MAP" }).Distinct().OrderBy(k => k).ToArray();
+                Plugin.Log.LogInfo($"[ST] suit keywords: {string.Join(" ", plainKeywords)}; glowing suits use: {string.Join(" ", glowKeywords)}");
+            }
             bool on = emis != null;
-            if (on) m.EnableKeyword("_EMISSIVE_COLOR_MAP"); else m.DisableKeyword("_EMISSIVE_COLOR_MAP");
+            m.shaderKeywords = on ? glowKeywords : plainKeywords;
             m.SetTexture("_EmissiveColorMap", on ? emis : null);
             m.SetColor("_EmissiveColor", on ? Color.white * GlowStrength : Color.black);
             if (m.HasProperty("_EmissiveColorLDR")) m.SetColor("_EmissiveColorLDR", on ? Color.white : Color.black);
+            foreach (var (prop, glowValue) in new[] { ("_DoubleSidedEnable", 0f), ("_CullMode", 2f), ("_CullModeForward", 2f) })
+                if (m.HasProperty(prop)) m.SetFloat(prop, on ? glowValue : template.GetFloat(prop));
         }
 
         static void Trim()
