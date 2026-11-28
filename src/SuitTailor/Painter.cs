@@ -17,7 +17,7 @@ namespace SuitTailor
         const int Size = 1024;
         const int MaxCached = 16;     // each painted suit is ~5 MB with mipmaps (+1.4 MB if it glows)
         const int EmisSize = 512;     // glow doesn't need full resolution
-        const float GlowStrength = 3f;
+        const float GlowStrength = 1.5f;
         const int Regions = 10;       // see tools/bake_regions.py
 
         /// <summary>A painted suit: its colours, and what glows (null if nothing does).</summary>
@@ -219,20 +219,53 @@ namespace SuitTailor
             if (m.HasProperty("_MainTex")) m.SetTexture("_MainTex", tex);
         }
 
+        // The game only ships the shader variants its own materials use. If our suit material simply switches on
+        // _EMISSIVE_COLOR_MAP, that variant may not exist and the whole suit glows (pure white). So glowing suits copy the
+        // full keyword set of a loaded material that already uses an emission map with the same shader: that variant
+        // is known to exist. If none is loaded yet, nothing glows (and we look again next time).
+        static string[] glowKeywords, plainKeywords;
+        static bool glowWarned;
+
+        static string[] GlowKeywords()
+        {
+            if (glowKeywords != null) return glowKeywords;
+            var shader = template.shader;
+            var want = new HashSet<string>(template.shaderKeywords) { "_EMISSIVE_COLOR_MAP" };
+            Material best = null; int bestScore = int.MinValue;
+            foreach (var m in Resources.FindObjectsOfTypeAll<Material>())
+            {
+                if (m == null || m.shader != shader || !m.IsKeywordEnabled("_EMISSIVE_COLOR_MAP")) continue;
+                var ks = m.shaderKeywords;
+                int score = ks.Count(want.Contains) * 2 - ks.Count(k => !want.Contains(k)) - want.Count(k => !ks.Contains(k));
+                if (score > bestScore) { best = m; bestScore = score; }
+            }
+            if (best == null)
+            {
+                if (!glowWarned) { Plugin.Log.LogWarning("[ST] no glowing material of this shader is loaded yet; glow is off for now"); glowWarned = true; }
+                return null;
+            }
+            glowKeywords = best.shaderKeywords;
+            Plugin.Log.LogInfo($"[ST] glow uses the shader setup of '{best.name}': {string.Join(" ", glowKeywords)} (suit: {string.Join(" ", template.shaderKeywords)})");
+            return glowKeywords;
+        }
+
         static void SetGlow(Material m, Texture emis)
         {
             if (!m.HasProperty("_EmissiveColor")) return;
-            if (emis != null)
+            if (plainKeywords == null) plainKeywords = template.shaderKeywords;
+            var keys = emis != null ? GlowKeywords() : null;
+            if (keys != null)
             {
+                m.shaderKeywords = keys;
                 m.SetTexture("_EmissiveColorMap", emis);
-                m.EnableKeyword("_EMISSIVE_COLOR_MAP");
                 m.SetColor("_EmissiveColor", Color.white * GlowStrength);
                 if (m.HasProperty("_EmissiveColorLDR")) m.SetColor("_EmissiveColorLDR", Color.white);
+                if (m.HasProperty("_EmissiveIntensity")) m.SetFloat("_EmissiveIntensity", GlowStrength);
             }
             else
             {
+                m.shaderKeywords = plainKeywords;
                 m.SetTexture("_EmissiveColorMap", null);
-                m.DisableKeyword("_EMISSIVE_COLOR_MAP");
                 m.SetColor("_EmissiveColor", Color.black);
             }
         }
