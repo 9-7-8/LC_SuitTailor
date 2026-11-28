@@ -117,13 +117,11 @@ namespace SuitTailor
         }
     }
 
-    [HarmonyPatch(typeof(UnlockableSuit), "Start")]
+    /// <summary>Suits are (re)hung on the rack after they spawn or someone buys one: repaint ours.</summary>
+    [HarmonyPatch(typeof(StartOfRound), nameof(StartOfRound.PositionSuitsOnRack))]
     internal static class RackSuitPatch
     {
-        static void Postfix(UnlockableSuit __instance)
-        {
-            if (__instance.syncedSuitID.Value == Suits.SuitIndex) Suits.RefreshRack();
-        }
+        static void Postfix() => Suits.RefreshRack();
     }
 
     [HarmonyPatch(typeof(PlayerControllerB), nameof(PlayerControllerB.SpawnDeadBody))]
