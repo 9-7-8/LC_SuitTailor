@@ -59,7 +59,10 @@ def paint(d):
 
 presets = {p["name"]: p for p in json.load(open(os.path.join(ROOT, "src", "SuitTailor", "Resources", "presets.json")))}
 names = sys.argv[2:] or ["Factory", "Company Yellow", "Rainbow", "Azure Crimson Apricot"]
-designs = {n: presets[n] for n in names}
+designs = {}
+for n in names:
+    if n.endswith(".json"): designs[os.path.splitext(os.path.basename(n))[0]] = json.load(open(n, encoding="utf-8"))
+    else: designs[n] = presets[n]
 if not sys.argv[2:]:
     designs["Test Patterns"] = {"shirt": {"pattern": 3, "a": "#1f4fd1", "b": "#f2f2f2"}, "pants": {"pattern": 5, "a": "#202020", "b": "#e0e0e0"},
                                 "straps": {"pattern": 2, "a": "#ffd400", "b": "#202020"}, "helmet": {"pattern": 1, "a": "#d13a1f", "b": "#f2f2f2"},

@@ -1,6 +1,7 @@
 # Testing Suit Tailor
 
-Nothing has been tested in game yet (2026-11-27). Use the **HomeBase-dev** profile; Suit Tailor is installed there.
+2026-11-27: the user tried it in game (menu, designing, presets, wearing it on the ship) and says it works great; scrolling, arrow keys and the backpack band were fixed after her feedback.
+Still unconfirmed: the **multiplayer** section below (needs a friend with the mod).
 
 ## Main menu (no lobby needed)
 1. Open MoreCompany's cosmetics screen. There are now **Cosmetics** and **Suits** tabs above the list.
