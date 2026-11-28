@@ -20,6 +20,8 @@ namespace SuitTailor
         readonly Dictionary<GameObject, bool> wasActive = new Dictionary<GameObject, bool>();
         readonly SkinnedMeshRenderer[] display;
         RectTransform panel, listContent;
+        ScrollRect scroll;
+        readonly List<Ui.Btn_> rows = new List<Ui.Btn_>();
         Ui.Btn_ tabCos, tabSuits, folderMine, folderPresets, saveBtn, deleteBtn, slotA, slotB, matchBtn;
         Image swatchA, swatchB;
         TMP_InputField nameField;
@@ -85,17 +87,24 @@ namespace SuitTailor
             // left: folders and the list
             folderMine = Ui.Button(Ui.TL("Mine", panel, 10, 10, 82, 30), "My suits", () => ShowFolder(false), 14);
             folderPresets = Ui.Button(Ui.TL("Presets", panel, 98, 10, 82, 30), "Presets", () => ShowFolder(true), 14);
-            var view = Ui.TL("List", panel, 10, 46, 170, 384);
+            var view = Ui.TL("List", panel, 10, 46, 152, 384);
             Ui.Box(view, Ui.Field);
             view.gameObject.AddComponent<RectMask2D>();
-            listContent = Ui.TL("Content", view, 0, 0, 170, 0);
+            listContent = Ui.TL("Content", view, 0, 0, 152, 0);
             var vl = listContent.gameObject.AddComponent<VerticalLayoutGroup>();
             vl.spacing = 2; vl.childControlHeight = false; vl.childControlWidth = true; vl.childForceExpandHeight = false;
             vl.padding = new RectOffset(3, 3, 3, 3);
             listContent.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             var sr = view.gameObject.AddComponent<ScrollRect>();
             sr.content = listContent; sr.viewport = view; sr.horizontal = false; sr.vertical = true;
-            sr.movementType = ScrollRect.MovementType.Clamped; sr.scrollSensitivity = 28;
+            sr.movementType = ScrollRect.MovementType.Clamped;
+            sr.scrollSensitivity = 0;   // the wheel's raw value is ~120 per notch here; WheelStep scrolls by rows instead
+            sr.inertia = false;
+            view.gameObject.AddComponent<WheelStep>().Init(sr, listContent, 28f * 3);
+            panel.gameObject.AddComponent<ArrowKeys>().Step = d => { if (sel >= 0) Select(Mathf.Clamp(sel + d, 0, Folder.Count - 1)); };
+            sr.verticalScrollbar = Ui.Scrollbar(Ui.TL("ListScroll", panel, 164, 46, 16, 384));
+            sr.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
+            scroll = sr;
             Ui.Button(Ui.TL("New", panel, 10, 438, 170, 32), "+ New suit", NewDesign, 15);
 
             // right: name, save, wear, share
@@ -179,6 +188,7 @@ namespace SuitTailor
                 if (i >= 0) want = i;
             }
             RebuildList();
+            scroll.verticalNormalizedPosition = 1f;
             if (Folder.Count > 0) Select(want);
             else { sel = -1; draft = Library.Worn.Clone(); dirty = false; ShowEditor(); Status(presets ? "" : "No saved suits yet: make one with + New suit, or save a copy of a preset."); }
         }
@@ -186,17 +196,39 @@ namespace SuitTailor
         void RebuildList()
         {
             for (int i = listContent.childCount - 1; i >= 0; i--) UnityEngine.Object.Destroy(listContent.GetChild(i).gameObject);
+            rows.Clear();
             var wornKey = Library.Worn.LookKey();
             for (int i = 0; i < Folder.Count; i++)
             {
                 int k = i;
                 var d = Folder[i];
-                var rt = Ui.Rect("Row" + i, listContent, 0, 0, 164, 26);
+                var rt = Ui.Rect("Row" + i, listContent, 0, 0, 146, 26);
                 rt.gameObject.AddComponent<LayoutElement>().preferredHeight = 26;
                 var b = Ui.Button(rt, (d.LookKey() == wornKey && d.Name == Library.Worn.Name ? "• " : "") + d.Name, () => Select(k), 13);
                 b.Label.alignment = TextAlignmentOptions.Left;
                 Ui.SetOn(b, i == sel);
+                rows.Add(b);
             }
+        }
+
+        /// <summary>Highlights the selected row without rebuilding the list (so it doesn't jump).</summary>
+        void Highlight()
+        {
+            for (int i = 0; i < rows.Count; i++) Ui.SetOn(rows[i], i == sel);
+        }
+
+        /// <summary>Scrolls just enough to show the selected row.</summary>
+        void ScrollToSelected()
+        {
+            if (sel < 0 || scroll == null) return;
+            Canvas.ForceUpdateCanvases();
+            float row = 28f, view = ((RectTransform)scroll.viewport).rect.height;
+            float total = Mathf.Max(listContent.rect.height, rows.Count * row + 6);
+            if (total <= view) return;
+            float top = 3 + sel * row, y = listContent.anchoredPosition.y;
+            if (top < y) y = top;
+            else if (top + row > y + view) y = top + row - view;
+            scroll.verticalNormalizedPosition = 1f - Mathf.Clamp01(y / (total - view));
         }
 
         void Select(int i)
@@ -205,7 +237,8 @@ namespace SuitTailor
             sel = i;
             draft = Folder[i].Clone();
             dirty = false;
-            RebuildList();
+            if (rows.Count != Folder.Count) RebuildList(); else Highlight();
+            ScrollToSelected();
             ShowEditor();
             Status("");
         }
@@ -405,6 +438,41 @@ namespace SuitTailor
         }
 
         void Status(string s) => status.text = s;
+    }
+
+    /// <summary>Mouse wheel: a fixed number of rows per notch, whatever size the wheel reports.</summary>
+    internal class WheelStep : MonoBehaviour, UnityEngine.EventSystems.IScrollHandler
+    {
+        ScrollRect sr; RectTransform content; float step;
+        public void Init(ScrollRect s, RectTransform c, float px) { sr = s; content = c; step = px; }
+        public void OnScroll(UnityEngine.EventSystems.PointerEventData e)
+        {
+            if (sr == null || Mathf.Approximately(e.scrollDelta.y, 0)) return;
+            float view = ((RectTransform)sr.viewport).rect.height, total = content.rect.height;
+            if (total <= view) return;
+            var p = content.anchoredPosition;
+            p.y = Mathf.Clamp(p.y - Mathf.Sign(e.scrollDelta.y) * step, 0, total - view);
+            content.anchoredPosition = p;
+        }
+    }
+
+    /// <summary>Up / down arrows step through the list (held: repeats), unless a text box is being typed in.</summary>
+    internal class ArrowKeys : MonoBehaviour
+    {
+        public System.Action<int> Step;
+        float next;
+        void Update()
+        {
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            if (kb == null || Step == null) return;
+            var focus = UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject;
+            if (focus != null && focus.GetComponent<TMP_InputField>() != null && focus.GetComponent<TMP_InputField>().isFocused) return;
+            int d = kb.upArrowKey.isPressed ? -1 : kb.downArrowKey.isPressed ? 1 : 0;
+            if (d == 0) { next = 0; return; }
+            bool first = kb.upArrowKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame;
+            if (first) { Step(d); next = Time.unscaledTime + 0.35f; }
+            else if (Time.unscaledTime >= next) { Step(d); next = Time.unscaledTime + 0.07f; }
+        }
     }
 
     [HarmonyPatch(typeof(CosmeticRegistry), nameof(CosmeticRegistry.SpawnCosmeticGUI))]
