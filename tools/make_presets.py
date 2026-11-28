@@ -1,7 +1,7 @@
 """python -I tools/make_presets.py
 Turns Company R&D's 164 robot colour palettes into Suit Tailor presets (src/SuitTailor/Resources/presets.json).
 
-Mapping (Isabel, 2026-11-27): panels -> shirt and pants, metal -> helmet, trim -> straps,
+Mapping (the user, 2026-11-27): panels -> shirt and pants, metal -> helmet, trim -> straps,
 visor -> trim colour but translucent, backpack -> a mix of metal and trim (tanks metal, bands trim),
 gloves and boots -> trim (2026-11-27, later the same day). The mask's air filters follow the straps (trim).
 
