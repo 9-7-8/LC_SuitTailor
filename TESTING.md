@@ -3,6 +3,14 @@
 2026-11-27: the user tried it in game (menu, designing, presets, wearing it on the ship) and says it works great; scrolling, arrow keys and the backpack band were fixed after her feedback.
 Still unconfirmed: the **multiplayer** section below (needs a friend with the mod).
 
+## New in 0.2.0 (untested in game)
+1. Main menu cosmetics screen: the Cosmetics / Suits tabs are visible (they were cropped off before).
+2. Picking a suit wears it (the list marks it with •); no Wear button.
+3. Random under the hex box gives a random colour.
+4. Pattern dropdown: stripes, checks, and Texture: heart / star; Size slider changes tile size; Textures folder button opens the folder.
+5. Glow slider on any part and the visor: does it glow in the dark (ship lights off / inside)?
+6. Gloves & boots tab; tank bands vs tanks on Backpack; mask filters follow the straps colour.
+
 ## Main menu (no lobby needed)
 1. Open MoreCompany's cosmetics screen. There are now **Cosmetics** and **Suits** tabs above the list.
 2. **Suits** tab: the list shows *My suits* (empty at first) and *Presets* (164).
