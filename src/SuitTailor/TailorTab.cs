@@ -162,7 +162,8 @@ namespace SuitTailor
             {
                 foreach (var go in cosmeticsBits) if (wasActive.TryGetValue(go, out var a)) go.SetActive(a);
                 panel.gameObject.SetActive(false);
-                Painter.Request(Library.Worn, ShowOnModel);
+                // keep showing the suit last picked in the Suits tab; before that, the one being worn
+                if (draft != null) Painter.Preview(draft, ShowOnModel); else Painter.Request(Library.Worn, ShowOnModel);
             }
             Ui.SetOn(tabCos, !on); Ui.SetOn(tabSuits, on);
         }
