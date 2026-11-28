@@ -39,8 +39,6 @@ Start from **164 ready-made suit colour schemes**, kept in their own Presets fol
 - Players without the mod see the Tailored Suit as the plain orange suit.
 - Custom textures are shared by name: friends need the same PNG in their textures folder to see it.
 
-![MoreCompany cosmetics with the new Suits tab](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/cosmetics-tab.jpg)
-
 ## Compatibility
 
 - **Needs MoreCompany**: the suit maker lives in its cosmetics screen, next to your hats and cosmetics.
@@ -50,3 +48,5 @@ Start from **164 ready-made suit colour schemes**, kept in their own Presets fol
 ## Source and feedback
 
 Source code and issues: https://github.com/9-7-8/LC_SuitTailor
+
+![MoreCompany cosmetics with the new Suits tab](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/cosmetics-tab.jpg)
