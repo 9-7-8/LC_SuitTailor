@@ -121,6 +121,21 @@ namespace SuitTailor
             return s;
         }
 
+        public static Scrollbar Scrollbar(RectTransform rt)
+        {
+            Box(rt, Field);
+            var area = Rect("Sliding Area", rt, 0, 0, 0, 0);
+            area.anchorMin = Vector2.zero; area.anchorMax = Vector2.one; area.sizeDelta = new Vector2(-4, -4);
+            var handle = Rect("Handle", area, 0, 0, 0, 0);
+            handle.anchorMin = Vector2.zero; handle.anchorMax = Vector2.one; handle.sizeDelta = Vector2.zero;
+            var img = Box(handle, BtnOn);
+            var sb = rt.gameObject.AddComponent<Scrollbar>();
+            sb.handleRect = handle; sb.targetGraphic = img;
+            sb.direction = UnityEngine.UI.Scrollbar.Direction.BottomToTop;
+            var cb = sb.colors; cb.highlightedColor = new Color(1.25f, 1.25f, 1.25f); cb.colorMultiplier = 1.3f; sb.colors = cb;
+            return sb;
+        }
+
         public static void SetOn(Btn_ b, bool on)
         {
             b.Image.color = on ? BtnOn : Btn;
