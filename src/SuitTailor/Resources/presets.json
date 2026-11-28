@@ -1,0 +1,5086 @@
+[
+ {
+  "name": "Factory",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#824b0d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#824b0d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#824b0d",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#824b0d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#824b0d"
+  },
+  "visor": "#824b0d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Company Yellow",
+  "shirt": {
+   "pattern": 0,
+   "a": "#2b2b2e",
+   "b": "#f2c200"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#2b2b2e",
+   "b": "#f2c200"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f2c200",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#f2c200"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#f2c200"
+  },
+  "visor": "#f2c200",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Mint Condition",
+  "shirt": {
+   "pattern": 0,
+   "a": "#7fc8a9",
+   "b": "#f3ead3"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#7fc8a9",
+   "b": "#f3ead3"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f3ead3",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#f3ead3"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#f3ead3"
+  },
+  "visor": "#f3ead3",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Rust Bucket",
+  "shirt": {
+   "pattern": 0,
+   "a": "#5a3a26",
+   "b": "#b5502a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#5a3a26",
+   "b": "#b5502a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#b5502a",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#b5502a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#b5502a"
+  },
+  "visor": "#b5502a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Bubblegum",
+  "shirt": {
+   "pattern": 0,
+   "a": "#f08cb6",
+   "b": "#fafafa"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#f08cb6",
+   "b": "#fafafa"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#fafafa",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#fafafa"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#fafafa"
+  },
+  "visor": "#fafafa",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Ghost",
+  "shirt": {
+   "pattern": 0,
+   "a": "#e6e8ea",
+   "b": "#9cc8e8"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#e6e8ea",
+   "b": "#9cc8e8"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#9cc8e8",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#9cc8e8"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#9cc8e8"
+  },
+  "visor": "#9cc8e8",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Midnight",
+  "shirt": {
+   "pattern": 0,
+   "a": "#141418",
+   "b": "#9b4dff"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#141418",
+   "b": "#9b4dff"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#9b4dff",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#9b4dff"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#9b4dff"
+  },
+  "visor": "#9b4dff",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Coral Reef",
+  "shirt": {
+   "pattern": 0,
+   "a": "#1f7a7a",
+   "b": "#ff7f66"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#1f7a7a",
+   "b": "#ff7f66"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ff7f66",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#ff7f66"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#ff7f66"
+  },
+  "visor": "#ff7f66",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Forest Ranger",
+  "shirt": {
+   "pattern": 0,
+   "a": "#4b5a2a",
+   "b": "#c8b07a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#4b5a2a",
+   "b": "#c8b07a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#c8b07a",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#c8b07a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#c8b07a"
+  },
+  "visor": "#c8b07a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Fire Engine",
+  "shirt": {
+   "pattern": 0,
+   "a": "#b01e1e",
+   "b": "#e8e8e8"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#b01e1e",
+   "b": "#e8e8e8"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#e8e8e8",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#e8e8e8"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#e8e8e8"
+  },
+  "visor": "#e8e8e8",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Lavender Haze",
+  "shirt": {
+   "pattern": 0,
+   "a": "#9e8cc8",
+   "b": "#e0b040"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#9e8cc8",
+   "b": "#e0b040"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#e0b040",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#e0b040"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#e0b040"
+  },
+  "visor": "#e0b040",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Frog",
+  "shirt": {
+   "pattern": 0,
+   "a": "#3f8f3a",
+   "b": "#f0d84a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#3f8f3a",
+   "b": "#f0d84a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f0d84a",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#f0d84a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#f0d84a"
+  },
+  "visor": "#f0d84a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Blueprint",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#2f7fe0"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#2f7fe0"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#2f7fe0",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#2f7fe0"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#2f7fe0"
+  },
+  "visor": "#2f7fe0",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Strawberry",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#f27ab0"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#f27ab0"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f27ab0",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#f27ab0"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#f27ab0"
+  },
+  "visor": "#f27ab0",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Cherry",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#d0242a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#d0242a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#d0242a",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#d0242a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#d0242a"
+  },
+  "visor": "#d0242a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Lime",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#8fd13a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#8fd13a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#8fd13a",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#8fd13a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#8fd13a"
+  },
+  "visor": "#8fd13a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Violet",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#8a4fe0"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#8a4fe0"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#8a4fe0",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#8a4fe0"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#8a4fe0"
+  },
+  "visor": "#8a4fe0",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Gilded",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#824b0d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#824b0d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#824b0d",
+   "b": "#e8b84a"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#e8b84a",
+   "b": "#824b0d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#e8b84a",
+   "b": "#824b0d"
+  },
+  "visor": "#824b0d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Gunmetal",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#824b0d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#824b0d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#824b0d",
+   "b": "#2a2a2e"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#2a2a2e",
+   "b": "#824b0d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#2a2a2e",
+   "b": "#824b0d"
+  },
+  "visor": "#824b0d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Porcelain",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#824b0d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#824b0d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#824b0d",
+   "b": "#f2f0ea"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#f2f0ea",
+   "b": "#824b0d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#f2f0ea",
+   "b": "#824b0d"
+  },
+  "visor": "#824b0d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Copper",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#824b0d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#824b0d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#824b0d",
+   "b": "#c8744a"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#c8744a",
+   "b": "#824b0d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#c8744a",
+   "b": "#824b0d"
+  },
+  "visor": "#824b0d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Chrome",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#824b0d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0f1626",
+   "b": "#824b0d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#824b0d",
+   "b": "#dfe4ea"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#dfe4ea",
+   "b": "#824b0d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#dfe4ea",
+   "b": "#824b0d"
+  },
+  "visor": "#824b0d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Rainbow",
+  "shirt": {
+   "pattern": 0,
+   "a": "#101113",
+   "b": "#824b0d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#101113",
+   "b": "#824b0d"
+  },
+  "straps": {
+   "pattern": 7,
+   "a": "#824b0d",
+   "b": "#424243"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#424243",
+   "b": "#824b0d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#424243",
+   "b": "#824b0d"
+  },
+  "visor": "#824b0d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Red White",
+  "shirt": {
+   "pattern": 0,
+   "a": "#c0c2cd",
+   "b": "#b9161a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#c0c2cd",
+   "b": "#b9161a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#b9161a",
+   "b": "#797073"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#797073",
+   "b": "#b9161a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#797073",
+   "b": "#b9161a"
+  },
+  "visor": "#b9161a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Blue Pink",
+  "shirt": {
+   "pattern": 0,
+   "a": "#32396f",
+   "b": "#ca9cbc"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#32396f",
+   "b": "#ca9cbc"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ca9cbc",
+   "b": "#9e6795"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#9e6795",
+   "b": "#ca9cbc"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#9e6795",
+   "b": "#ca9cbc"
+  },
+  "visor": "#ca9cbc",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Blue Pink Green",
+  "shirt": {
+   "pattern": 0,
+   "a": "#dab6da",
+   "b": "#3b9fe8"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#dab6da",
+   "b": "#3b9fe8"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#3b9fe8",
+   "b": "#c6d286"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#c6d286",
+   "b": "#3b9fe8"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#c6d286",
+   "b": "#3b9fe8"
+  },
+  "visor": "#3b9fe8",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Green Grey",
+  "shirt": {
+   "pattern": 0,
+   "a": "#3b3b3e",
+   "b": "#c6e32a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#3b3b3e",
+   "b": "#c6e32a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#c6e32a",
+   "b": "#8b8d92"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#8b8d92",
+   "b": "#c6e32a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#8b8d92",
+   "b": "#c6e32a"
+  },
+  "visor": "#c6e32a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Green Grey Blue",
+  "shirt": {
+   "pattern": 0,
+   "a": "#5a5e63",
+   "b": "#53b4b5"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#5a5e63",
+   "b": "#53b4b5"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#53b4b5",
+   "b": "#7d9e3a"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#7d9e3a",
+   "b": "#53b4b5"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#7d9e3a",
+   "b": "#53b4b5"
+  },
+  "visor": "#53b4b5",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Blue Green 1",
+  "shirt": {
+   "pattern": 0,
+   "a": "#a6d046",
+   "b": "#2fc8b5"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#a6d046",
+   "b": "#2fc8b5"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#2fc8b5",
+   "b": "#c7f3e3"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#c7f3e3",
+   "b": "#2fc8b5"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#c7f3e3",
+   "b": "#2fc8b5"
+  },
+  "visor": "#2fc8b5",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Green Purple White",
+  "shirt": {
+   "pattern": 0,
+   "a": "#6c8012",
+   "b": "#ccd73e"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#6c8012",
+   "b": "#ccd73e"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ccd73e",
+   "b": "#fefded"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#fefded",
+   "b": "#ccd73e"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#fefded",
+   "b": "#ccd73e"
+  },
+  "visor": "#ccd73e",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Blue Pink White 1",
+  "shirt": {
+   "pattern": 0,
+   "a": "#91caf8",
+   "b": "#f26abc"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#91caf8",
+   "b": "#f26abc"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f26abc",
+   "b": "#ededf5"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ededf5",
+   "b": "#f26abc"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ededf5",
+   "b": "#f26abc"
+  },
+  "visor": "#f26abc",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Pink Green Blue",
+  "shirt": {
+   "pattern": 0,
+   "a": "#cbd43c",
+   "b": "#ee55a5"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#cbd43c",
+   "b": "#ee55a5"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ee55a5",
+   "b": "#fefefd"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#fefefd",
+   "b": "#ee55a5"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#fefefd",
+   "b": "#ee55a5"
+  },
+  "visor": "#ee55a5",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Fruit",
+  "shirt": {
+   "pattern": 0,
+   "a": "#991e5a",
+   "b": "#db1374"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#991e5a",
+   "b": "#db1374"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#db1374",
+   "b": "#efc0da"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#efc0da",
+   "b": "#db1374"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#efc0da",
+   "b": "#db1374"
+  },
+  "visor": "#db1374",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "2026",
+  "shirt": {
+   "pattern": 0,
+   "a": "#000180",
+   "b": "#006ee9"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#000180",
+   "b": "#006ee9"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#006ee9",
+   "b": "#d0ffa3"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#d0ffa3",
+   "b": "#006ee9"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#d0ffa3",
+   "b": "#006ee9"
+  },
+  "visor": "#006ee9",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Petal Bubblegum Tech",
+  "shirt": {
+   "pattern": 0,
+   "a": "#fd5ebb",
+   "b": "#1c61c6"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#fd5ebb",
+   "b": "#1c61c6"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#1c61c6",
+   "b": "#ffdef9"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ffdef9",
+   "b": "#1c61c6"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ffdef9",
+   "b": "#1c61c6"
+  },
+  "visor": "#1c61c6",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Shimery Orchid",
+  "shirt": {
+   "pattern": 0,
+   "a": "#a051a8",
+   "b": "#f9d877"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#a051a8",
+   "b": "#f9d877"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f9d877",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#f9d877"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#f9d877"
+  },
+  "visor": "#f9d877",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Fuchsia Lime",
+  "shirt": {
+   "pattern": 0,
+   "a": "#dbe586",
+   "b": "#db1374"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#dbe586",
+   "b": "#db1374"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#db1374",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#db1374"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#db1374"
+  },
+  "visor": "#db1374",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Teal Cotton Candy",
+  "shirt": {
+   "pattern": 0,
+   "a": "#8f3985",
+   "b": "#07beb8"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#8f3985",
+   "b": "#07beb8"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#07beb8",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#07beb8"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#07beb8"
+  },
+  "visor": "#07beb8",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Deep Lilac Tea Green",
+  "shirt": {
+   "pattern": 0,
+   "a": "#d0f0c0",
+   "b": "#9955bb"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#d0f0c0",
+   "b": "#9955bb"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#9955bb",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#9955bb"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#9955bb"
+  },
+  "visor": "#9955bb",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Lavanda Amarillo",
+  "shirt": {
+   "pattern": 0,
+   "a": "#a4b5ff",
+   "b": "#ffeb97"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#a4b5ff",
+   "b": "#ffeb97"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ffeb97",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#ffeb97"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#ffeb97"
+  },
+  "visor": "#ffeb97",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Icy Blue Berry Red",
+  "shirt": {
+   "pattern": 0,
+   "a": "#b3e5fc",
+   "b": "#c1121f"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#b3e5fc",
+   "b": "#c1121f"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#c1121f",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#c1121f"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#c1121f"
+  },
+  "visor": "#c1121f",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Pink Petals Soothing Green",
+  "shirt": {
+   "pattern": 0,
+   "a": "#a7cc68",
+   "b": "#ef7f99"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#a7cc68",
+   "b": "#ef7f99"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ef7f99",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#ef7f99"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#ef7f99"
+  },
+  "visor": "#ef7f99",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Cobalt Citron",
+  "shirt": {
+   "pattern": 0,
+   "a": "#f4f197",
+   "b": "#363995"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#f4f197",
+   "b": "#363995"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#363995",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#363995"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#363995"
+  },
+  "visor": "#363995",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Ball Blue Neon Yellow",
+  "shirt": {
+   "pattern": 0,
+   "a": "#3da9d8",
+   "b": "#f1ff0a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#3da9d8",
+   "b": "#f1ff0a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f1ff0a",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#f1ff0a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#f1ff0a"
+  },
+  "visor": "#f1ff0a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Bright Yellow Royal Blue",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0035ad",
+   "b": "#f4e11b"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0035ad",
+   "b": "#f4e11b"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f4e11b",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#f4e11b"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#f4e11b"
+  },
+  "visor": "#f4e11b",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Teal Beige",
+  "shirt": {
+   "pattern": 0,
+   "a": "#f5f5dc",
+   "b": "#008080"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#f5f5dc",
+   "b": "#008080"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#008080",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#008080"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#008080"
+  },
+  "visor": "#008080",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Baby Blue Sunset Orange",
+  "shirt": {
+   "pattern": 0,
+   "a": "#a4e1ff",
+   "b": "#ff9460"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#a4e1ff",
+   "b": "#ff9460"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ff9460",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#ff9460"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#ff9460"
+  },
+  "visor": "#ff9460",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Red Crayola Gunmetal",
+  "shirt": {
+   "pattern": 0,
+   "a": "#002a32",
+   "b": "#ed254e"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#002a32",
+   "b": "#ed254e"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ed254e",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#ed254e"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#ed254e"
+  },
+  "visor": "#ed254e",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Darkred Blackolive Platinum",
+  "shirt": {
+   "pattern": 0,
+   "a": "#25291c",
+   "b": "#8c0007"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#25291c",
+   "b": "#8c0007"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#8c0007",
+   "b": "#e6e1de"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#e6e1de",
+   "b": "#8c0007"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#e6e1de",
+   "b": "#8c0007"
+  },
+  "visor": "#8c0007",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Acidgreen Darkpurple",
+  "shirt": {
+   "pattern": 0,
+   "a": "#35142d",
+   "b": "#9eff1f"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#35142d",
+   "b": "#9eff1f"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#9eff1f",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#9eff1f"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#9eff1f"
+  },
+  "visor": "#9eff1f",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Greys Pink",
+  "shirt": {
+   "pattern": 0,
+   "a": "#494949",
+   "b": "#e9165d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#494949",
+   "b": "#e9165d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#e9165d",
+   "b": "#363636"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#363636",
+   "b": "#e9165d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#363636",
+   "b": "#e9165d"
+  },
+  "visor": "#e9165d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Cotton Cherry Maroon Noir",
+  "shirt": {
+   "pattern": 0,
+   "a": "#630000",
+   "b": "#810100"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#630000",
+   "b": "#810100"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#810100",
+   "b": "#edebdd"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#edebdd",
+   "b": "#810100"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#edebdd",
+   "b": "#810100"
+  },
+  "visor": "#810100",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Blue Green Lightblue Darkblue",
+  "shirt": {
+   "pattern": 0,
+   "a": "#c3f84a",
+   "b": "#136cfc"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#c3f84a",
+   "b": "#136cfc"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#136cfc",
+   "b": "#e8f4fc"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#e8f4fc",
+   "b": "#136cfc"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#e8f4fc",
+   "b": "#136cfc"
+  },
+  "visor": "#136cfc",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Neon Venom Graphite",
+  "shirt": {
+   "pattern": 0,
+   "a": "#1a1a1a",
+   "b": "#39ff14"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#1a1a1a",
+   "b": "#39ff14"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#39ff14",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#39ff14"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#39ff14"
+  },
+  "visor": "#39ff14",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Black Violet White Lime",
+  "shirt": {
+   "pattern": 0,
+   "a": "#7e3bed",
+   "b": "#c6ff34"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#7e3bed",
+   "b": "#c6ff34"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#c6ff34",
+   "b": "#000000"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#000000",
+   "b": "#c6ff34"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#000000",
+   "b": "#c6ff34"
+  },
+  "visor": "#c6ff34",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Lemon Bloom",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ffd1d5",
+   "b": "#faffc7"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ffd1d5",
+   "b": "#faffc7"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#faffc7",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#faffc7"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#faffc7"
+  },
+  "visor": "#faffc7",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Alien Gross Frutiger Blue",
+  "shirt": {
+   "pattern": 0,
+   "a": "#a6ea3b",
+   "b": "#0088e8"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#a6ea3b",
+   "b": "#0088e8"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#0088e8",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#0088e8"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#0088e8"
+  },
+  "visor": "#0088e8",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Ghost White Aureolin",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0805f1",
+   "b": "#eef105"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0805f1",
+   "b": "#eef105"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#eef105",
+   "b": "#f8f8ff"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#f8f8ff",
+   "b": "#eef105"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#f8f8ff",
+   "b": "#eef105"
+  },
+  "visor": "#eef105",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "White Orange Scarlet",
+  "shirt": {
+   "pattern": 0,
+   "a": "#261a66",
+   "b": "#ef5f18"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#261a66",
+   "b": "#ef5f18"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ef5f18",
+   "b": "#ffffff"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ffffff",
+   "b": "#ef5f18"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ffffff",
+   "b": "#ef5f18"
+  },
+  "visor": "#ef5f18",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Orangered Lime Black",
+  "shirt": {
+   "pattern": 0,
+   "a": "#c4ff41",
+   "b": "#ff4f2a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#c4ff41",
+   "b": "#ff4f2a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ff4f2a",
+   "b": "#ffffff"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ffffff",
+   "b": "#ff4f2a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ffffff",
+   "b": "#ff4f2a"
+  },
+  "visor": "#ff4f2a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Court Green Purple",
+  "shirt": {
+   "pattern": 0,
+   "a": "#347048",
+   "b": "#b9cf32"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#347048",
+   "b": "#b9cf32"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#b9cf32",
+   "b": "#ebe1d8"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ebe1d8",
+   "b": "#b9cf32"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ebe1d8",
+   "b": "#b9cf32"
+  },
+  "visor": "#b9cf32",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Teal Red Cream",
+  "shirt": {
+   "pattern": 0,
+   "a": "#146466",
+   "b": "#c92f1c"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#146466",
+   "b": "#c92f1c"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#c92f1c",
+   "b": "#e2e2c4"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#e2e2c4",
+   "b": "#c92f1c"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#e2e2c4",
+   "b": "#c92f1c"
+  },
+  "visor": "#c92f1c",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Pantone Spinach Placid Merlot",
+  "shirt": {
+   "pattern": 0,
+   "a": "#99b1d4",
+   "b": "#6b1c2d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#99b1d4",
+   "b": "#6b1c2d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#6b1c2d",
+   "b": "#6b7052"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#6b7052",
+   "b": "#6b1c2d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#6b7052",
+   "b": "#6b1c2d"
+  },
+  "visor": "#6b1c2d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Pantone Whispy Blood Butter",
+  "shirt": {
+   "pattern": 0,
+   "a": "#b1c5de",
+   "b": "#6d1012"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#b1c5de",
+   "b": "#6d1012"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#6d1012",
+   "b": "#eedbc8"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#eedbc8",
+   "b": "#6d1012"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#eedbc8",
+   "b": "#6d1012"
+  },
+  "visor": "#6d1012",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Fig Green Apricot",
+  "shirt": {
+   "pattern": 0,
+   "a": "#6a6f54",
+   "b": "#c0848a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#6a6f54",
+   "b": "#c0848a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#c0848a",
+   "b": "#d7d7c7"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#d7d7c7",
+   "b": "#c0848a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#d7d7c7",
+   "b": "#c0848a"
+  },
+  "visor": "#c0848a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Night Sky Foxglove",
+  "shirt": {
+   "pattern": 0,
+   "a": "#2a2a35",
+   "b": "#b98391"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#2a2a35",
+   "b": "#b98391"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#b98391",
+   "b": "#e2e2da"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#e2e2da",
+   "b": "#b98391"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#e2e2da",
+   "b": "#b98391"
+  },
+  "visor": "#b98391",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Muted Monarch",
+  "shirt": {
+   "pattern": 0,
+   "a": "#3a230a",
+   "b": "#a4530c"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#3a230a",
+   "b": "#a4530c"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#a4530c",
+   "b": "#8da28c"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#8da28c",
+   "b": "#a4530c"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#8da28c",
+   "b": "#a4530c"
+  },
+  "visor": "#a4530c",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Roycroft Siberian Coco",
+  "shirt": {
+   "pattern": 0,
+   "a": "#505e57",
+   "b": "#e4557e"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#505e57",
+   "b": "#e4557e"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#e4557e",
+   "b": "#828e84"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#828e84",
+   "b": "#e4557e"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#828e84",
+   "b": "#e4557e"
+  },
+  "visor": "#e4557e",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Rosa Granny Crimson",
+  "shirt": {
+   "pattern": 0,
+   "a": "#d5e491",
+   "b": "#a2051d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#d5e491",
+   "b": "#a2051d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#a2051d",
+   "b": "#e2c6cb"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#e2c6cb",
+   "b": "#a2051d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#e2c6cb",
+   "b": "#a2051d"
+  },
+  "visor": "#a2051d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Snake Scales",
+  "shirt": {
+   "pattern": 0,
+   "a": "#d75c78",
+   "b": "#f2d574"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#d75c78",
+   "b": "#f2d574"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f2d574",
+   "b": "#a29f4e"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#a29f4e",
+   "b": "#f2d574"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#a29f4e",
+   "b": "#f2d574"
+  },
+  "visor": "#f2d574",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Pantone Aquatic Sunshine",
+  "shirt": {
+   "pattern": 0,
+   "a": "#b3d4cd",
+   "b": "#f7df87"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#b3d4cd",
+   "b": "#f7df87"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f7df87",
+   "b": "#444248"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#444248",
+   "b": "#f7df87"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#444248",
+   "b": "#f7df87"
+  },
+  "visor": "#f7df87",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Pantone Beach Coral Lemonade",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ead377",
+   "b": "#f67e66"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ead377",
+   "b": "#f67e66"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f67e66",
+   "b": "#93ccc1"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#93ccc1",
+   "b": "#f67e66"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#93ccc1",
+   "b": "#f67e66"
+  },
+  "visor": "#f67e66",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Lime Cream Orange",
+  "shirt": {
+   "pattern": 0,
+   "a": "#d3d405",
+   "b": "#ff7300"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#d3d405",
+   "b": "#ff7300"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ff7300",
+   "b": "#f4ecdc"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#f4ecdc",
+   "b": "#ff7300"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#f4ecdc",
+   "b": "#ff7300"
+  },
+  "visor": "#ff7300",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Candy",
+  "shirt": {
+   "pattern": 0,
+   "a": "#c52b7f",
+   "b": "#f5c95b"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#c52b7f",
+   "b": "#f5c95b"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f5c95b",
+   "b": "#8b5fb9"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#8b5fb9",
+   "b": "#f5c95b"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#8b5fb9",
+   "b": "#f5c95b"
+  },
+  "visor": "#f5c95b",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Orchid Plum Ochre Tansy Burnt",
+  "shirt": {
+   "pattern": 0,
+   "a": "#d98e04",
+   "b": "#f2b705"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#d98e04",
+   "b": "#f2b705"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f2b705",
+   "b": "#d2a3d9"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#d2a3d9",
+   "b": "#f2b705"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#d2a3d9",
+   "b": "#f2b705"
+  },
+  "visor": "#f2b705",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Satin Byzantium Wisteria",
+  "shirt": {
+   "pattern": 0,
+   "a": "#6d2d55",
+   "b": "#c49e1c"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#6d2d55",
+   "b": "#c49e1c"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#c49e1c",
+   "b": "#b7add5"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#b7add5",
+   "b": "#c49e1c"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#b7add5",
+   "b": "#c49e1c"
+  },
+  "visor": "#c49e1c",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Cafe Concept",
+  "shirt": {
+   "pattern": 0,
+   "a": "#895737",
+   "b": "#c8cb5d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#895737",
+   "b": "#c8cb5d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#c8cb5d",
+   "b": "#439775"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#439775",
+   "b": "#c8cb5d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#439775",
+   "b": "#c8cb5d"
+  },
+  "visor": "#c8cb5d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Clustr Studio",
+  "shirt": {
+   "pattern": 0,
+   "a": "#022e21",
+   "b": "#cdfc8a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#022e21",
+   "b": "#cdfc8a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#cdfc8a",
+   "b": "#d2cbfe"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#d2cbfe",
+   "b": "#cdfc8a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#d2cbfe",
+   "b": "#cdfc8a"
+  },
+  "visor": "#cdfc8a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Tech Noir",
+  "shirt": {
+   "pattern": 0,
+   "a": "#374151",
+   "b": "#dc2626"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#374151",
+   "b": "#dc2626"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#dc2626",
+   "b": "#111111"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#111111",
+   "b": "#dc2626"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#111111",
+   "b": "#dc2626"
+  },
+  "visor": "#dc2626",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Cyber Punch",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ffd000",
+   "b": "#ff0022"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ffd000",
+   "b": "#ff0022"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ff0022",
+   "b": "#121212"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#121212",
+   "b": "#ff0022"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#121212",
+   "b": "#ff0022"
+  },
+  "visor": "#ff0022",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Preto Branco Cinza Laranja",
+  "shirt": {
+   "pattern": 0,
+   "a": "#b92717",
+   "b": "#dd6211"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#b92717",
+   "b": "#dd6211"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#dd6211",
+   "b": "#ffffff"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ffffff",
+   "b": "#dd6211"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ffffff",
+   "b": "#dd6211"
+  },
+  "visor": "#dd6211",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Modern Contrast",
+  "shirt": {
+   "pattern": 0,
+   "a": "#369fac",
+   "b": "#d74339"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#369fac",
+   "b": "#d74339"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#d74339",
+   "b": "#f6f6ee"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#f6f6ee",
+   "b": "#d74339"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#f6f6ee",
+   "b": "#d74339"
+  },
+  "visor": "#d74339",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Black Crimson White Steel",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ffffff",
+   "b": "#e61e32"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ffffff",
+   "b": "#e61e32"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#e61e32",
+   "b": "#000000"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#000000",
+   "b": "#e61e32"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#000000",
+   "b": "#e61e32"
+  },
+  "visor": "#e61e32",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Black Burgundy White",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ffffff",
+   "b": "#6d001a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ffffff",
+   "b": "#6d001a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#6d001a",
+   "b": "#000000"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#000000",
+   "b": "#6d001a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#000000",
+   "b": "#6d001a"
+  },
+  "visor": "#6d001a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Combination",
+  "shirt": {
+   "pattern": 0,
+   "a": "#293854",
+   "b": "#4176fc"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#293854",
+   "b": "#4176fc"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#4176fc",
+   "b": "#fdfff7"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#fdfff7",
+   "b": "#4176fc"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#fdfff7",
+   "b": "#4176fc"
+  },
+  "visor": "#4176fc",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Black Vibe Purple White",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ffffff",
+   "b": "#ac58e9"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ffffff",
+   "b": "#ac58e9"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ac58e9",
+   "b": "#000000"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#000000",
+   "b": "#ac58e9"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#000000",
+   "b": "#ac58e9"
+  },
+  "visor": "#ac58e9",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Bordo Green Cream",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0f3d3a",
+   "b": "#6c151e"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0f3d3a",
+   "b": "#6c151e"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#6c151e",
+   "b": "#f5dabf"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#f5dabf",
+   "b": "#6c151e"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#f5dabf",
+   "b": "#6c151e"
+  },
+  "visor": "#6c151e",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Gold Color Palettes",
+  "shirt": {
+   "pattern": 0,
+   "a": "#5d0018",
+   "b": "#d29f22"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#5d0018",
+   "b": "#d29f22"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#d29f22",
+   "b": "#252628"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#252628",
+   "b": "#d29f22"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#252628",
+   "b": "#d29f22"
+  },
+  "visor": "#d29f22",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Dmc Navy Grape Red",
+  "shirt": {
+   "pattern": 0,
+   "a": "#00d0d7",
+   "b": "#dd0027"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#00d0d7",
+   "b": "#dd0027"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#dd0027",
+   "b": "#78e8c5"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#78e8c5",
+   "b": "#dd0027"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#78e8c5",
+   "b": "#dd0027"
+  },
+  "visor": "#dd0027",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Sophisticated Lemon Ivory Charcoal",
+  "shirt": {
+   "pattern": 0,
+   "a": "#525b66",
+   "b": "#ffdd57"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#525b66",
+   "b": "#ffdd57"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ffdd57",
+   "b": "#fffff7"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#fffff7",
+   "b": "#ffdd57"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#fffff7",
+   "b": "#ffdd57"
+  },
+  "visor": "#ffdd57",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Skee Ball",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ff00c8",
+   "b": "#00e5ff"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ff00c8",
+   "b": "#00e5ff"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#00e5ff",
+   "b": "#ff7ae8"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ff7ae8",
+   "b": "#00e5ff"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ff7ae8",
+   "b": "#00e5ff"
+  },
+  "visor": "#00e5ff",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Insert 25c",
+  "shirt": {
+   "pattern": 0,
+   "a": "#3b2d2a",
+   "b": "#6b4d48"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#3b2d2a",
+   "b": "#6b4d48"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#6b4d48",
+   "b": "#b8aca9"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#b8aca9",
+   "b": "#6b4d48"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#b8aca9",
+   "b": "#6b4d48"
+  },
+  "visor": "#6b4d48",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Vaporwave Sunset",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ff8d20",
+   "b": "#ffe419"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ff8d20",
+   "b": "#ffe419"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ffe419",
+   "b": "#ff3c8e"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ff3c8e",
+   "b": "#ffe419"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ff3c8e",
+   "b": "#ffe419"
+  },
+  "visor": "#ffe419",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Technical Difficulties",
+  "shirt": {
+   "pattern": 0,
+   "a": "#f5ff00",
+   "b": "#0077ff"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#f5ff00",
+   "b": "#0077ff"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#0077ff",
+   "b": "#7942e8"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#7942e8",
+   "b": "#0077ff"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#7942e8",
+   "b": "#0077ff"
+  },
+  "visor": "#0077ff",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Sticky Sour",
+  "shirt": {
+   "pattern": 0,
+   "a": "#f0ff45",
+   "b": "#7cff1f"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#f0ff45",
+   "b": "#7cff1f"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#7cff1f",
+   "b": "#ff91c8"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ff91c8",
+   "b": "#7cff1f"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ff91c8",
+   "b": "#7cff1f"
+  },
+  "visor": "#7cff1f",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Ticket Muncher",
+  "shirt": {
+   "pattern": 0,
+   "a": "#e8317d",
+   "b": "#a200bb"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#e8317d",
+   "b": "#a200bb"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#a200bb",
+   "b": "#f28265"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#f28265",
+   "b": "#a200bb"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#f28265",
+   "b": "#a200bb"
+  },
+  "visor": "#a200bb",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Pup",
+  "shirt": {
+   "pattern": 0,
+   "a": "#1135c7",
+   "b": "#d91537"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#1135c7",
+   "b": "#d91537"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#d91537",
+   "b": "#5b209c"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#5b209c",
+   "b": "#d91537"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#5b209c",
+   "b": "#d91537"
+  },
+  "visor": "#d91537",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Sugar Rush",
+  "shirt": {
+   "pattern": 0,
+   "a": "#00f5fa",
+   "b": "#f9ff00"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#00f5fa",
+   "b": "#f9ff00"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f9ff00",
+   "b": "#ff9cd9"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ff9cd9",
+   "b": "#f9ff00"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ff9cd9",
+   "b": "#f9ff00"
+  },
+  "visor": "#f9ff00",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Lazer Maze",
+  "shirt": {
+   "pattern": 0,
+   "a": "#84ff00",
+   "b": "#14ff00"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#84ff00",
+   "b": "#14ff00"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#14ff00",
+   "b": "#2a2a2a"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#2a2a2a",
+   "b": "#14ff00"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#2a2a2a",
+   "b": "#14ff00"
+  },
+  "visor": "#14ff00",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Kidcote Ball Pit",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ff0000",
+   "b": "#0019ff"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ff0000",
+   "b": "#0019ff"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#0019ff",
+   "b": "#5500ff"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#5500ff",
+   "b": "#0019ff"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#5500ff",
+   "b": "#0019ff"
+  },
+  "visor": "#0019ff",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Ball Pit Vomit",
+  "shirt": {
+   "pattern": 0,
+   "a": "#e84317",
+   "b": "#e8c617"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#e84317",
+   "b": "#e8c617"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#e8c617",
+   "b": "#5e9d1e"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#5e9d1e",
+   "b": "#e8c617"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#5e9d1e",
+   "b": "#e8c617"
+  },
+  "visor": "#e8c617",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Electronic Eclipse",
+  "shirt": {
+   "pattern": 0,
+   "a": "#e6ff00",
+   "b": "#ffed00"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#e6ff00",
+   "b": "#ffed00"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ffed00",
+   "b": "#f4f4f4"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#f4f4f4",
+   "b": "#ffed00"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#f4f4f4",
+   "b": "#ffed00"
+  },
+  "visor": "#ffed00",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Cotton Candy Slushie",
+  "shirt": {
+   "pattern": 0,
+   "a": "#3a7dff",
+   "b": "#00f0ff"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#3a7dff",
+   "b": "#00f0ff"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#00f0ff",
+   "b": "#ff6be8"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ff6be8",
+   "b": "#00f0ff"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ff6be8",
+   "b": "#00f0ff"
+  },
+  "visor": "#00f0ff",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Claw Machine",
+  "shirt": {
+   "pattern": 0,
+   "a": "#3a5bff",
+   "b": "#00ffff"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#3a5bff",
+   "b": "#00ffff"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#00ffff",
+   "b": "#ffffff"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ffffff",
+   "b": "#00ffff"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ffffff",
+   "b": "#00ffff"
+  },
+  "visor": "#00ffff",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Neon Hearts",
+  "shirt": {
+   "pattern": 0,
+   "a": "#d900a8",
+   "b": "#ff007a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#d900a8",
+   "b": "#ff007a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ff007a",
+   "b": "#450075"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#450075",
+   "b": "#ff007a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#450075",
+   "b": "#ff007a"
+  },
+  "visor": "#ff007a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Fuzzy Carpet",
+  "shirt": {
+   "pattern": 0,
+   "a": "#2caac6",
+   "b": "#ff7842"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#2caac6",
+   "b": "#ff7842"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ff7842",
+   "b": "#000000"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#000000",
+   "b": "#ff7842"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#000000",
+   "b": "#ff7842"
+  },
+  "visor": "#ff7842",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Pizza Time",
+  "shirt": {
+   "pattern": 0,
+   "a": "#e8452a",
+   "b": "#ff9c3a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#e8452a",
+   "b": "#ff9c3a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ff9c3a",
+   "b": "#ffce9c"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ffce9c",
+   "b": "#ff9c3a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ffce9c",
+   "b": "#ff9c3a"
+  },
+  "visor": "#ff9c3a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Polybius",
+  "shirt": {
+   "pattern": 0,
+   "a": "#00ffff",
+   "b": "#00ff66"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#00ffff",
+   "b": "#00ff66"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#00ff66",
+   "b": "#000000"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#000000",
+   "b": "#00ff66"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#000000",
+   "b": "#00ff66"
+  },
+  "visor": "#00ff66",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Fizzy Drink",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ff61e8",
+   "b": "#d900ff"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ff61e8",
+   "b": "#d900ff"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#d900ff",
+   "b": "#c7ffd8"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#c7ffd8",
+   "b": "#d900ff"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#c7ffd8",
+   "b": "#d900ff"
+  },
+  "visor": "#d900ff",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Game Over",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ffcc00",
+   "b": "#ff6600"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ffcc00",
+   "b": "#ff6600"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ff6600",
+   "b": "#3a0c00"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#3a0c00",
+   "b": "#ff6600"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#3a0c00",
+   "b": "#ff6600"
+  },
+  "visor": "#ff6600",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Extra Life",
+  "shirt": {
+   "pattern": 0,
+   "a": "#e60082",
+   "b": "#e60022"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#e60082",
+   "b": "#e60022"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#e60022",
+   "b": "#ff8cb3"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ff8cb3",
+   "b": "#e60022"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ff8cb3",
+   "b": "#e60022"
+  },
+  "visor": "#e60022",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Waka Waka Waka",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ff2a00",
+   "b": "#00a6ff"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ff2a00",
+   "b": "#00a6ff"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#00a6ff",
+   "b": "#000000"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#000000",
+   "b": "#00a6ff"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#000000",
+   "b": "#00a6ff"
+  },
+  "visor": "#00a6ff",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Winners Dont Do Drugs",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ffff00",
+   "b": "#b8ff00"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ffff00",
+   "b": "#b8ff00"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#b8ff00",
+   "b": "#000a57"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#000a57",
+   "b": "#b8ff00"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#000a57",
+   "b": "#b8ff00"
+  },
+  "visor": "#b8ff00",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Penny Arcade",
+  "shirt": {
+   "pattern": 0,
+   "a": "#b35a1f",
+   "b": "#cc702a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#b35a1f",
+   "b": "#cc702a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#cc702a",
+   "b": "#5d2212"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#5d2212",
+   "b": "#cc702a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#5d2212",
+   "b": "#cc702a"
+  },
+  "visor": "#cc702a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Cherry Almond Seafoam",
+  "shirt": {
+   "pattern": 0,
+   "a": "#d9bda6",
+   "b": "#943131"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#d9bda6",
+   "b": "#943131"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#943131",
+   "b": "#bad2da"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#bad2da",
+   "b": "#943131"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#bad2da",
+   "b": "#943131"
+  },
+  "visor": "#943131",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Banana Brick Cyan",
+  "shirt": {
+   "pattern": 0,
+   "a": "#008e97",
+   "b": "#bc1a0d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#008e97",
+   "b": "#bc1a0d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#bc1a0d",
+   "b": "#fde55c"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#fde55c",
+   "b": "#bc1a0d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#fde55c",
+   "b": "#bc1a0d"
+  },
+  "visor": "#bc1a0d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Teal Pink Yellow",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ff8e9e",
+   "b": "#36cbcc"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ff8e9e",
+   "b": "#36cbcc"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#36cbcc",
+   "b": "#f8f697"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#f8f697",
+   "b": "#36cbcc"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#f8f697",
+   "b": "#36cbcc"
+  },
+  "visor": "#36cbcc",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Purple Lime Pink",
+  "shirt": {
+   "pattern": 0,
+   "a": "#e277f8",
+   "b": "#d0f713"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#e277f8",
+   "b": "#d0f713"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#d0f713",
+   "b": "#ff97bc"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ff97bc",
+   "b": "#d0f713"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ff97bc",
+   "b": "#d0f713"
+  },
+  "visor": "#d0f713",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Magenta Yellow Green",
+  "shirt": {
+   "pattern": 0,
+   "a": "#f2008e",
+   "b": "#f5f500"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#f2008e",
+   "b": "#f5f500"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f5f500",
+   "b": "#85c800"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#85c800",
+   "b": "#f5f500"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#85c800",
+   "b": "#f5f500"
+  },
+  "visor": "#f5f500",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Electric Lime Magenta",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ff007f",
+   "b": "#00f5ff"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ff007f",
+   "b": "#00f5ff"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#00f5ff",
+   "b": "#dfff00"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#dfff00",
+   "b": "#00f5ff"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#dfff00",
+   "b": "#00f5ff"
+  },
+  "visor": "#00f5ff",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Cyber Glow",
+  "shirt": {
+   "pattern": 0,
+   "a": "#bfff00",
+   "b": "#00ffff"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#bfff00",
+   "b": "#00ffff"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#00ffff",
+   "b": "#ff10f0"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ff10f0",
+   "b": "#00ffff"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ff10f0",
+   "b": "#00ffff"
+  },
+  "visor": "#00ffff",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Retro Arcade",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ffff00",
+   "b": "#00bfff"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ffff00",
+   "b": "#00bfff"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#00bfff",
+   "b": "#ff0090"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ff0090",
+   "b": "#00bfff"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ff0090",
+   "b": "#00bfff"
+  },
+  "visor": "#00bfff",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Turquoise Black Gold",
+  "shirt": {
+   "pattern": 0,
+   "a": "#1de2d0",
+   "b": "#facd02"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#1de2d0",
+   "b": "#facd02"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#facd02",
+   "b": "#000000"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#000000",
+   "b": "#facd02"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#000000",
+   "b": "#facd02"
+  },
+  "visor": "#facd02",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Lilac Yellow Graphite",
+  "shirt": {
+   "pattern": 0,
+   "a": "#dfcfed",
+   "b": "#fff266"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#dfcfed",
+   "b": "#fff266"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#fff266",
+   "b": "#262626"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#262626",
+   "b": "#fff266"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#262626",
+   "b": "#fff266"
+  },
+  "visor": "#fff266",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Grapefruit Raspberry",
+  "shirt": {
+   "pattern": 0,
+   "a": "#f5e9d0",
+   "b": "#fa6c81"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#f5e9d0",
+   "b": "#fa6c81"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#fa6c81",
+   "b": "#bf2b54"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#bf2b54",
+   "b": "#fa6c81"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#bf2b54",
+   "b": "#fa6c81"
+  },
+  "visor": "#fa6c81",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Lime Mint Red",
+  "shirt": {
+   "pattern": 0,
+   "a": "#8fd6d3",
+   "b": "#e85b4a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#8fd6d3",
+   "b": "#e85b4a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#e85b4a",
+   "b": "#d6e85a"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#d6e85a",
+   "b": "#e85b4a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#d6e85a",
+   "b": "#e85b4a"
+  },
+  "visor": "#e85b4a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Sage Blossom Teal",
+  "shirt": {
+   "pattern": 0,
+   "a": "#b8c897",
+   "b": "#1a615d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#b8c897",
+   "b": "#1a615d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#1a615d",
+   "b": "#efa8ac"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#efa8ac",
+   "b": "#1a615d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#efa8ac",
+   "b": "#1a615d"
+  },
+  "visor": "#1a615d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Rust Tan Navy",
+  "shirt": {
+   "pattern": 0,
+   "a": "#efc88b",
+   "b": "#050517"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#efc88b",
+   "b": "#050517"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#050517",
+   "b": "#cf5c36"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#cf5c36",
+   "b": "#050517"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#cf5c36",
+   "b": "#050517"
+  },
+  "visor": "#050517",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Mint Teal White",
+  "shirt": {
+   "pattern": 0,
+   "a": "#b3efb2",
+   "b": "#e8f1f2"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#b3efb2",
+   "b": "#e8f1f2"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#e8f1f2",
+   "b": "#001a23"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#001a23",
+   "b": "#e8f1f2"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#001a23",
+   "b": "#e8f1f2"
+  },
+  "visor": "#e8f1f2",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Blue Charcoal White",
+  "shirt": {
+   "pattern": 0,
+   "a": "#fbfef9",
+   "b": "#191923"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#fbfef9",
+   "b": "#191923"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#191923",
+   "b": "#0e79b2"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#0e79b2",
+   "b": "#191923"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#0e79b2",
+   "b": "#191923"
+  },
+  "visor": "#191923",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Columbia Olivine Vandyke",
+  "shirt": {
+   "pattern": 0,
+   "a": "#b6cfe4",
+   "b": "#393027"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#b6cfe4",
+   "b": "#393027"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#393027",
+   "b": "#9bad50"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#9bad50",
+   "b": "#393027"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#9bad50",
+   "b": "#393027"
+  },
+  "visor": "#393027",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Lemon Cherry Olive",
+  "shirt": {
+   "pattern": 0,
+   "a": "#f5f3ce",
+   "b": "#5b5e28"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#f5f3ce",
+   "b": "#5b5e28"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#5b5e28",
+   "b": "#640011"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#640011",
+   "b": "#5b5e28"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#640011",
+   "b": "#5b5e28"
+  },
+  "visor": "#5b5e28",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Wisteria Sunglow Purple",
+  "shirt": {
+   "pattern": 0,
+   "a": "#bc96e6",
+   "b": "#210b2c"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#bc96e6",
+   "b": "#210b2c"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#210b2c",
+   "b": "#ffd166"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ffd166",
+   "b": "#210b2c"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ffd166",
+   "b": "#210b2c"
+  },
+  "visor": "#210b2c",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Tea Jungle Violet",
+  "shirt": {
+   "pattern": 0,
+   "a": "#d7fcd4",
+   "b": "#30011e"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#d7fcd4",
+   "b": "#30011e"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#30011e",
+   "b": "#3c896d"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#3c896d",
+   "b": "#30011e"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#3c896d",
+   "b": "#30011e"
+  },
+  "visor": "#30011e",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Ruby Natural Sunny",
+  "shirt": {
+   "pattern": 0,
+   "a": "#d6d0c5",
+   "b": "#a6171c"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#d6d0c5",
+   "b": "#a6171c"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#a6171c",
+   "b": "#f1c045"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#f1c045",
+   "b": "#a6171c"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#f1c045",
+   "b": "#a6171c"
+  },
+  "visor": "#a6171c",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Pink Yellow Blue",
+  "shirt": {
+   "pattern": 0,
+   "a": "#016fba",
+   "b": "#fd365d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#016fba",
+   "b": "#fd365d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#fd365d",
+   "b": "#ffd44a"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ffd44a",
+   "b": "#fd365d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ffd44a",
+   "b": "#fd365d"
+  },
+  "visor": "#fd365d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Amber Violet Graphite",
+  "shirt": {
+   "pattern": 0,
+   "a": "#3b4044",
+   "b": "#5a2e5c"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#3b4044",
+   "b": "#5a2e5c"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#5a2e5c",
+   "b": "#ffa20d"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ffa20d",
+   "b": "#5a2e5c"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ffa20d",
+   "b": "#5a2e5c"
+  },
+  "visor": "#5a2e5c",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Cream Lightblue Red",
+  "shirt": {
+   "pattern": 0,
+   "a": "#b3d5eb",
+   "b": "#f3f2c7"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#b3d5eb",
+   "b": "#f3f2c7"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f3f2c7",
+   "b": "#d93b3a"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#d93b3a",
+   "b": "#f3f2c7"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#d93b3a",
+   "b": "#f3f2c7"
+  },
+  "visor": "#f3f2c7",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Coral Petrol Citron",
+  "shirt": {
+   "pattern": 0,
+   "a": "#d9e66b",
+   "b": "#f65b62"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#d9e66b",
+   "b": "#f65b62"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f65b62",
+   "b": "#006c76"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#006c76",
+   "b": "#f65b62"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#006c76",
+   "b": "#f65b62"
+  },
+  "visor": "#f65b62",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Space Cadet Alice Gold",
+  "shirt": {
+   "pattern": 0,
+   "a": "#eff8ff",
+   "b": "#192853"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#eff8ff",
+   "b": "#192853"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#192853",
+   "b": "#ffe14e"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ffe14e",
+   "b": "#192853"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ffe14e",
+   "b": "#192853"
+  },
+  "visor": "#192853",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Lime Yellow Darkgreen",
+  "shirt": {
+   "pattern": 0,
+   "a": "#a5ce00",
+   "b": "#01754c"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#a5ce00",
+   "b": "#01754c"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#01754c",
+   "b": "#e0d203"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#e0d203",
+   "b": "#01754c"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#e0d203",
+   "b": "#01754c"
+  },
+  "visor": "#01754c",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Pink Navy Gold",
+  "shirt": {
+   "pattern": 0,
+   "a": "#d66e9e",
+   "b": "#2a2c41"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#d66e9e",
+   "b": "#2a2c41"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#2a2c41",
+   "b": "#dcaf30"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#dcaf30",
+   "b": "#2a2c41"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#dcaf30",
+   "b": "#2a2c41"
+  },
+  "visor": "#2a2c41",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "White Violet Lime",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ffffff",
+   "b": "#7030c8"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ffffff",
+   "b": "#7030c8"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#7030c8",
+   "b": "#c8ff32"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#c8ff32",
+   "b": "#7030c8"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#c8ff32",
+   "b": "#7030c8"
+  },
+  "visor": "#7030c8",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Teal Purple Gold",
+  "shirt": {
+   "pattern": 0,
+   "a": "#0b4243",
+   "b": "#4a1d4f"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#0b4243",
+   "b": "#4a1d4f"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#4a1d4f",
+   "b": "#aa8a4a"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#aa8a4a",
+   "b": "#4a1d4f"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#aa8a4a",
+   "b": "#4a1d4f"
+  },
+  "visor": "#4a1d4f",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Teal Peach Pink",
+  "shirt": {
+   "pattern": 0,
+   "a": "#edcbd2",
+   "b": "#80c4b7"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#edcbd2",
+   "b": "#80c4b7"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#80c4b7",
+   "b": "#e3856b"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#e3856b",
+   "b": "#80c4b7"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#e3856b",
+   "b": "#80c4b7"
+  },
+  "visor": "#80c4b7",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Pink Cream Brown",
+  "shirt": {
+   "pattern": 0,
+   "a": "#f4e3c5",
+   "b": "#f14d9d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#f4e3c5",
+   "b": "#f14d9d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f14d9d",
+   "b": "#5c3a21"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#5c3a21",
+   "b": "#f14d9d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#5c3a21",
+   "b": "#f14d9d"
+  },
+  "visor": "#f14d9d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "White Olive Maroon",
+  "shirt": {
+   "pattern": 0,
+   "a": "#afae53",
+   "b": "#ffffee"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#afae53",
+   "b": "#ffffee"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ffffee",
+   "b": "#571e29"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#571e29",
+   "b": "#ffffee"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#571e29",
+   "b": "#ffffee"
+  },
+  "visor": "#ffffee",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Black Blue Pink",
+  "shirt": {
+   "pattern": 0,
+   "a": "#eff8ff",
+   "b": "#0d0303"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#eff8ff",
+   "b": "#0d0303"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#0d0303",
+   "b": "#ff0055"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ff0055",
+   "b": "#0d0303"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ff0055",
+   "b": "#0d0303"
+  },
+  "visor": "#0d0303",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Navy Orchid Lime",
+  "shirt": {
+   "pattern": 0,
+   "a": "#e7a0fe",
+   "b": "#000180"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#e7a0fe",
+   "b": "#000180"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#000180",
+   "b": "#d0ffa3"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#d0ffa3",
+   "b": "#000180"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#d0ffa3",
+   "b": "#000180"
+  },
+  "visor": "#000180",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Purple Mauve Ice",
+  "shirt": {
+   "pattern": 0,
+   "a": "#dbcbd8",
+   "b": "#564787"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#dbcbd8",
+   "b": "#564787"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#564787",
+   "b": "#f2fdff"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#f2fdff",
+   "b": "#564787"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#f2fdff",
+   "b": "#564787"
+  },
+  "visor": "#564787",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Burgundy Cyan Pink",
+  "shirt": {
+   "pattern": 0,
+   "a": "#54d5f1",
+   "b": "#621932"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#54d5f1",
+   "b": "#621932"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#621932",
+   "b": "#ffdff9"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ffdff9",
+   "b": "#621932"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ffdff9",
+   "b": "#621932"
+  },
+  "visor": "#621932",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Pink Green White",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ff606c",
+   "b": "#feffef"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ff606c",
+   "b": "#feffef"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#feffef",
+   "b": "#7fa921"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#7fa921",
+   "b": "#feffef"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#7fa921",
+   "b": "#feffef"
+  },
+  "visor": "#feffef",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Blue Darkgreen Neon",
+  "shirt": {
+   "pattern": 0,
+   "a": "#90c4d5",
+   "b": "#e7f240"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#90c4d5",
+   "b": "#e7f240"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#e7f240",
+   "b": "#203727"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#203727",
+   "b": "#e7f240"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#203727",
+   "b": "#e7f240"
+  },
+  "visor": "#e7f240",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Navy Violet Mint",
+  "shirt": {
+   "pattern": 0,
+   "a": "#1b1970",
+   "b": "#7fffd4"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#1b1970",
+   "b": "#7fffd4"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#7fffd4",
+   "b": "#9400d3"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#9400d3",
+   "b": "#7fffd4"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#9400d3",
+   "b": "#7fffd4"
+  },
+  "visor": "#7fffd4",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Rose Purple Yellow",
+  "shirt": {
+   "pattern": 0,
+   "a": "#f29cb7",
+   "b": "#fbcf4f"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#f29cb7",
+   "b": "#fbcf4f"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#fbcf4f",
+   "b": "#ddaaff"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ddaaff",
+   "b": "#fbcf4f"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ddaaff",
+   "b": "#fbcf4f"
+  },
+  "visor": "#fbcf4f",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Beige Olive Crimson",
+  "shirt": {
+   "pattern": 0,
+   "a": "#f3d9b1",
+   "b": "#c33149"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#f3d9b1",
+   "b": "#c33149"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#c33149",
+   "b": "#a8c256"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#a8c256",
+   "b": "#c33149"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#a8c256",
+   "b": "#c33149"
+  },
+  "visor": "#c33149",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Maroon Black White",
+  "shirt": {
+   "pattern": 0,
+   "a": "#49111c",
+   "b": "#f2f4f3"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#49111c",
+   "b": "#f2f4f3"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#f2f4f3",
+   "b": "#0a0908"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#0a0908",
+   "b": "#f2f4f3"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#0a0908",
+   "b": "#f2f4f3"
+  },
+  "visor": "#f2f4f3",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Cream Gold Bordeaux",
+  "shirt": {
+   "pattern": 0,
+   "a": "#faf0e6",
+   "b": "#581845"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#faf0e6",
+   "b": "#581845"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#581845",
+   "b": "#ffc300"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#ffc300",
+   "b": "#581845"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#ffc300",
+   "b": "#581845"
+  },
+  "visor": "#581845",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Cream Olive Brown",
+  "shirt": {
+   "pattern": 0,
+   "a": "#fffbd3",
+   "b": "#331915"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#fffbd3",
+   "b": "#331915"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#331915",
+   "b": "#8aa832"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#8aa832",
+   "b": "#331915"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#8aa832",
+   "b": "#331915"
+  },
+  "visor": "#331915",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Blue Graphite White",
+  "shirt": {
+   "pattern": 0,
+   "a": "#55d5fc",
+   "b": "#d6ecf0"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#55d5fc",
+   "b": "#d6ecf0"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#d6ecf0",
+   "b": "#1f2326"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#1f2326",
+   "b": "#d6ecf0"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#1f2326",
+   "b": "#d6ecf0"
+  },
+  "visor": "#d6ecf0",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Graphite Vanilla Mint",
+  "shirt": {
+   "pattern": 0,
+   "a": "#f6f2d5",
+   "b": "#2d2a2a"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#f6f2d5",
+   "b": "#2d2a2a"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#2d2a2a",
+   "b": "#bad6d6"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#bad6d6",
+   "b": "#2d2a2a"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#bad6d6",
+   "b": "#2d2a2a"
+  },
+  "visor": "#2d2a2a",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Mint Purple Black",
+  "shirt": {
+   "pattern": 0,
+   "a": "#9370db",
+   "b": "#121212"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#9370db",
+   "b": "#121212"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#121212",
+   "b": "#7fffd4"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#7fffd4",
+   "b": "#121212"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#7fffd4",
+   "b": "#121212"
+  },
+  "visor": "#121212",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Azure Crimson Apricot",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ffedd5",
+   "b": "#ff6b6b"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ffedd5",
+   "b": "#ff6b6b"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#ff6b6b",
+   "b": "#5ba6ff"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#5ba6ff",
+   "b": "#ff6b6b"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#5ba6ff",
+   "b": "#ff6b6b"
+  },
+  "visor": "#ff6b6b",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ },
+ {
+  "name": "Wasabi Lemon Plum",
+  "shirt": {
+   "pattern": 0,
+   "a": "#ffff66",
+   "b": "#4a1f3d"
+  },
+  "pants": {
+   "pattern": 0,
+   "a": "#ffff66",
+   "b": "#4a1f3d"
+  },
+  "straps": {
+   "pattern": 0,
+   "a": "#4a1f3d",
+   "b": "#7fb800"
+  },
+  "helmet": {
+   "pattern": 0,
+   "a": "#7fb800",
+   "b": "#4a1f3d"
+  },
+  "backpack": {
+   "pattern": 6,
+   "a": "#7fb800",
+   "b": "#4a1f3d"
+  },
+  "visor": "#4a1f3d",
+  "visorAlpha": 0.45,
+  "pantsMatch": true
+ }
+]

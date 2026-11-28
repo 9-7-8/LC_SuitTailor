@@ -1,0 +1,22 @@
+# Suit Tailor (LC_SuitTailor) — read this first
+
+A Lethal Company mod by the user: a suit designer in a Suits tab of MoreCompany's cosmetics screen. Started 2026-11-27.
+
+- **Repo:** github.com/9-7-8/LC_SuitTailor (her LC repos all start with `LC_`). Commit **and push** after every set of changes, only when the build succeeds.
+- **Thunderstore:** goes up once it's stable, under team 9_7_8, the same way as Company R&D (see `../lethal-company` and the memory note company-rnd-thunderstore).
+- **Build:** `dotnet build -c Release` in `src/SuitTailor` deploys to the HomeBase-dev profile, never while the game runs.
+- **Logs:** lines tagged `[ST]` in `BepInEx/LogOutput.log` of the profile.
+
+## Map
+| Path | What |
+|---|---|
+| `src/SuitTailor/Design.cs` | A design and its share code (`ST1-` + base64url) |
+| `src/SuitTailor/Library.cs` | Saved designs (`%USERPROFILE%/AppData/LocalLow/ZeekerssRBLX/Lethal Company/SuitTailor/designs.json`) and presets |
+| `src/SuitTailor/Painter.cs` | Paints textures from designs (worker thread), cache and live preview |
+| `src/SuitTailor/Suits.cs` | The "Tailored Suit" rack unlockable; applies designs to players, bodies, Masked |
+| `src/SuitTailor/Net.cs` | Named messages: everyone's worn design, host relays |
+| `src/SuitTailor/TailorTab.cs`, `UiKit.cs`, `ColorPicker.cs` | The UI inside MoreCompany's screen |
+| `tools/bake_regions.py` | Builds `Resources/regions.bin` from the game's player model |
+| `tools/make_presets.py` | 164 presets from Company R&D's `palettes.json` (panels → suit, metal → helmet, trim → straps, visor = trim translucent, backpack = metal + trim) |
+| `tools/paint_preview.py`, `tools/render_preview.py` | Offline renders of suits |
+| `TESTING.md` | What still needs checking in game |
