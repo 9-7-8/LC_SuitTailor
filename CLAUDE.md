@@ -4,6 +4,7 @@ A Lethal Company mod by Isabel: a suit designer in a Suits tab of MoreCompany's 
 
 - **Repo:** github.com/9-7-8/LC_SuitTailor (her LC repos all start with `LC_`). Commit **and push** after every set of changes, only when the build succeeds.
 - **Thunderstore:** goes up once it's stable, under team 9_7_8, the same way as Company R&D (see `../lethal-company` and the memory note company-rnd-thunderstore).
+- **Release:** `python -I tools/package_release.py` → `release/SuitTailor-<version>.zip` (Thunderstore name `SuitTailor`, deps BepInExPack + MoreCompany). Store page text is `release/README.md`.
 - **Build:** `dotnet build -c Release` in `src/SuitTailor` deploys to the HomeBase-dev profile, never while the game runs.
 - **Logs:** lines tagged `[ST]` in `BepInEx/LogOutput.log` of the profile.
 
