@@ -11,7 +11,11 @@ namespace SuitTailor
     /// reinstalls of the mod.</summary>
     internal static class Library
     {
-        class SaveFile { public List<string> designs = new List<string>(); public string worn; }
+        class SaveFile { public List<string> designs = new List<string>(); public string worn; public bool lastPresets; public string lastName; }
+
+        /// <summary>The suit last picked in the Suits tab (folder and name), so the tab reopens on it.</summary>
+        public static bool LastPresets;
+        public static string LastName;
 
         public static readonly List<Design> Mine = new List<Design>();
         public static readonly List<Design> Presets = new List<Design>();
@@ -44,6 +48,7 @@ namespace SuitTailor
                     var f = JsonConvert.DeserializeObject<SaveFile>(File.ReadAllText(FilePath)) ?? new SaveFile();
                     foreach (var c in f.designs) if (Design.TryParse(c, out var d)) Mine.Add(d);
                     if (Design.TryParse(f.worn, out var w)) Worn = w;
+                    LastPresets = f.lastPresets; LastName = f.lastName;
                 }
             }
             catch (Exception e) { Plugin.Log.LogError($"Couldn't read {FilePath}: {e.Message}"); }
@@ -56,7 +61,7 @@ namespace SuitTailor
             try
             {
                 Directory.CreateDirectory(Dir);
-                var f = new SaveFile { worn = Worn?.ToCode() };
+                var f = new SaveFile { worn = Worn?.ToCode(), lastPresets = LastPresets, lastName = LastName };
                 foreach (var d in Mine) f.designs.Add(d.ToCode());
                 var tmp = FilePath + ".tmp";
                 File.WriteAllText(tmp, JsonConvert.SerializeObject(f, Formatting.Indented));
