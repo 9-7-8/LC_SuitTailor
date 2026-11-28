@@ -85,13 +85,25 @@ fwd = np.cross(up, right)
 pu, pr, pf = V @ up, V @ right, V @ fwd
 nr, nf = N @ right, N @ fwd
 
+# UV islands: triangles joined by shared vertices
+parent = list(range(len(V)))
+def find(x):
+    while parent[x] != x:
+        parent[x] = parent[parent[x]]; x = parent[x]
+    return x
+for a, b, c in TRI:
+    ra, rb, rc = find(a), find(b), find(c)
+    parent[rb] = ra; parent[find(rc)] = ra
+tri_island = np.array([find(a) for a, b, c in TRI])
+island = np.full((SIZE, SIZE), -1, np.int64)
+
 # rasterise every triangle into texel space
 region_group = np.zeros((SIZE, SIZE), np.uint8)
 coord_up = np.zeros((SIZE, SIZE), np.float64)
 coord_side = np.zeros((SIZE, SIZE), np.float64)
 covered = np.zeros((SIZE, SIZE), bool)
 P = np.stack([UV[:, 0] * SIZE - 0.5, (1 - UV[:, 1]) * SIZE - 0.5], 1)
-for a, b, c in TRI:
+for ti, (a, b, c) in enumerate(TRI):
     # which face of the body this triangle is on decides what "across" means
     n_r, n_f = nr[[a, b, c]].mean(), nf[[a, b, c]].mean()
     if abs(n_f) >= abs(n_r): side = pr * (1 if n_f >= 0 else -1)
@@ -114,6 +126,7 @@ for a, b, c in TRI:
     coord_up[yy, xx] = w0[inside] * pu[a] + w1[inside] * pu[b] + w2[inside] * pu[c]
     coord_side[yy, xx] = w0[inside] * side[a] + w1[inside] * side[b] + w2[inside] * side[c]
     covered[yy, xx] = True
+    island[yy, xx] = tri_island[ti]
 
 # grow coverage a few texels so island edges (and mip-mapping) don't show the old colour
 for _ in range(4):
@@ -125,6 +138,7 @@ for _ in range(4):
         oy, ox = (sy - dy) % SIZE, (sx - dx) % SIZE
         region_group[sy, sx] = region_group[oy, ox]
         coord_up[sy, sx] = coord_up[oy, ox]; coord_side[sy, sx] = coord_side[oy, ox]
+        island[sy, sx] = island[oy, ox]
         covered[sy, sx] = True; grow[sy, sx] = False
 
 # colour classes from the vanilla texture
@@ -150,6 +164,16 @@ region[covered & strap] = 3
 region[covered & ~cloth & ~strap & ~light & ~glass & (region_group == 4) & (mx > 0.06)] = 4   # helmet shell
 region[covered & ~cloth & ~strap & ((region_group == 1) | (light & (region_group != 4)))] = 5  # backpack and tanks
 region[covered & glass & (region_group == 4)] = 6                                             # visor glass
+# one tank band is weighted to the shoulder bone: light grey gear on the arms is backpack too (gloves are near black)
+region[covered & ~cloth & ~strap & (region == 0) & (region_group == 3) & (mx > 0.25) & (sat < 0.25)] = 5
+# whole islands that are mostly backpack are all backpack (the tank bands follow other bones and were left out)
+ids, counts = np.unique(island[covered], return_counts=True)
+bp_ids, bp_counts = np.unique(island[region == 5], return_counts=True)
+bp_share = dict(zip(bp_ids, bp_counts))
+for i, n in zip(ids, counts):
+    if i >= 0 and bp_share.get(i, 0) > 0.5 * n:
+        m = (island == i) & covered & (region == 0) & ~cloth & ~strap
+        region[m] = 5
 
 um, uM = coord_up[region > 0].min(), coord_up[region > 0].max()
 sm, sM = coord_side[region > 0].min(), coord_side[region > 0].max()
