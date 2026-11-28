@@ -34,6 +34,7 @@ namespace SuitTailor
         static float[] baseL;
         static float[] refL = new float[Regions];
         static Material template;
+        static bool templateIsGame;   // the game's own suit material (MoreCompany's menu copy can't glow: its shader lacks the variants)
 
         class Entry { public Material Mat; public Task<Painted> Work; public List<Action<Material>> Waiting = new List<Action<Material>>(); public float Used; }
         static readonly Dictionary<string, Entry> cache = new Dictionary<string, Entry>();
@@ -73,9 +74,15 @@ namespace SuitTailor
 
         /// <summary>Takes the vanilla suit material (from the ship's suit list, or MoreCompany's menu model) as the
         /// template for every painted suit. Reading the texture back has to happen on the main thread.</summary>
-        public static void SetTemplate(Material m)
+        public static void SetTemplate(Material m, bool gameSuit = false)
         {
-            if (Ready || m == null) return;
+            if (m == null) return;
+            if (Ready)
+            {
+                // upgrade from MoreCompany's menu copy to the game's own suit material once it's available
+                if (gameSuit && !templateIsGame) UseGameTemplate(m);
+                return;
+            }
             var tex = (m.HasProperty("_BaseColorMap") ? m.GetTexture("_BaseColorMap") : null) ?? m.mainTexture;
             if (tex == null) return;
             var rt = RenderTexture.GetTemporary(Size, Size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
@@ -103,6 +110,7 @@ namespace SuitTailor
                 refL[r] = per[r].Count > 0 ? Math.Max(per[r][per[r].Count / 2], 0.02f) : 0.5f;
             }
             template = m;
+            templateIsGame = gameSuit;
             Plugin.Log.LogInfo($"[ST] template '{m.name}' texture '{tex.name}' {tex.width}x{tex.height}; reference brightness " +
                                string.Join(" ", refL.Skip(1).Select(x => x.ToString("0.00"))));
         }
@@ -201,6 +209,29 @@ namespace SuitTailor
             Trim();
         }
 
+        /// <summary>Switches every painted suit over to the game's own suit material (drops the cache; suits repaint).</summary>
+        static void UseGameTemplate(Material m)
+        {
+            foreach (var e in cache.Values) if (e.Mat != null) DestroyMat(e.Mat);
+            cache.Clear();
+            if (previewMat != null) { UnityEngine.Object.Destroy(previewMat); previewMat = null; }
+            if (previewTex != null) { UnityEngine.Object.Destroy(previewTex); previewTex = null; }
+            if (previewEmis != null) { UnityEngine.Object.Destroy(previewEmis); previewEmis = null; }
+            template = m;
+            templateIsGame = true;
+            plainKeywords = glowKeywords = null;
+            Plugin.Log.LogInfo($"[ST] now painting onto the game's own suit material '{m.name}' ({string.Join(" ", m.shaderKeywords)})");
+        }
+
+        static void DestroyMat(Material m)
+        {
+            var tex = m.HasProperty("_BaseColorMap") ? m.GetTexture("_BaseColorMap") : null;
+            var emis = m.HasProperty("_EmissiveColorMap") ? m.GetTexture("_EmissiveColorMap") : null;
+            UnityEngine.Object.Destroy(m);
+            if (tex != null) UnityEngine.Object.Destroy(tex);
+            if (emis != null) UnityEngine.Object.Destroy(emis);
+        }
+
         static Texture2D NewTex(int size, string name) =>
             new Texture2D(size, size, TextureFormat.RGBA32, true, false) { name = name, wrapMode = TextureWrapMode.Clamp, anisoLevel = 4 };
 
@@ -225,6 +256,7 @@ namespace SuitTailor
         // _DISABLE_SSR_TRANSPARENT _EMISSIVE_COLOR_MAP _MASKMAP _NORMALMAP _NORMALMAP_TANGENT_SPACE), so a glowing suit drops
         // double-sided and culls back faces like the Woodpecker does.
         static string[] plainKeywords, glowKeywords;
+        static bool glowMenuNoted;
 
         static void SetGlow(Material m, Texture emis)
         {
@@ -235,7 +267,12 @@ namespace SuitTailor
                 glowKeywords = plainKeywords.Where(k => k != "_DOUBLESIDED_ON").Concat(new[] { "_EMISSIVE_COLOR_MAP" }).Distinct().OrderBy(k => k).ToArray();
                 Plugin.Log.LogInfo($"[ST] suit keywords: {string.Join(" ", plainKeywords)}; glowing suits use: {string.Join(" ", glowKeywords)}");
             }
-            bool on = emis != null;
+            bool on = emis != null && templateIsGame;
+            if (emis != null && !templateIsGame && !glowMenuNoted)
+            {
+                glowMenuNoted = true;
+                Plugin.Log.LogInfo("[ST] glow can't show on MoreCompany's menu model until the game's suit material has been loaded (it shows in a lobby)");
+            }
             m.shaderKeywords = on ? glowKeywords : plainKeywords;
             m.SetTexture("_EmissiveColorMap", on ? emis : null);
             m.SetColor("_EmissiveColor", on ? Color.white * GlowStrength : Color.black);

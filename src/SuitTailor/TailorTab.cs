@@ -60,7 +60,10 @@ namespace SuitTailor
             }
             var model = CosmeticRegistry.displayGuy != null ? CosmeticRegistry.displayGuy.transform.parent : screen.Find("ObjectHolder/ScavengerModel");
             display = model != null ? model.GetComponentsInChildren<SkinnedMeshRenderer>(true).Where(r => r.name.StartsWith("LOD")).ToArray() : new SkinnedMeshRenderer[0];
-            if (!Painter.Ready && display.Length > 0) Painter.SetTemplate(display[0].sharedMaterial);
+            // the game's own suit material if it's loaded (it can glow), else MoreCompany's menu copy
+            var gameSuit = Resources.FindObjectsOfTypeAll<Material>().FirstOrDefault(x => x != null && x.name == "DefaultPlayerSuit" && x.IsKeywordEnabled("_MASKMAP"));
+            if (gameSuit != null) Painter.SetTemplate(gameSuit, gameSuit: true);
+            else if (display.Length > 0) Painter.SetTemplate(display[0].sharedMaterial);
             Build();
             ShowSuits(false);
             Painter.Request(Library.Worn, ShowOnModel);
