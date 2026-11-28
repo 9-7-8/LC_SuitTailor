@@ -1,35 +1,51 @@
-# Suit Tailor
+# Suit Tailor: custom suit maker and suit customization for Lethal Company
 
-Design your own suit. Suit Tailor adds a **Suits** tab to MoreCompany's cosmetics screen, in the main menu and in game. Then put on the **Tailored Suit** from the ship's rack and you're wearing your design.
+Design your own **custom suits** in game. Suit Tailor adds a **Suits** tab to MoreCompany's cosmetics screen, in the main menu and in game, with a full **suit editor**: colours, stripes, patterns, textures and glow for every part of the suit. Put on the **Tailored Suit** from the ship's suit rack and you're wearing your design. Your crew sees it too.
 
-## Design it
+No image editing and no suit texture packs needed: make your own suits and skins in seconds, save them, and share them with a code.
 
-- **Colour every part**: shirt, pants (or keep them matching the shirt), straps, helmet, backpack and visor.
-- **Patterns**: vertical, horizontal or diagonal stripes, or a checkerboard, in any two colours. A slider sets the stripe size.
-- **Two-tone backpack**: light parts in one colour, dark parts in another.
+![Suit editor with the Bubblegum preset](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/presets-bubblegum.jpg)
+
+## Suit customization
+
+- **Colour every part of the suit**: shirt, pants (or keep them matching), straps, helmet, oxygen tanks and their bands, gloves and boots, and the visor.
+- **Patterns**: vertical, horizontal and diagonal stripes or a checkerboard, in any two colours, each with its own size slider.
+- **Custom textures**: drop black-and-white PNGs into the textures folder and tile them on any part. White takes colour 1, black colour 2, and greys blend between them. A heart and a star are included.
+- **Glow**: make any part, or the visor, glow in its own colours.
 - **Tinted visor**, as faint or as strong as you like.
-- A colour square and hue bar, or type a hex code.
-- The model beside the editor shows your design as you change it.
+- **Colour picker**: a colour square and hue bar, a hex box, and a **Random** button.
+- **Live preview**: the model beside the editor shows the suit as you change it.
 
-## Keep it and share it
+![Heart texture on the suit](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/texture-heart.jpg)
 
-- **Save as many suits as you like.** They stay across save files, mod profiles and updates.
+![Hearts with bright straps](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/hearts-straps.jpg)
+
+## 164 preset suits
+
+Start from **164 ready-made suit colour schemes**, kept in their own Presets folder so they don't clutter your suits. Flick through them with the mouse wheel or the up and down arrow keys; picking a suit wears it straight away. *Save copy* turns a preset into your own suit to edit.
+
+![Icy Blue Berry Red preset](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/presets-icy-blue.jpg)
+
+## Save and share suits
+
+- **Save as many custom suits as you like.** They stay across save files, mod profiles and updates.
 - **Share codes**: *Copy code* gives you a short code (`ST1-...`). Send it to a friend, and *Paste code* adds the suit to their list.
-- **164 presets** to start from, in their own folder so they don't clutter yours. *Save copy* turns one into your own to edit.
-- Scroll the list, or use the up and down arrow keys to flip through suits.
 
-## In game
+## Multiplayer
 
-- There's one new suit on the rack, the **Tailored Suit**. Everyone who wears it shows their own design, and everyone with the mod sees everyone's.
-- It works for people who join late, and your design stays on your body and on any Masked copying you.
-- Change your design mid-game from the quick menu's cosmetics screen and press *Wear this suit*.
+- There's one new suit on the ship's rack, the **Tailored Suit**. Everyone who wears it shows their own design, and everyone with the mod sees everyone's.
+- Works for players who join late. Your suit also shows on your body and on Masked that copy you.
+- Change your suit mid-game from the quick menu's cosmetics screen.
 - Players without the mod see the Tailored Suit as the plain orange suit.
+- Custom textures are shared by name: friends need the same PNG in their textures folder to see it.
+
+![MoreCompany cosmetics with the new Suits tab](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/cosmetics-tab.jpg)
 
 ## Compatibility
 
-- **Needs MoreCompany**: the designer lives in its cosmetics screen.
-- Works alongside More Suits and TooManySuits.
-- Everyone in the lobby should have Suit Tailor to see each other's designs.
+- **Needs MoreCompany**: the suit maker lives in its cosmetics screen, next to your hats and cosmetics.
+- Works alongside More Suits, TooManySuits and other suit mods.
+- Everyone in the lobby should have Suit Tailor to see each other's suits.
 
 ## Source and feedback
 
