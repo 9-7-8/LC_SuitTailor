@@ -30,7 +30,7 @@ raw = gzip.open(os.path.join(ROOT, "src", "SuitTailor", "Resources", "regions.bi
 size = struct.unpack_from("<H", raw, 4)[0]
 region = np.frombuffer(raw, np.uint8, size * size, 22).reshape(size, size)
 img = np.asarray(tex.image.convert("RGB").resize((size, size))).astype(np.float64)
-pal = {1: (240, 150, 30), 2: (60, 90, 220), 3: (200, 30, 30), 4: (190, 60, 220), 5: (40, 200, 120), 6: (120, 230, 255)}
+pal = {1: (240, 150, 30), 2: (60, 90, 220), 3: (200, 30, 30), 4: (190, 60, 220), 5: (40, 200, 120), 6: (120, 230, 255), 7: (255, 255, 255), 8: (255, 120, 0), 9: (120, 80, 30)}
 if len(sys.argv) > 2:  # a rendered suit texture instead
     img = np.asarray(Image.open(sys.argv[2]).convert("RGB").resize((size, size))).astype(np.float64); pal = {}
 

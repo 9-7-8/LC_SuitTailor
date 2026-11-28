@@ -61,7 +61,15 @@ namespace SuitTailor
                     Changed?.Invoke(c);
                 }
             });
+            // a random colour: any hue, fairly strong and not too dark
+            var rnd = Ui.Button(Ui.TL("Random", parent, left + size + 46, top + 120, 110, 30), "Random", () =>
+            {
+                var c = (Color32)Color.HSVToRGB(UnityEngine.Random.value, UnityEngine.Random.Range(0.45f, 1f), UnityEngine.Random.Range(0.35f, 1f));
+                Set(c);
+                Changed?.Invoke(c);
+            }, 14);
             parts.Add(sq.gameObject); parts.Add(hb.gameObject); parts.Add(sw.gameObject); parts.Add(lbl.gameObject); parts.Add(hex.gameObject);
+            parts.Add(rnd.Button.gameObject);
             Paint();
         }
 

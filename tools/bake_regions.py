@@ -4,7 +4,8 @@ Bakes src/SuitTailor/Resources/regions.bin from the game's own player model (rea
 Lethal Company install with UnityPy; nothing from the game is copied into the repo).
 
 For every texel of the suit texture (at SIZE x SIZE) it stores:
-  * a region: 0 = leave alone, 1 = shirt, 2 = pants, 3 = straps, 4 = helmet, 5 = backpack, 6 = visor
+  * a region: 0 = leave alone, 1 = shirt, 2 = pants, 3 = straps, 4 = helmet, 5 = backpack, 6 = visor,
+    7 = the bands round the oxygen tanks, 8 = the mask's air filters, 9 = gloves and boots
   * two pattern coordinates, measured on the body in bind pose:
       up   - height along the body
       side - distance across whichever face the texel is on (front, back, left or right), so that
@@ -174,6 +175,12 @@ for i, n in zip(ids, counts):
     if i >= 0 and bp_share.get(i, 0) > 0.5 * n:
         m = (island == i) & covered & (region == 0) & ~cloth & ~strap
         region[m] = 5
+# the grey bands round the tanks, apart from the tanks themselves (yellow) and their dark bottoms
+region[(region == 5) & (sat < 0.2) & (mx > 0.25) & (mx < 0.8)] = 7
+# what's left: the mask's air filters (black, on the head), gloves (arms) and boots (legs)
+rest = covered & (region == 0) & ~cloth & ~strap & ~light
+region[rest & (region_group == 4)] = 8
+region[rest & ((region_group == 3) | (region_group == 2))] = 9
 
 um, uM = coord_up[region > 0].min(), coord_up[region > 0].max()
 sm, sM = coord_side[region > 0].min(), coord_side[region > 0].max()
@@ -184,11 +191,11 @@ qs = np.round((coord_side.ravel()[idx] - sm) / (sM - sm) * 65535).astype("<u2")
 inter = np.empty(len(idx) * 2, "<u2"); inter[0::2] = qu; inter[1::2] = qs
 raw = b"STR1" + struct.pack("<Hffff", SIZE, um, uM, sm, sM) + region.tobytes() + inter.tobytes()
 with gzip.open(OUT, "wb", 9) as f: f.write(raw)
-print("regions", {k: int((region == k).sum()) for k in range(7)}, "height", round(uM - um, 2), "->", OUT, os.path.getsize(OUT), "bytes")
+print("regions", {k: int((region == k).sum()) for k in range(10)}, "height", round(uM - um, 2), "->", OUT, os.path.getsize(OUT), "bytes")
 
 if "--preview" in sys.argv:
     pdir = sys.argv[sys.argv.index("--preview") + 1]
-    pal = np.array([[0, 0, 0], [230, 160, 40], [40, 90, 220], [200, 30, 30], [180, 60, 220], [40, 200, 120], [120, 230, 255]], np.uint8)
+    pal = np.array([[0, 0, 0], [230, 160, 40], [40, 90, 220], [200, 30, 30], [180, 60, 220], [40, 200, 120], [120, 230, 255], [255, 255, 255], [255, 120, 0], [90, 60, 20]], np.uint8)
     prev = (img * 255).astype(np.uint8) // 3 + pal[region] // 3 * 2
     Image.fromarray(prev).save(os.path.join(pdir, "regions_preview.png"))
     # stripes test: vertical stripes on the "side" coordinate, horizontal on "up"

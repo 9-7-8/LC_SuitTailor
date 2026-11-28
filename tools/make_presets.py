@@ -2,7 +2,8 @@
 Turns Company R&D's 164 robot colour palettes into Suit Tailor presets (src/SuitTailor/Resources/presets.json).
 
 Mapping (the user, 2026-11-27): panels -> shirt and pants, metal -> helmet, trim -> straps,
-visor -> trim colour but translucent, backpack -> a mix of metal and trim.
+visor -> trim colour but translucent, backpack -> a mix of metal and trim (tanks metal, bands trim),
+gloves and boots -> trim (2026-11-27, later the same day). The mask's air filters follow the straps (trim).
 
 Palette values are hex strings; a blank one means "the factory robot's colour" (the medians of the factory
 texture under each paint mask: panels #0f1626, trim #824b0d, metal #444248). "DARK:k" is the factory colour
@@ -37,7 +38,8 @@ for p in json.load(open(SRC, encoding="utf-8")):
         "pants": {"pattern": 0, "a": panels, "b": trim},
         "straps": {"pattern": straps_pattern, "a": trim, "b": metal},
         "helmet": {"pattern": 0, "a": metal, "b": trim},
-        "backpack": {"pattern": 6, "a": metal, "b": trim},    # 6 = two-tone: light parts metal, dark parts trim
+        "backpack": {"pattern": 6, "a": metal, "b": trim},    # 6 = two-tone: tanks metal, the bands round them trim
+        "gear": {"pattern": 0, "a": trim, "b": metal},        # gloves and boots
         "visor": trim, "visorAlpha": 0.45, "pantsMatch": True,
     })
 os.makedirs(os.path.dirname(OUT), exist_ok=True)

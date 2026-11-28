@@ -11,7 +11,7 @@ namespace SuitTailor
     [BepInDependency("x753.More_Suits", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.1.0";
+        public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.2.0";
         internal static ManualLogSource Log;
 
         void Awake()
@@ -21,6 +21,7 @@ namespace SuitTailor
             {
                 Painter.LoadRegions();
                 Library.Load();
+                Textures.Refresh();
                 Library.WornChanged += Suits.ApplyAll;
                 // patch class by class, so one patch the game no longer matches can't stop the rest
                 var harmony = new Harmony(Guid);
