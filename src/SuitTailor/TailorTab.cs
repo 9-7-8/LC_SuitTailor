@@ -40,6 +40,7 @@ namespace SuitTailor
         bool dirty, quiet;
         int part;               // 0..5 = Design.Parts, 6 = visor
         const int Visor = 6;
+        bool lastChanged;       // the last-picked suit changed and isn't saved yet (saved when the tab closes)
         float wearAt = -1;      // when to wear the draft (wearing waits a moment, so flicking through the list stays quick)
         int slot;               // 0 = colour 1, 1 = colour 2
 
@@ -109,7 +110,7 @@ namespace SuitTailor
             panel.gameObject.AddComponent<ArrowKeys>().Step = d => { if (sel >= 0) Select(Mathf.Clamp(sel + d, 0, Folder.Count - 1)); };
             var ticker = panel.gameObject.AddComponent<Ticker>();
             ticker.Tick = Tick;
-            ticker.Stop = WearNow;
+            ticker.Stop = () => { WearNow(); if (lastChanged) { lastChanged = false; Library.Save(); } };
             sr.verticalScrollbar = Ui.Scrollbar(Ui.TL("ListScroll", panel, 164, 46, 16, 384));
             sr.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
             scroll = sr;
@@ -165,7 +166,14 @@ namespace SuitTailor
             {
                 foreach (var go in cosmeticsBits) { wasActive[go] = go.activeSelf; go.SetActive(false); }
                 panel.gameObject.SetActive(true);
-                if (draft == null) { presets = Library.Mine.Count == 0; sel = -1; ShowFolder(presets, selectWorn: true); }
+                if (draft == null)
+                {
+                    // reopen on the suit picked last time (kept across restarts); before any, the one being worn
+                    sel = -1;
+                    var lastList = Library.LastPresets ? Library.Presets : Library.Mine;
+                    if (Library.LastName != null && lastList.Exists(d => d.Name == Library.LastName)) ShowFolder(Library.LastPresets, selectName: Library.LastName);
+                    else ShowFolder(Library.Mine.Count == 0, selectWorn: true);
+                }
                 else Painter.Preview(draft, ShowOnModel);
             }
             else
@@ -188,12 +196,13 @@ namespace SuitTailor
 
         List<Design> Folder => presets ? Library.Presets : Library.Mine;
 
-        void ShowFolder(bool showPresets, bool selectWorn = false)
+        void ShowFolder(bool showPresets, bool selectWorn = false, string selectName = null)
         {
             presets = showPresets;
             Ui.SetOn(folderMine, !presets); Ui.SetOn(folderPresets, presets);
             int want = 0;
-            if (selectWorn)
+            if (selectName != null) want = Math.Max(0, Folder.FindIndex(d => d.Name == selectName));
+            else if (selectWorn)
             {
                 var key = Library.Worn.LookKey();
                 var i = Folder.FindIndex(d => d.LookKey() == key && d.Name == Library.Worn.Name);
@@ -251,6 +260,7 @@ namespace SuitTailor
             if (i < 0 || i >= Folder.Count) return;
             sel = i;
             draft = Folder[i].Clone();
+            if (Library.LastPresets != presets || Library.LastName != draft.Name) { Library.LastPresets = presets; Library.LastName = draft.Name; lastChanged = true; }
             dirty = false;
             if (rows.Count != Folder.Count) RebuildList(); else Highlight();
             ScrollToSelected();
