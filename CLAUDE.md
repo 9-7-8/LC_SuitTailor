@@ -3,7 +3,7 @@
 A Lethal Company mod by Isabel: a suit designer in a Suits tab of MoreCompany's cosmetics screen. Started 2026-11-27.
 
 - **Repo:** github.com/9-7-8/LC_SuitTailor (her LC repos all start with `LC_`). Commit **and push** after every set of changes, only when the build succeeds.
-- **Thunderstore:** goes up once it's stable, under team 9_7_8, the same way as Company R&D (see `../lethal-company` and the memory note company-rnd-thunderstore).
+- **Thunderstore:** `9_7_8-SuitTailor`, https://thunderstore.io/c/lethal-company/p/9_7_8/SuitTailor/ — 0.1.0 released 2026-11-27 (categories AI Generated, Suits, Cosmetics, BepInEx, Mods), with GitHub release v0.1.0. Upload like Company R&D: old.thunderstore.io upload form, team 9_7_8.
 - **Release:** `python -I tools/package_release.py` → `release/SuitTailor-<version>.zip` (Thunderstore name `SuitTailor`, deps BepInExPack + MoreCompany). Store page text is `release/README.md`.
 - **Build:** `dotnet build -c Release` in `src/SuitTailor` deploys to the HomeBase-dev profile, never while the game runs.
 - **Logs:** lines tagged `[ST]` in `BepInEx/LogOutput.log` of the profile.
