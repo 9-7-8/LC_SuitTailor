@@ -261,7 +261,10 @@ namespace SuitTailor
 
         // ------------------------------------------------------------ wearing: whatever is picked (and its edits) is worn
 
-        void WearSoon(float delay) => wearAt = Time.unscaledTime + delay;
+        /// <summary>Only in a lobby: the main menu's Suits tab is for making suits, not for changing the one you wear.</summary>
+        static bool CanWear => StartOfRound.Instance != null;
+
+        void WearSoon(float delay) { if (CanWear) wearAt = Time.unscaledTime + delay; }
 
         void Tick()
         {
@@ -490,7 +493,7 @@ namespace SuitTailor
             Library.Mine[sel] = draft.Clone();
             Library.Save();
             dirty = false;
-            wearAt = 0; WearNow();
+            if (CanWear) { wearAt = 0; WearNow(); }
             ShowEditor();
             Status($"Saved '{name}'.");
         }
