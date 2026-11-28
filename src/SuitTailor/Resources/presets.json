@@ -26,6 +26,11 @@
    "a": "#444248",
    "b": "#824b0d"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#824b0d",
+   "b": "#444248"
+  },
   "visor": "#824b0d",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -56,6 +61,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#f2c200"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#f2c200",
+   "b": "#444248"
   },
   "visor": "#f2c200",
   "visorAlpha": 0.45,
@@ -88,6 +98,11 @@
    "a": "#444248",
    "b": "#f3ead3"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#f3ead3",
+   "b": "#444248"
+  },
   "visor": "#f3ead3",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -118,6 +133,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#b5502a"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#b5502a",
+   "b": "#444248"
   },
   "visor": "#b5502a",
   "visorAlpha": 0.45,
@@ -150,6 +170,11 @@
    "a": "#444248",
    "b": "#fafafa"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#fafafa",
+   "b": "#444248"
+  },
   "visor": "#fafafa",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -180,6 +205,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#9cc8e8"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#9cc8e8",
+   "b": "#444248"
   },
   "visor": "#9cc8e8",
   "visorAlpha": 0.45,
@@ -212,6 +242,11 @@
    "a": "#444248",
    "b": "#9b4dff"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#9b4dff",
+   "b": "#444248"
+  },
   "visor": "#9b4dff",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -242,6 +277,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#ff7f66"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#ff7f66",
+   "b": "#444248"
   },
   "visor": "#ff7f66",
   "visorAlpha": 0.45,
@@ -274,6 +314,11 @@
    "a": "#444248",
    "b": "#c8b07a"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#c8b07a",
+   "b": "#444248"
+  },
   "visor": "#c8b07a",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -304,6 +349,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#e8e8e8"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#e8e8e8",
+   "b": "#444248"
   },
   "visor": "#e8e8e8",
   "visorAlpha": 0.45,
@@ -336,6 +386,11 @@
    "a": "#444248",
    "b": "#e0b040"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#e0b040",
+   "b": "#444248"
+  },
   "visor": "#e0b040",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -366,6 +421,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#f0d84a"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#f0d84a",
+   "b": "#444248"
   },
   "visor": "#f0d84a",
   "visorAlpha": 0.45,
@@ -398,6 +458,11 @@
    "a": "#444248",
    "b": "#2f7fe0"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#2f7fe0",
+   "b": "#444248"
+  },
   "visor": "#2f7fe0",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -428,6 +493,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#f27ab0"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#f27ab0",
+   "b": "#444248"
   },
   "visor": "#f27ab0",
   "visorAlpha": 0.45,
@@ -460,6 +530,11 @@
    "a": "#444248",
    "b": "#d0242a"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#d0242a",
+   "b": "#444248"
+  },
   "visor": "#d0242a",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -490,6 +565,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#8fd13a"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#8fd13a",
+   "b": "#444248"
   },
   "visor": "#8fd13a",
   "visorAlpha": 0.45,
@@ -522,6 +602,11 @@
    "a": "#444248",
    "b": "#8a4fe0"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#8a4fe0",
+   "b": "#444248"
+  },
   "visor": "#8a4fe0",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -552,6 +637,11 @@
    "pattern": 6,
    "a": "#e8b84a",
    "b": "#824b0d"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#824b0d",
+   "b": "#e8b84a"
   },
   "visor": "#824b0d",
   "visorAlpha": 0.45,
@@ -584,6 +674,11 @@
    "a": "#2a2a2e",
    "b": "#824b0d"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#824b0d",
+   "b": "#2a2a2e"
+  },
   "visor": "#824b0d",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -614,6 +709,11 @@
    "pattern": 6,
    "a": "#f2f0ea",
    "b": "#824b0d"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#824b0d",
+   "b": "#f2f0ea"
   },
   "visor": "#824b0d",
   "visorAlpha": 0.45,
@@ -646,6 +746,11 @@
    "a": "#c8744a",
    "b": "#824b0d"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#824b0d",
+   "b": "#c8744a"
+  },
   "visor": "#824b0d",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -676,6 +781,11 @@
    "pattern": 6,
    "a": "#dfe4ea",
    "b": "#824b0d"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#824b0d",
+   "b": "#dfe4ea"
   },
   "visor": "#824b0d",
   "visorAlpha": 0.45,
@@ -708,6 +818,11 @@
    "a": "#424243",
    "b": "#824b0d"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#824b0d",
+   "b": "#424243"
+  },
   "visor": "#824b0d",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -738,6 +853,11 @@
    "pattern": 6,
    "a": "#797073",
    "b": "#b9161a"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#b9161a",
+   "b": "#797073"
   },
   "visor": "#b9161a",
   "visorAlpha": 0.45,
@@ -770,6 +890,11 @@
    "a": "#9e6795",
    "b": "#ca9cbc"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#ca9cbc",
+   "b": "#9e6795"
+  },
   "visor": "#ca9cbc",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -800,6 +925,11 @@
    "pattern": 6,
    "a": "#c6d286",
    "b": "#3b9fe8"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#3b9fe8",
+   "b": "#c6d286"
   },
   "visor": "#3b9fe8",
   "visorAlpha": 0.45,
@@ -832,6 +962,11 @@
    "a": "#8b8d92",
    "b": "#c6e32a"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#c6e32a",
+   "b": "#8b8d92"
+  },
   "visor": "#c6e32a",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -862,6 +997,11 @@
    "pattern": 6,
    "a": "#7d9e3a",
    "b": "#53b4b5"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#53b4b5",
+   "b": "#7d9e3a"
   },
   "visor": "#53b4b5",
   "visorAlpha": 0.45,
@@ -894,6 +1034,11 @@
    "a": "#c7f3e3",
    "b": "#2fc8b5"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#2fc8b5",
+   "b": "#c7f3e3"
+  },
   "visor": "#2fc8b5",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -924,6 +1069,11 @@
    "pattern": 6,
    "a": "#fefded",
    "b": "#ccd73e"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#ccd73e",
+   "b": "#fefded"
   },
   "visor": "#ccd73e",
   "visorAlpha": 0.45,
@@ -956,6 +1106,11 @@
    "a": "#ededf5",
    "b": "#f26abc"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#f26abc",
+   "b": "#ededf5"
+  },
   "visor": "#f26abc",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -986,6 +1141,11 @@
    "pattern": 6,
    "a": "#fefefd",
    "b": "#ee55a5"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#ee55a5",
+   "b": "#fefefd"
   },
   "visor": "#ee55a5",
   "visorAlpha": 0.45,
@@ -1018,6 +1178,11 @@
    "a": "#efc0da",
    "b": "#db1374"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#db1374",
+   "b": "#efc0da"
+  },
   "visor": "#db1374",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1048,6 +1213,11 @@
    "pattern": 6,
    "a": "#d0ffa3",
    "b": "#006ee9"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#006ee9",
+   "b": "#d0ffa3"
   },
   "visor": "#006ee9",
   "visorAlpha": 0.45,
@@ -1080,6 +1250,11 @@
    "a": "#ffdef9",
    "b": "#1c61c6"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#1c61c6",
+   "b": "#ffdef9"
+  },
   "visor": "#1c61c6",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1110,6 +1285,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#f9d877"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#f9d877",
+   "b": "#444248"
   },
   "visor": "#f9d877",
   "visorAlpha": 0.45,
@@ -1142,6 +1322,11 @@
    "a": "#444248",
    "b": "#db1374"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#db1374",
+   "b": "#444248"
+  },
   "visor": "#db1374",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1172,6 +1357,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#07beb8"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#07beb8",
+   "b": "#444248"
   },
   "visor": "#07beb8",
   "visorAlpha": 0.45,
@@ -1204,6 +1394,11 @@
    "a": "#444248",
    "b": "#9955bb"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#9955bb",
+   "b": "#444248"
+  },
   "visor": "#9955bb",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1234,6 +1429,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#ffeb97"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#ffeb97",
+   "b": "#444248"
   },
   "visor": "#ffeb97",
   "visorAlpha": 0.45,
@@ -1266,6 +1466,11 @@
    "a": "#444248",
    "b": "#c1121f"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#c1121f",
+   "b": "#444248"
+  },
   "visor": "#c1121f",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1296,6 +1501,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#ef7f99"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#ef7f99",
+   "b": "#444248"
   },
   "visor": "#ef7f99",
   "visorAlpha": 0.45,
@@ -1328,6 +1538,11 @@
    "a": "#444248",
    "b": "#363995"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#363995",
+   "b": "#444248"
+  },
   "visor": "#363995",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1358,6 +1573,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#f1ff0a"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#f1ff0a",
+   "b": "#444248"
   },
   "visor": "#f1ff0a",
   "visorAlpha": 0.45,
@@ -1390,6 +1610,11 @@
    "a": "#444248",
    "b": "#f4e11b"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#f4e11b",
+   "b": "#444248"
+  },
   "visor": "#f4e11b",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1420,6 +1645,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#008080"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#008080",
+   "b": "#444248"
   },
   "visor": "#008080",
   "visorAlpha": 0.45,
@@ -1452,6 +1682,11 @@
    "a": "#444248",
    "b": "#ff9460"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#ff9460",
+   "b": "#444248"
+  },
   "visor": "#ff9460",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1482,6 +1717,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#ed254e"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#ed254e",
+   "b": "#444248"
   },
   "visor": "#ed254e",
   "visorAlpha": 0.45,
@@ -1514,6 +1754,11 @@
    "a": "#e6e1de",
    "b": "#8c0007"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#8c0007",
+   "b": "#e6e1de"
+  },
   "visor": "#8c0007",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1544,6 +1789,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#9eff1f"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#9eff1f",
+   "b": "#444248"
   },
   "visor": "#9eff1f",
   "visorAlpha": 0.45,
@@ -1576,6 +1826,11 @@
    "a": "#363636",
    "b": "#e9165d"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#e9165d",
+   "b": "#363636"
+  },
   "visor": "#e9165d",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1606,6 +1861,11 @@
    "pattern": 6,
    "a": "#edebdd",
    "b": "#810100"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#810100",
+   "b": "#edebdd"
   },
   "visor": "#810100",
   "visorAlpha": 0.45,
@@ -1638,6 +1898,11 @@
    "a": "#e8f4fc",
    "b": "#136cfc"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#136cfc",
+   "b": "#e8f4fc"
+  },
   "visor": "#136cfc",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1668,6 +1933,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#39ff14"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#39ff14",
+   "b": "#444248"
   },
   "visor": "#39ff14",
   "visorAlpha": 0.45,
@@ -1700,6 +1970,11 @@
    "a": "#000000",
    "b": "#c6ff34"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#c6ff34",
+   "b": "#000000"
+  },
   "visor": "#c6ff34",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1730,6 +2005,11 @@
    "pattern": 6,
    "a": "#444248",
    "b": "#faffc7"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#faffc7",
+   "b": "#444248"
   },
   "visor": "#faffc7",
   "visorAlpha": 0.45,
@@ -1762,6 +2042,11 @@
    "a": "#444248",
    "b": "#0088e8"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#0088e8",
+   "b": "#444248"
+  },
   "visor": "#0088e8",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1792,6 +2077,11 @@
    "pattern": 6,
    "a": "#f8f8ff",
    "b": "#eef105"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#eef105",
+   "b": "#f8f8ff"
   },
   "visor": "#eef105",
   "visorAlpha": 0.45,
@@ -1824,6 +2114,11 @@
    "a": "#ffffff",
    "b": "#ef5f18"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#ef5f18",
+   "b": "#ffffff"
+  },
   "visor": "#ef5f18",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1854,6 +2149,11 @@
    "pattern": 6,
    "a": "#ffffff",
    "b": "#ff4f2a"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#ff4f2a",
+   "b": "#ffffff"
   },
   "visor": "#ff4f2a",
   "visorAlpha": 0.45,
@@ -1886,6 +2186,11 @@
    "a": "#ebe1d8",
    "b": "#b9cf32"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#b9cf32",
+   "b": "#ebe1d8"
+  },
   "visor": "#b9cf32",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1916,6 +2221,11 @@
    "pattern": 6,
    "a": "#e2e2c4",
    "b": "#c92f1c"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#c92f1c",
+   "b": "#e2e2c4"
   },
   "visor": "#c92f1c",
   "visorAlpha": 0.45,
@@ -1948,6 +2258,11 @@
    "a": "#6b7052",
    "b": "#6b1c2d"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#6b1c2d",
+   "b": "#6b7052"
+  },
   "visor": "#6b1c2d",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -1978,6 +2293,11 @@
    "pattern": 6,
    "a": "#eedbc8",
    "b": "#6d1012"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#6d1012",
+   "b": "#eedbc8"
   },
   "visor": "#6d1012",
   "visorAlpha": 0.45,
@@ -2010,6 +2330,11 @@
    "a": "#d7d7c7",
    "b": "#c0848a"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#c0848a",
+   "b": "#d7d7c7"
+  },
   "visor": "#c0848a",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2040,6 +2365,11 @@
    "pattern": 6,
    "a": "#e2e2da",
    "b": "#b98391"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#b98391",
+   "b": "#e2e2da"
   },
   "visor": "#b98391",
   "visorAlpha": 0.45,
@@ -2072,6 +2402,11 @@
    "a": "#8da28c",
    "b": "#a4530c"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#a4530c",
+   "b": "#8da28c"
+  },
   "visor": "#a4530c",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2102,6 +2437,11 @@
    "pattern": 6,
    "a": "#828e84",
    "b": "#e4557e"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#e4557e",
+   "b": "#828e84"
   },
   "visor": "#e4557e",
   "visorAlpha": 0.45,
@@ -2134,6 +2474,11 @@
    "a": "#e2c6cb",
    "b": "#a2051d"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#a2051d",
+   "b": "#e2c6cb"
+  },
   "visor": "#a2051d",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2164,6 +2509,11 @@
    "pattern": 6,
    "a": "#a29f4e",
    "b": "#f2d574"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#f2d574",
+   "b": "#a29f4e"
   },
   "visor": "#f2d574",
   "visorAlpha": 0.45,
@@ -2196,6 +2546,11 @@
    "a": "#444248",
    "b": "#f7df87"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#f7df87",
+   "b": "#444248"
+  },
   "visor": "#f7df87",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2226,6 +2581,11 @@
    "pattern": 6,
    "a": "#93ccc1",
    "b": "#f67e66"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#f67e66",
+   "b": "#93ccc1"
   },
   "visor": "#f67e66",
   "visorAlpha": 0.45,
@@ -2258,6 +2618,11 @@
    "a": "#f4ecdc",
    "b": "#ff7300"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#ff7300",
+   "b": "#f4ecdc"
+  },
   "visor": "#ff7300",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2288,6 +2653,11 @@
    "pattern": 6,
    "a": "#8b5fb9",
    "b": "#f5c95b"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#f5c95b",
+   "b": "#8b5fb9"
   },
   "visor": "#f5c95b",
   "visorAlpha": 0.45,
@@ -2320,6 +2690,11 @@
    "a": "#d2a3d9",
    "b": "#f2b705"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#f2b705",
+   "b": "#d2a3d9"
+  },
   "visor": "#f2b705",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2350,6 +2725,11 @@
    "pattern": 6,
    "a": "#b7add5",
    "b": "#c49e1c"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#c49e1c",
+   "b": "#b7add5"
   },
   "visor": "#c49e1c",
   "visorAlpha": 0.45,
@@ -2382,6 +2762,11 @@
    "a": "#439775",
    "b": "#c8cb5d"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#c8cb5d",
+   "b": "#439775"
+  },
   "visor": "#c8cb5d",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2412,6 +2797,11 @@
    "pattern": 6,
    "a": "#d2cbfe",
    "b": "#cdfc8a"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#cdfc8a",
+   "b": "#d2cbfe"
   },
   "visor": "#cdfc8a",
   "visorAlpha": 0.45,
@@ -2444,6 +2834,11 @@
    "a": "#111111",
    "b": "#dc2626"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#dc2626",
+   "b": "#111111"
+  },
   "visor": "#dc2626",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2474,6 +2869,11 @@
    "pattern": 6,
    "a": "#121212",
    "b": "#ff0022"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#ff0022",
+   "b": "#121212"
   },
   "visor": "#ff0022",
   "visorAlpha": 0.45,
@@ -2506,6 +2906,11 @@
    "a": "#ffffff",
    "b": "#dd6211"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#dd6211",
+   "b": "#ffffff"
+  },
   "visor": "#dd6211",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2536,6 +2941,11 @@
    "pattern": 6,
    "a": "#f6f6ee",
    "b": "#d74339"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#d74339",
+   "b": "#f6f6ee"
   },
   "visor": "#d74339",
   "visorAlpha": 0.45,
@@ -2568,6 +2978,11 @@
    "a": "#000000",
    "b": "#e61e32"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#e61e32",
+   "b": "#000000"
+  },
   "visor": "#e61e32",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2598,6 +3013,11 @@
    "pattern": 6,
    "a": "#000000",
    "b": "#6d001a"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#6d001a",
+   "b": "#000000"
   },
   "visor": "#6d001a",
   "visorAlpha": 0.45,
@@ -2630,6 +3050,11 @@
    "a": "#fdfff7",
    "b": "#4176fc"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#4176fc",
+   "b": "#fdfff7"
+  },
   "visor": "#4176fc",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2660,6 +3085,11 @@
    "pattern": 6,
    "a": "#000000",
    "b": "#ac58e9"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#ac58e9",
+   "b": "#000000"
   },
   "visor": "#ac58e9",
   "visorAlpha": 0.45,
@@ -2692,6 +3122,11 @@
    "a": "#f5dabf",
    "b": "#6c151e"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#6c151e",
+   "b": "#f5dabf"
+  },
   "visor": "#6c151e",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2722,6 +3157,11 @@
    "pattern": 6,
    "a": "#252628",
    "b": "#d29f22"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#d29f22",
+   "b": "#252628"
   },
   "visor": "#d29f22",
   "visorAlpha": 0.45,
@@ -2754,6 +3194,11 @@
    "a": "#78e8c5",
    "b": "#dd0027"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#dd0027",
+   "b": "#78e8c5"
+  },
   "visor": "#dd0027",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2784,6 +3229,11 @@
    "pattern": 6,
    "a": "#fffff7",
    "b": "#ffdd57"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#ffdd57",
+   "b": "#fffff7"
   },
   "visor": "#ffdd57",
   "visorAlpha": 0.45,
@@ -2816,6 +3266,11 @@
    "a": "#ff7ae8",
    "b": "#00e5ff"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#00e5ff",
+   "b": "#ff7ae8"
+  },
   "visor": "#00e5ff",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2846,6 +3301,11 @@
    "pattern": 6,
    "a": "#b8aca9",
    "b": "#6b4d48"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#6b4d48",
+   "b": "#b8aca9"
   },
   "visor": "#6b4d48",
   "visorAlpha": 0.45,
@@ -2878,6 +3338,11 @@
    "a": "#ff3c8e",
    "b": "#ffe419"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#ffe419",
+   "b": "#ff3c8e"
+  },
   "visor": "#ffe419",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2908,6 +3373,11 @@
    "pattern": 6,
    "a": "#7942e8",
    "b": "#0077ff"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#0077ff",
+   "b": "#7942e8"
   },
   "visor": "#0077ff",
   "visorAlpha": 0.45,
@@ -2940,6 +3410,11 @@
    "a": "#ff91c8",
    "b": "#7cff1f"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#7cff1f",
+   "b": "#ff91c8"
+  },
   "visor": "#7cff1f",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -2970,6 +3445,11 @@
    "pattern": 6,
    "a": "#f28265",
    "b": "#a200bb"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#a200bb",
+   "b": "#f28265"
   },
   "visor": "#a200bb",
   "visorAlpha": 0.45,
@@ -3002,6 +3482,11 @@
    "a": "#5b209c",
    "b": "#d91537"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#d91537",
+   "b": "#5b209c"
+  },
   "visor": "#d91537",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3032,6 +3517,11 @@
    "pattern": 6,
    "a": "#ff9cd9",
    "b": "#f9ff00"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#f9ff00",
+   "b": "#ff9cd9"
   },
   "visor": "#f9ff00",
   "visorAlpha": 0.45,
@@ -3064,6 +3554,11 @@
    "a": "#2a2a2a",
    "b": "#14ff00"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#14ff00",
+   "b": "#2a2a2a"
+  },
   "visor": "#14ff00",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3094,6 +3589,11 @@
    "pattern": 6,
    "a": "#5500ff",
    "b": "#0019ff"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#0019ff",
+   "b": "#5500ff"
   },
   "visor": "#0019ff",
   "visorAlpha": 0.45,
@@ -3126,6 +3626,11 @@
    "a": "#5e9d1e",
    "b": "#e8c617"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#e8c617",
+   "b": "#5e9d1e"
+  },
   "visor": "#e8c617",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3156,6 +3661,11 @@
    "pattern": 6,
    "a": "#f4f4f4",
    "b": "#ffed00"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#ffed00",
+   "b": "#f4f4f4"
   },
   "visor": "#ffed00",
   "visorAlpha": 0.45,
@@ -3188,6 +3698,11 @@
    "a": "#ff6be8",
    "b": "#00f0ff"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#00f0ff",
+   "b": "#ff6be8"
+  },
   "visor": "#00f0ff",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3218,6 +3733,11 @@
    "pattern": 6,
    "a": "#ffffff",
    "b": "#00ffff"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#00ffff",
+   "b": "#ffffff"
   },
   "visor": "#00ffff",
   "visorAlpha": 0.45,
@@ -3250,6 +3770,11 @@
    "a": "#450075",
    "b": "#ff007a"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#ff007a",
+   "b": "#450075"
+  },
   "visor": "#ff007a",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3280,6 +3805,11 @@
    "pattern": 6,
    "a": "#000000",
    "b": "#ff7842"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#ff7842",
+   "b": "#000000"
   },
   "visor": "#ff7842",
   "visorAlpha": 0.45,
@@ -3312,6 +3842,11 @@
    "a": "#ffce9c",
    "b": "#ff9c3a"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#ff9c3a",
+   "b": "#ffce9c"
+  },
   "visor": "#ff9c3a",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3342,6 +3877,11 @@
    "pattern": 6,
    "a": "#000000",
    "b": "#00ff66"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#00ff66",
+   "b": "#000000"
   },
   "visor": "#00ff66",
   "visorAlpha": 0.45,
@@ -3374,6 +3914,11 @@
    "a": "#c7ffd8",
    "b": "#d900ff"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#d900ff",
+   "b": "#c7ffd8"
+  },
   "visor": "#d900ff",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3404,6 +3949,11 @@
    "pattern": 6,
    "a": "#3a0c00",
    "b": "#ff6600"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#ff6600",
+   "b": "#3a0c00"
   },
   "visor": "#ff6600",
   "visorAlpha": 0.45,
@@ -3436,6 +3986,11 @@
    "a": "#ff8cb3",
    "b": "#e60022"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#e60022",
+   "b": "#ff8cb3"
+  },
   "visor": "#e60022",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3466,6 +4021,11 @@
    "pattern": 6,
    "a": "#000000",
    "b": "#00a6ff"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#00a6ff",
+   "b": "#000000"
   },
   "visor": "#00a6ff",
   "visorAlpha": 0.45,
@@ -3498,6 +4058,11 @@
    "a": "#000a57",
    "b": "#b8ff00"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#b8ff00",
+   "b": "#000a57"
+  },
   "visor": "#b8ff00",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3528,6 +4093,11 @@
    "pattern": 6,
    "a": "#5d2212",
    "b": "#cc702a"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#cc702a",
+   "b": "#5d2212"
   },
   "visor": "#cc702a",
   "visorAlpha": 0.45,
@@ -3560,6 +4130,11 @@
    "a": "#bad2da",
    "b": "#943131"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#943131",
+   "b": "#bad2da"
+  },
   "visor": "#943131",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3590,6 +4165,11 @@
    "pattern": 6,
    "a": "#fde55c",
    "b": "#bc1a0d"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#bc1a0d",
+   "b": "#fde55c"
   },
   "visor": "#bc1a0d",
   "visorAlpha": 0.45,
@@ -3622,6 +4202,11 @@
    "a": "#f8f697",
    "b": "#36cbcc"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#36cbcc",
+   "b": "#f8f697"
+  },
   "visor": "#36cbcc",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3652,6 +4237,11 @@
    "pattern": 6,
    "a": "#ff97bc",
    "b": "#d0f713"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#d0f713",
+   "b": "#ff97bc"
   },
   "visor": "#d0f713",
   "visorAlpha": 0.45,
@@ -3684,6 +4274,11 @@
    "a": "#85c800",
    "b": "#f5f500"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#f5f500",
+   "b": "#85c800"
+  },
   "visor": "#f5f500",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3714,6 +4309,11 @@
    "pattern": 6,
    "a": "#dfff00",
    "b": "#00f5ff"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#00f5ff",
+   "b": "#dfff00"
   },
   "visor": "#00f5ff",
   "visorAlpha": 0.45,
@@ -3746,6 +4346,11 @@
    "a": "#ff10f0",
    "b": "#00ffff"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#00ffff",
+   "b": "#ff10f0"
+  },
   "visor": "#00ffff",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3776,6 +4381,11 @@
    "pattern": 6,
    "a": "#ff0090",
    "b": "#00bfff"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#00bfff",
+   "b": "#ff0090"
   },
   "visor": "#00bfff",
   "visorAlpha": 0.45,
@@ -3808,6 +4418,11 @@
    "a": "#000000",
    "b": "#facd02"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#facd02",
+   "b": "#000000"
+  },
   "visor": "#facd02",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3838,6 +4453,11 @@
    "pattern": 6,
    "a": "#262626",
    "b": "#fff266"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#fff266",
+   "b": "#262626"
   },
   "visor": "#fff266",
   "visorAlpha": 0.45,
@@ -3870,6 +4490,11 @@
    "a": "#bf2b54",
    "b": "#fa6c81"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#fa6c81",
+   "b": "#bf2b54"
+  },
   "visor": "#fa6c81",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3900,6 +4525,11 @@
    "pattern": 6,
    "a": "#d6e85a",
    "b": "#e85b4a"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#e85b4a",
+   "b": "#d6e85a"
   },
   "visor": "#e85b4a",
   "visorAlpha": 0.45,
@@ -3932,6 +4562,11 @@
    "a": "#efa8ac",
    "b": "#1a615d"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#1a615d",
+   "b": "#efa8ac"
+  },
   "visor": "#1a615d",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -3962,6 +4597,11 @@
    "pattern": 6,
    "a": "#cf5c36",
    "b": "#050517"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#050517",
+   "b": "#cf5c36"
   },
   "visor": "#050517",
   "visorAlpha": 0.45,
@@ -3994,6 +4634,11 @@
    "a": "#001a23",
    "b": "#e8f1f2"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#e8f1f2",
+   "b": "#001a23"
+  },
   "visor": "#e8f1f2",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4024,6 +4669,11 @@
    "pattern": 6,
    "a": "#0e79b2",
    "b": "#191923"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#191923",
+   "b": "#0e79b2"
   },
   "visor": "#191923",
   "visorAlpha": 0.45,
@@ -4056,6 +4706,11 @@
    "a": "#9bad50",
    "b": "#393027"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#393027",
+   "b": "#9bad50"
+  },
   "visor": "#393027",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4086,6 +4741,11 @@
    "pattern": 6,
    "a": "#640011",
    "b": "#5b5e28"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#5b5e28",
+   "b": "#640011"
   },
   "visor": "#5b5e28",
   "visorAlpha": 0.45,
@@ -4118,6 +4778,11 @@
    "a": "#ffd166",
    "b": "#210b2c"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#210b2c",
+   "b": "#ffd166"
+  },
   "visor": "#210b2c",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4148,6 +4813,11 @@
    "pattern": 6,
    "a": "#3c896d",
    "b": "#30011e"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#30011e",
+   "b": "#3c896d"
   },
   "visor": "#30011e",
   "visorAlpha": 0.45,
@@ -4180,6 +4850,11 @@
    "a": "#f1c045",
    "b": "#a6171c"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#a6171c",
+   "b": "#f1c045"
+  },
   "visor": "#a6171c",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4210,6 +4885,11 @@
    "pattern": 6,
    "a": "#ffd44a",
    "b": "#fd365d"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#fd365d",
+   "b": "#ffd44a"
   },
   "visor": "#fd365d",
   "visorAlpha": 0.45,
@@ -4242,6 +4922,11 @@
    "a": "#ffa20d",
    "b": "#5a2e5c"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#5a2e5c",
+   "b": "#ffa20d"
+  },
   "visor": "#5a2e5c",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4272,6 +4957,11 @@
    "pattern": 6,
    "a": "#d93b3a",
    "b": "#f3f2c7"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#f3f2c7",
+   "b": "#d93b3a"
   },
   "visor": "#f3f2c7",
   "visorAlpha": 0.45,
@@ -4304,6 +4994,11 @@
    "a": "#006c76",
    "b": "#f65b62"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#f65b62",
+   "b": "#006c76"
+  },
   "visor": "#f65b62",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4334,6 +5029,11 @@
    "pattern": 6,
    "a": "#ffe14e",
    "b": "#192853"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#192853",
+   "b": "#ffe14e"
   },
   "visor": "#192853",
   "visorAlpha": 0.45,
@@ -4366,6 +5066,11 @@
    "a": "#e0d203",
    "b": "#01754c"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#01754c",
+   "b": "#e0d203"
+  },
   "visor": "#01754c",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4396,6 +5101,11 @@
    "pattern": 6,
    "a": "#dcaf30",
    "b": "#2a2c41"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#2a2c41",
+   "b": "#dcaf30"
   },
   "visor": "#2a2c41",
   "visorAlpha": 0.45,
@@ -4428,6 +5138,11 @@
    "a": "#c8ff32",
    "b": "#7030c8"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#7030c8",
+   "b": "#c8ff32"
+  },
   "visor": "#7030c8",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4458,6 +5173,11 @@
    "pattern": 6,
    "a": "#aa8a4a",
    "b": "#4a1d4f"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#4a1d4f",
+   "b": "#aa8a4a"
   },
   "visor": "#4a1d4f",
   "visorAlpha": 0.45,
@@ -4490,6 +5210,11 @@
    "a": "#e3856b",
    "b": "#80c4b7"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#80c4b7",
+   "b": "#e3856b"
+  },
   "visor": "#80c4b7",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4520,6 +5245,11 @@
    "pattern": 6,
    "a": "#5c3a21",
    "b": "#f14d9d"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#f14d9d",
+   "b": "#5c3a21"
   },
   "visor": "#f14d9d",
   "visorAlpha": 0.45,
@@ -4552,6 +5282,11 @@
    "a": "#571e29",
    "b": "#ffffee"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#ffffee",
+   "b": "#571e29"
+  },
   "visor": "#ffffee",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4582,6 +5317,11 @@
    "pattern": 6,
    "a": "#ff0055",
    "b": "#0d0303"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#0d0303",
+   "b": "#ff0055"
   },
   "visor": "#0d0303",
   "visorAlpha": 0.45,
@@ -4614,6 +5354,11 @@
    "a": "#d0ffa3",
    "b": "#000180"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#000180",
+   "b": "#d0ffa3"
+  },
   "visor": "#000180",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4644,6 +5389,11 @@
    "pattern": 6,
    "a": "#f2fdff",
    "b": "#564787"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#564787",
+   "b": "#f2fdff"
   },
   "visor": "#564787",
   "visorAlpha": 0.45,
@@ -4676,6 +5426,11 @@
    "a": "#ffdff9",
    "b": "#621932"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#621932",
+   "b": "#ffdff9"
+  },
   "visor": "#621932",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4706,6 +5461,11 @@
    "pattern": 6,
    "a": "#7fa921",
    "b": "#feffef"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#feffef",
+   "b": "#7fa921"
   },
   "visor": "#feffef",
   "visorAlpha": 0.45,
@@ -4738,6 +5498,11 @@
    "a": "#203727",
    "b": "#e7f240"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#e7f240",
+   "b": "#203727"
+  },
   "visor": "#e7f240",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4768,6 +5533,11 @@
    "pattern": 6,
    "a": "#9400d3",
    "b": "#7fffd4"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#7fffd4",
+   "b": "#9400d3"
   },
   "visor": "#7fffd4",
   "visorAlpha": 0.45,
@@ -4800,6 +5570,11 @@
    "a": "#ddaaff",
    "b": "#fbcf4f"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#fbcf4f",
+   "b": "#ddaaff"
+  },
   "visor": "#fbcf4f",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4830,6 +5605,11 @@
    "pattern": 6,
    "a": "#a8c256",
    "b": "#c33149"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#c33149",
+   "b": "#a8c256"
   },
   "visor": "#c33149",
   "visorAlpha": 0.45,
@@ -4862,6 +5642,11 @@
    "a": "#0a0908",
    "b": "#f2f4f3"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#f2f4f3",
+   "b": "#0a0908"
+  },
   "visor": "#f2f4f3",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4892,6 +5677,11 @@
    "pattern": 6,
    "a": "#ffc300",
    "b": "#581845"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#581845",
+   "b": "#ffc300"
   },
   "visor": "#581845",
   "visorAlpha": 0.45,
@@ -4924,6 +5714,11 @@
    "a": "#8aa832",
    "b": "#331915"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#331915",
+   "b": "#8aa832"
+  },
   "visor": "#331915",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -4954,6 +5749,11 @@
    "pattern": 6,
    "a": "#1f2326",
    "b": "#d6ecf0"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#d6ecf0",
+   "b": "#1f2326"
   },
   "visor": "#d6ecf0",
   "visorAlpha": 0.45,
@@ -4986,6 +5786,11 @@
    "a": "#bad6d6",
    "b": "#2d2a2a"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#2d2a2a",
+   "b": "#bad6d6"
+  },
   "visor": "#2d2a2a",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -5016,6 +5821,11 @@
    "pattern": 6,
    "a": "#7fffd4",
    "b": "#121212"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#121212",
+   "b": "#7fffd4"
   },
   "visor": "#121212",
   "visorAlpha": 0.45,
@@ -5048,6 +5858,11 @@
    "a": "#5ba6ff",
    "b": "#ff6b6b"
   },
+  "gear": {
+   "pattern": 0,
+   "a": "#ff6b6b",
+   "b": "#5ba6ff"
+  },
   "visor": "#ff6b6b",
   "visorAlpha": 0.45,
   "pantsMatch": true
@@ -5078,6 +5893,11 @@
    "pattern": 6,
    "a": "#7fb800",
    "b": "#4a1f3d"
+  },
+  "gear": {
+   "pattern": 0,
+   "a": "#4a1f3d",
+   "b": "#7fb800"
   },
   "visor": "#4a1f3d",
   "visorAlpha": 0.45,

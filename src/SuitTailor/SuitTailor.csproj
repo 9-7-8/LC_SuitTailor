@@ -5,7 +5,7 @@
     <RootNamespace>SuitTailor</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <GameManaged>C:\Program Files (x86)\Steam\steamapps\common\Lethal Company\Lethal Company_Data\Managed</GameManaged>
@@ -19,6 +19,8 @@
   <ItemGroup>
     <EmbeddedResource Include="Resources\regions.bin" LogicalName="SuitTailor.regions.bin" />
     <EmbeddedResource Include="Resources\presets.json" LogicalName="SuitTailor.presets.json" />
+    <EmbeddedResource Include="Resources\textures\heart.png" LogicalName="SuitTailor.textures.heart.png" />
+    <EmbeddedResource Include="Resources\textures\star.png" LogicalName="SuitTailor.textures.star.png" />
   </ItemGroup>
 
   <ItemGroup>

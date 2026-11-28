@@ -24,17 +24,20 @@ env = UnityPy.load(os.path.join(GAME, "sharedassets1.assets"))
 tex = next(o.read() for o in env.objects if o.type.name == "Texture2D" and o.read().m_Name == "ScavengerPlayerModel")
 base = np.asarray(tex.image.convert("RGB").resize((size, size), Image.BILINEAR)).reshape(-1, 3).astype(np.float64)
 L = (0.2126 * base[:, 0] + 0.7152 * base[:, 1] + 0.0722 * base[:, 2]) / 255
-ref = [0.5] + [max(np.median(L[region == r]), 0.02) for r in range(1, 7)]
+ref = [0.5] + [max(np.median(L[region == r]), 0.02) if (region == r).any() else 0.5 for r in range(1, 10)]
 
 def hexc(h): h = h.lstrip("#"); return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], np.float64)
 
 def paint(d):
     outp = base.copy()
-    H = uM - um; w = H / max(4, d.get("stripes", 28))
-    parts = [None, d["shirt"], d["shirt"] if d.get("pantsMatch", True) else d["pants"], d["straps"], d["helmet"], d["backpack"]]
-    for r in range(1, 6):
+    H = uM - um
+    bp = d["backpack"]
+    # region -> part, as Painter.cs: 5 tanks, 7 tank bands, 8 air filters (straps), 9 gloves and boots
+    parts = [None, d["shirt"], d["shirt"] if d.get("pantsMatch", True) else d["pants"], d["straps"], d["helmet"], bp, None, bp, d["straps"], d.get("gear", d["straps"])]
+    for r in (1, 2, 3, 4, 5, 7, 8, 9):
         m = region == r
         p = parts[r]; A, B = hexc(p["a"]), hexc(p["b"])
+        w = H / max(2, p.get("count", d.get("stripes", 28)))
         u, s = U[m], S[m]
         pat = p["pattern"]
         if pat == 1: use_b = np.floor(s / w) % 2 == 1
@@ -42,9 +45,16 @@ def paint(d):
         elif pat == 3: use_b = np.floor((u + s) * 0.7071 / w) % 2 == 1
         elif pat == 4: use_b = np.floor((u - s) * 0.7071 / w) % 2 == 1
         elif pat == 5: use_b = (np.floor(u / w) + np.floor(s / w)) % 2 == 1
-        elif pat == 6: use_b = ~(L[m] > ref[r])
+        elif pat == 6: use_b = np.full(m.sum(), r == 7)
         else: use_b = np.zeros(m.sum(), bool)
         col = np.where(use_b[:, None], B, A)
+        if pat == 8:   # texture: white = A, black = B (rows bottom-up, like Unity)
+            t = np.asarray(Image.open(os.path.join(ROOT, "src", "SuitTailor", "Resources", "textures", p["tex"] + ".png")).convert("L")).astype(np.float64) / 255
+            th, tw = t.shape
+            tx = ((s / w) % 1 * tw).astype(int) % tw
+            ty = (th - 1 - ((u / w) % 1 * th).astype(int)) % th
+            g = t[ty, tx][:, None]
+            col = B * (1 - g) + A * g
         if pat == 7:
             import colorsys
             hh = ((u - um + s - sm) / H * 2) % 1
