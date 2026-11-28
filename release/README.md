@@ -22,7 +22,7 @@ No image editing and no suit texture packs needed: make your own suits and skins
 
 ## 164 preset suits
 
-Start from **164 ready-made suit colour schemes**, kept in their own Presets folder so they don't clutter your suits. Flick through them with the mouse wheel or the up and down arrow keys; picking a suit wears it straight away. *Save copy* turns a preset into your own suit to edit.
+Start from **164 ready-made suit colour schemes**, kept in their own Presets folder so they don't clutter your suits. Flick through them with the mouse wheel or the up and down arrow keys; in a lobby, picking a suit wears it straight away. *Save copy* turns a preset into your own suit to edit.
 
 ![Icy Blue Berry Red preset](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/presets-icy-blue.jpg)
 

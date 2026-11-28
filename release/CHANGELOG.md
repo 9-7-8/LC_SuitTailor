@@ -8,8 +8,11 @@
 - **Mask filters** take the straps (trim) colour instead of staying black.
 - **Pattern dropdown**: patterns and textures are picked from a dropdown, and each part has its own size slider.
 - **Random** button under the hex box for a random colour.
-- Picking a suit wears it straight away, so the *Wear this suit* button is gone. Your edits are worn too.
+- In a lobby, picking a suit wears it straight away, so the *Wear this suit* button is gone. Your edits are worn too.
 - The Cosmetics / Suits tabs now show on the main menu's cosmetics screen; before, they were off the top of the screen.
+- The main menu's Suits tab is for making and editing suits; the suit you wear is picked in a lobby (quick menu → cosmetics).
+- The Suits tab reopens on the suit you picked last, even after a restart.
+- Glow uses the game's own suit material, so only the glowing parts light up.
 - Share codes from 0.1.0 still work.
 
 ## 0.1.0 (2026-11-27)
