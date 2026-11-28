@@ -19,7 +19,7 @@ namespace SuitTailor
             var list = sor.unlockablesList.unlockables;
             var original = list.FirstOrDefault(u => u.suitMaterial != null && u.alreadyUnlocked);
             if (original == null) { Plugin.Log.LogError("[ST] no default suit found; the Tailored Suit can't be added"); return; }
-            Painter.SetTemplate(original.suitMaterial);
+            Painter.SetTemplate(original.suitMaterial, gameSuit: true);
             if (SuitIndex >= 0 && SuitIndex < list.Count && list[SuitIndex].unlockableName == SuitName) return;
             item = JsonUtility.FromJson<UnlockableItem>(JsonUtility.ToJson(original));
             item.unlockableName = SuitName;
