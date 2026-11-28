@@ -4,7 +4,7 @@ Design your own **custom suits** in game. Suit Tailor adds a **Suits** tab to Mo
 
 No image editing and no suit texture packs needed: make your own suits and skins in seconds, save them, and share them with a code.
 
-![Suit editor with the Bubblegum preset](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/presets-bubblegum.jpg)
+![Heart texture on the suit](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/texture-heart.jpg)
 
 ## Suit customization
 
@@ -16,7 +16,7 @@ No image editing and no suit texture packs needed: make your own suits and skins
 - **Colour picker**: a colour square and hue bar, a hex box, and a **Random** button.
 - **Live preview**: the model beside the editor shows the suit as you change it.
 
-![Heart texture on the suit](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/texture-heart.jpg)
+![Suit editor with the Bubblegum preset](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/presets-bubblegum.jpg)
 
 ![Hearts with bright straps](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/hearts-straps.jpg)
 
