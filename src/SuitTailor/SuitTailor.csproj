@@ -54,6 +54,6 @@
     </Exec>
     <Warning Text="NOT DEPLOYED: Lethal Company is running. Close the game, then build again to install." Condition="$(GameRunning.Contains('Lethal Company.exe'))" />
     <MakeDir Directories="$(Profile)\BepInEx\plugins\9_7_8-SuitTailor" Condition="!$(GameRunning.Contains('Lethal Company.exe'))" />
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Profile)\BepInEx\plugins\9_7_8-SuitTailor" Condition="!$(GameRunning.Contains('Lethal Company.exe'))" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Profile)\BepInEx\plugins\9_7_8-SuitTailor\SuitTailor" Condition="!$(GameRunning.Contains('Lethal Company.exe'))" />
   </Target>
 </Project>
