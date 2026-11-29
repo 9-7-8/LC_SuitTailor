@@ -1,5 +1,11 @@
 # Suit Tailor: custom suit maker and suit customization for Lethal Company
 
+![Lethal Company: tested on v81](https://img.shields.io/badge/Lethal%20Company-tested%20on%20v81-d6409f?style=flat-square&labelColor=1d1f24)
+[![needs: BepInEx 5](https://img.shields.io/badge/needs-BepInEx%205-d6409f?style=flat-square&labelColor=1d1f24)](https://thunderstore.io/c/lethal-company/p/BepInEx/BepInExPack/)
+[![needs: MoreCompany](https://img.shields.io/badge/needs-MoreCompany-d6409f?style=flat-square&labelColor=1d1f24)](https://thunderstore.io/c/lethal-company/p/notnotnotswipez/MoreCompany/)
+![who needs it: everyone, to see suits](https://img.shields.io/badge/who%20needs%20it-everyone%2C%20to%20see%20suits-d6409f?style=flat-square&labelColor=1d1f24)
+[![licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-d6409f?style=flat-square&labelColor=1d1f24)](https://github.com/9-7-8/LC_SuitTailor/blob/HEAD/LICENSE)
+
 Design your own **custom suits** in game. Suit Tailor adds a **Suits** tab to MoreCompany's cosmetics screen, in the main menu and in game, with a full **suit editor**: colours, stripes, patterns, textures and glow for every part of the suit. Put on the **Tailored Suit** from the ship's suit rack and you're wearing your design. Your crew sees it too.
 
 No image editing and no suit texture packs needed: make your own suits and skins in seconds, save them, and share them with a code.
@@ -50,3 +56,7 @@ Start from **164 ready-made suit colour schemes**, kept in their own Presets fol
 Source code and issues: https://github.com/9-7-8/LC_SuitTailor
 
 ![MoreCompany cosmetics with the new Suits tab](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/cosmetics-tab.jpg)
+
+## Making a video?
+
+**We'd love to see our mods in YouTube videos!** If you use one, please [open an issue on GitHub](https://github.com/9-7-8/LC_SuitTailor/issues/new) and leave us a comment with the link, so we can watch it.
