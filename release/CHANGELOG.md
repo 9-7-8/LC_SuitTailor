@@ -1,7 +1,9 @@
 # Changelog
 
 ## 0.2.1
-- Cleaned up the build: the DLL no longer includes debug information. Nothing changes in the game.
+- **For mod authors:** other mods can now use Suit Tailor's presets and saved suits (`SuitTailor.Api`).
+- Painted suits on models that are switched off are no longer cleared from memory.
+- Cleaned up the build: the DLL no longer includes debug information.
 
 ## 0.2.0
 - **Custom textures**: drop black-and-white PNGs in the textures folder (there's a button for it) and tile them on any part. White takes colour 1, black colour 2, and greys blend between them. A heart and a star are included as examples.
