@@ -12,7 +12,9 @@
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <GameManaged>C:\Program Files (x86)\Steam\steamapps\common\Lethal Company\Lethal Company_Data\Managed</GameManaged>
+    <!-- HomeBase-dev is a real modpack: it's only read from, for BepInEx and the mods this builds against. Builds only go to TestProfile. -->
     <Profile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\HomeBase-dev</Profile>
+    <TestProfile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\CE-SelfTest-Mods</TestProfile>
   </PropertyGroup>
 
   <ItemGroup>
@@ -47,13 +49,13 @@
     <Reference Include="UnityEngine.JSONSerializeModule"><HintPath>$(GameManaged)\UnityEngine.JSONSerializeModule.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 
-  <!-- After each build, copy the plugin into the HomeBase-dev profile, but never while the game is running. -->
+  <!-- After each build, copy the plugin into the CE-SelfTest-Mods profile, but never while the game is running. -->
   <Target Name="DeployToProfile" AfterTargets="Build">
     <Exec Command="tasklist /FI &quot;IMAGENAME eq Lethal Company.exe&quot; /NH" ConsoleToMSBuild="true" StandardOutputImportance="low" IgnoreExitCode="true">
       <Output TaskParameter="ConsoleOutput" PropertyName="GameRunning" />
     </Exec>
     <Warning Text="NOT DEPLOYED: Lethal Company is running. Close the game, then build again to install." Condition="$(GameRunning.Contains('Lethal Company.exe'))" />
     <MakeDir Directories="$(Profile)\BepInEx\plugins\9_7_8-SuitTailor" Condition="!$(GameRunning.Contains('Lethal Company.exe'))" />
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Profile)\BepInEx\plugins\9_7_8-SuitTailor\SuitTailor" Condition="!$(GameRunning.Contains('Lethal Company.exe'))" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(TestProfile)\BepInEx\plugins\SuitTailor" Condition="!$(GameRunning.Contains('Lethal Company.exe'))" />
   </Target>
 </Project>
