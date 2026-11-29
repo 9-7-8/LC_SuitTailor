@@ -285,7 +285,7 @@ namespace SuitTailor
         {
             if (cache.Count <= MaxCached) return;
             var inUse = new HashSet<Material>();
-            foreach (var r in UnityEngine.Object.FindObjectsOfType<SkinnedMeshRenderer>()) foreach (var m in r.sharedMaterials) if (m != null) inUse.Add(m);
+            foreach (var r in UnityEngine.Object.FindObjectsOfType<SkinnedMeshRenderer>(true)) foreach (var m in r.sharedMaterials) if (m != null) inUse.Add(m);
             foreach (var kv in cache.Where(k => k.Value.Mat != null && !inUse.Contains(k.Value.Mat)).OrderBy(k => k.Value.Used).Take(cache.Count - MaxCached).ToList())
             {
                 var m = kv.Value.Mat;
