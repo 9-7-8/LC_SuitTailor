@@ -28,7 +28,7 @@ The suit is painted onto the game's own suit texture. `tools/bake_regions.py` re
 
 ## Building
 
-`dotnet build -c Release` in `src/SuitTailor` builds the mod and copies it into the HomeBase-dev profile, but only when the game is closed.
+`dotnet build -c Release` in `src/SuitTailor` builds the mod and copies it into a test profile (`TestProfile` in the csproj), but only when the game is closed.
 
 To regenerate the data files:
 

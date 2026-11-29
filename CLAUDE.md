@@ -6,7 +6,7 @@ A Lethal Company mod by the user: a suit designer in a Suits tab of MoreCompany'
 - **Thunderstore:** `9_7_8-SuitTailor`, https://thunderstore.io/c/lethal-company/p/9_7_8/SuitTailor/ — 0.1.0 and 0.2.0 released 2026-11-27, 0.2.1 on 2026-11-28 (categories AI Generated, Suits, Cosmetics, BepInEx, Mods), each with a GitHub release. Upload like Company R&D: old.thunderstore.io upload form, team 9_7_8.
 - **Release:** `python -I tools/package_release.py` → `release/SuitTailor-<version>.zip` (Thunderstore name `SuitTailor`, deps BepInExPack + MoreCompany). Store page text is `release/README.md`.
 - **Store page:** The user wants SEO-rich wording on Thunderstore (suit, suits, custom suit, suit customization, suit colors, skins, cosmetics, MoreCompany) so suit-mod searches find it (2026-11-27).
-- **Build:** `dotnet build -c Release` in `src/SuitTailor` deploys to the HomeBase-dev profile (into `9_7_8-SuitTailor/SuitTailor/`, where the package puts it), never while the game runs. Never put a build in a real modpack: those get the released version from the mod manager (the user, 2026-11-28).
+- **Build:** `dotnet build -c Release` in `src/SuitTailor` copies it to the CE-SelfTest-Mods profile (`TestProfile` in the csproj), never while the game runs. Never put a build in a real modpack (2026.11.27.01 or HomeBase-dev): those get the released version from the mod manager (the user, 2026-11-28).
 - **Logs:** lines tagged `[ST]` in `BepInEx/LogOutput.log` of the profile.
 
 ## Map
