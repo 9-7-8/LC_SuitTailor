@@ -26,6 +26,31 @@ Players without the mod see the Tailored Suit as the plain orange suit.
 
 The suit is painted onto the game's own suit texture. `tools/bake_regions.py` reads the player model from your game install and works out which part of the texture is shirt, pants, straps, helmet, backpack or visor. It also records where each texel sits on the body, so stripes run straight around the suit. The result is `src/SuitTailor/Resources/regions.bin`. Folds and shading are kept from the original; gloves and boots stay as they are.
 
+## Testing
+
+Tested on Lethal Company v81, on one Windows PC, with **one player** only. **Multiplayer hasn't been tested.** Suit Tailor has no automated test of its own: 0.1.0 and 0.2.0 were tried by hand in game, and 0.2.1's interface for other mods (`SuitTailor.Api`) was checked by [Crew Expendable](https://github.com/9-7-8/LC_CrewExpendable)'s automated in-game self-test.
+
+### How a test run works
+
+1. **By hand (0.1.0 and 0.2.0, before each release):** start the game from a small mod profile with MoreCompany, open MoreCompany's cosmetics screen on the main menu, use the Suits tab (make and edit suits, flick through presets), then host a game alone and put on the Tailored Suit from the ship's rack. Anything wrong was fixed and tried again.
+2. **Through Crew Expendable's self-test (0.2.1):** its `tools/selftest.sh` starts the game with a test profile, hosts a LAN game alone on a throwaway save, lands on a moon, places bodies, runs scripted checks and quits, writing a pass/fail list to a file in the profile. With Suit Tailor installed, it checks that Suit Tailor's presets can be read through `SuitTailor.Api` (more than 100 of them), that some bodies wear a Suit Tailor design and some don't, and that every body given a design is really painted with it.
+
+### Runs
+
+| Date | Version | Mods installed | What was checked | Result |
+|---|---|---|---|---|
+| 2026-11-27 | 0.1.0 (before release) | Small profile with MoreCompany | Suits tab, designing, presets, wearing the suit on the ship | Worked. Fixed after feedback: the mouse wheel jumped to the end of the list, the arrow keys didn't step through suits, and one oxygen-tank band wasn't coloured as backpack |
+| 2026-11-27 | 0.2.0 (before release) | Same | Glow, main-menu Suits tab | Glow first turned the whole suit white; after the fix it was confirmed working in game. The main-menu tab was changed to only make and edit suits |
+| 2026-11-28 | 0.2.1 | Crew Expendable, LethalLib, MoreCompany, Suit Tailor | Crew Expendable's self-test on Titan, including the Suit Tailor checks above | Several runs; the last passed 66 of 66 |
+| 2026-11-28 | 0.2.1 | A copy of a real modpack (171 plugins), including More Suits and TooManySuits | Crew Expendable's full-pack test on Experimentation | Suit Tailor loaded with the rest. The one failed check was about another mod's scrap, not suits |
+
+### Not tested
+
+- Anything with a second player: seeing each other's designs, players joining late, a player without the mod seeing the plain orange suit, and share codes passed between two people.
+- Designs on dead player bodies and on Masked copying a player, in a real game.
+- Each 0.2.0 feature on its own (custom textures, gloves and boots, tank bands, mask filters, Random). Only glow and the main-menu tab are recorded as checked.
+- Changing suits from the quick menu mid-game, and the suit on the rack alongside More Suits or TooManySuits (they were installed in the full-pack test, but it didn't look at suits).
+
 ## Building
 
 `dotnet build -c Release` in `src/SuitTailor` builds the mod and copies it into a test profile (`TestProfile` in the csproj), but only when the game is closed.
