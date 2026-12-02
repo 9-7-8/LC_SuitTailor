@@ -30,6 +30,8 @@ The suit is painted onto the game's own suit texture. `tools/bake_regions.py` re
 
 **Help test it with two players:** [how to test](https://9-7-8.github.io/LC_SuitTailor/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
+**Test logs:** [automated two-client LAN checks](https://github.com/9-7-8/LC_SuitTailor/tree/master/test-logs): two copies of the game on one PC over LAN, driven by a test plugin. They catch basic multiplayer errors; they are our own automated checks, not human play.
+
 Lethal Company v81, on one Windows PC, with **one player** only. **No human multiplayer play has been done yet**, so anything between two players is untested. 0.1.0 and 0.2.0 were played by hand alone. Suit Tailor has no automated check of its own; 0.2.1's interface for other mods (`SuitTailor.Api`) was exercised by [Crew Expendable](https://github.com/9-7-8/LC_CrewExpendable)'s automated in-game self-test. Those runs are our own automated checks, not proof that it has been tested.
 
 ### How a test run works
