@@ -28,7 +28,7 @@ The suit is painted onto the game's own suit texture. `tools/bake_regions.py` re
 
 ## Testing
 
-Tested on Lethal Company v81, on one Windows PC, with **one player** only. **Multiplayer hasn't been tested.** Suit Tailor has no automated test of its own: 0.1.0 and 0.2.0 were tried by hand in game, and 0.2.1's interface for other mods (`SuitTailor.Api`) was checked by [Crew Expendable](https://github.com/9-7-8/LC_CrewExpendable)'s automated in-game self-test.
+Lethal Company v81, on one Windows PC, with **one player** only. **No human multiplayer play has been done yet**, so anything between two players is untested. 0.1.0 and 0.2.0 were played by hand alone. Suit Tailor has no automated check of its own; 0.2.1's interface for other mods (`SuitTailor.Api`) was exercised by [Crew Expendable](https://github.com/9-7-8/LC_CrewExpendable)'s automated in-game self-test. Those runs are our own automated checks, not proof that it has been tested.
 
 ### How a test run works
 
@@ -51,6 +51,8 @@ Tested on Lethal Company v81, on one Windows PC, with **one player** only. **Mul
 - Each 0.2.0 feature on its own (custom textures, gloves and boots, tank bands, mask filters, Random). Only glow and the main-menu tab are recorded as checked.
 - Changing suits from the quick menu mid-game, and the suit on the rack alongside More Suits or TooManySuits (they were installed in the full-pack test, which checked suits on bodies, not the rack).
 
+Every run, one row each: [TESTING.md](TESTING.md#every-test-run-17).
+
 ## Building
 
 `dotnet build -c Release` in `src/SuitTailor` builds the mod and copies it into a test profile (`TestProfile` in the csproj), but only when the game is closed.
@@ -64,28 +66,3 @@ To regenerate the data files:
 ## Licence
 
 GPL-3.0, like Company R&D.
-
-<details>
-<summary>Every test run (17)</summary>
-
-| Date | Mod version | Game | Players | Other mods installed | What was done | Result |
-|---|---|---|---|---|---|---|
-| 2026-11-27 | 0.1.0 (before release) | v81 | 1 | Small profile with MoreCompany | Played by hand (number of sessions not recorded): Suits tab, designing, presets, wearing the suit on the ship | Worked; scrolling, arrow keys and a backpack band fixed after it |
-| 2026-11-27 | 0.2.0 (before release) | v81 | 1 | Same | Played by hand (number of sessions not recorded): glow, main-menu Suits tab | Glow turned the suit white at first; after the fix it worked |
-| 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Crew Expendable, LethalLib, MoreCompany | Crew Expendable self-test, run 1 | 23 of 23 passed |
-| 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Same | Crew Expendable self-test on Titan | 27 of 27 passed |
-| 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Same | Crew Expendable self-test on Titan | 40 passed, 1 failed (a Crew Expendable note; fixed) |
-| 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Same | Crew Expendable self-test on Titan | 57 of 57 passed |
-| 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Same | Crew Expendable self-test on Titan | 48 passed, 2 failed (the test grabbed the wrong item; test fixed) |
-| 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Same | Crew Expendable self-test on Titan | 66 of 66 passed, including "Suit Tailor's suits can be used" (164 presets, 1 saved suit) and "some bodies wear a design" |
-| 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Same + Mirage and what it needs | Crew Expendable self-test on Titan | 65 passed, 1 failed (Crew Expendable's Mirage limit; fixed) |
-| 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Same + Mirage | Crew Expendable self-test on Titan | 72 of 72 passed |
-| 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Crew Expendable, LethalLib, MoreCompany, Remnants | Crew Expendable self-test on Titan | 72 passed, 1 failed (the test's own order; fixed). Suit Tailor checks passed |
-| 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Same as the Mirage runs | Crew Expendable self-test on Titan | Stopped for low memory before its checks; no result |
-| 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Same as the Mirage runs | Crew Expendable self-test on Titan | 77 of 77 passed, Suit Tailor checks included |
-| 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Crew Expendable, LethalLib, MoreCompany, Company R&D | Crew Expendable self-test on Titan | 81 of 81 passed |
-| 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Same | Crew Expendable self-test on Titan | 83 of 83 passed, Suit Tailor checks included |
-| 2026-11-28 | 0.2.1 | v81 | 1 | Copy of a real modpack (171 plugins, with More Suits and TooManySuits) | Crew Expendable full-pack test on Experimentation | 60 passed, 3 failed (scrap totals with GeneralImprovements, MoreCompany cosmetics' physics, another mod's items; none about suits) |
-| 2026-11-28 | 0.2.1 | v81 | 1 | Same | Crew Expendable full-pack retest on Experimentation | 63 passed, 1 failed (another mod's items). Suit Tailor checks passed |
-
-</details>

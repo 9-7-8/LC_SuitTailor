@@ -22,4 +22,4 @@ A Lethal Company mod by the user: a suit designer in a Suits tab of MoreCompany'
 | `tools/bake_regions.py` | Builds `Resources/regions.bin` from the game's player model |
 | `tools/make_presets.py` | 164 presets from Company R&D's `palettes.json` (panels → suit, metal → helmet, trim → straps, visor = trim translucent, backpack = metal + trim) |
 | `tools/paint_preview.py`, `tools/render_preview.py` | Offline renders of suits |
-| `TESTING.md` | What still needs checking in game |
+| `TESTING.md` | What still needs checking in game, and every test run (moved out of the READMEs 2026-12-02) |
