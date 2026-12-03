@@ -23,6 +23,8 @@ namespace SuitTailor
         /// <summary>The design this player wears when they put on the Tailored Suit.</summary>
         public static Design Worn { get; private set; }
         public static event Action WornChanged;
+        /// <summary>After every save (the saved designs may have changed).</summary>
+        public static event Action MineChanged;
 
         static string Dir => Path.Combine(Application.persistentDataPath, "SuitTailor");
         static string FilePath => Path.Combine(Dir, "designs.json");
@@ -69,6 +71,7 @@ namespace SuitTailor
                 File.Move(tmp, FilePath);
             }
             catch (Exception e) { Plugin.Log.LogError($"Couldn't save designs: {e.Message}"); }
+            MineChanged?.Invoke();
         }
 
         public static void Wear(Design d)

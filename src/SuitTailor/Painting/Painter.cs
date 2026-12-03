@@ -86,6 +86,7 @@ namespace SuitTailor
             if (cache.Count <= MaxCached) return;
             var inUse = new HashSet<Material>();
             foreach (var r in UnityEngine.Object.FindObjectsOfType<SkinnedMeshRenderer>(true)) foreach (var m in r.sharedMaterials) if (m != null) inUse.Add(m);
+            foreach (var m in SharedSuits.Materials) inUse.Add(m);   // slots on the rack keep theirs even on a page nobody is looking at
             foreach (var kv in cache.Where(k => k.Value.Mat != null && !inUse.Contains(k.Value.Mat)).OrderBy(k => k.Value.Used).Take(cache.Count - MaxCached).ToList())
             {
                 DestroyMat(kv.Value.Mat);
