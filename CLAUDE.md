@@ -12,13 +12,12 @@ A Lethal Company mod by the user: a suit designer in a Suits tab of MoreCompany'
 ## Map
 | Path | What |
 |---|---|
-| `src/SuitTailor/Design.cs` | A design and its share code (`ST1-` + base64url) |
-| `src/SuitTailor/Library.cs` | Saved designs (`%USERPROFILE%/AppData/LocalLow/ZeekerssRBLX/Lethal Company/SuitTailor/designs.json`) and presets |
-| `src/SuitTailor/Painter.cs` | Paints textures from designs (worker thread), cache and live preview |
-| `src/SuitTailor/Suits.cs` | The "Tailored Suit" rack unlockable; applies designs to players, bodies, Masked |
+| `src/SuitTailor/Designs/` | A design and its share code (`Design.cs`, `Design.ShareCode.cs`: `ST1-` + base64url), `Part`, `Pattern`, `PresetJson`; `Library.cs`: saved designs (`%USERPROFILE%/AppData/LocalLow/ZeekerssRBLX/Lethal Company/SuitTailor/designs.json`) and presets |
+| `src/SuitTailor/Painting/` | `Painter` partials (cache, Template, Preview, Materials, Paint on a worker thread), `RegionMap` (regions.bin), `PixelMath`, `Textures` (the textures folder), `Pump` |
+| `src/SuitTailor/Suits/` | `Suits.cs`: the "Tailored Suit" rack unlockable, applies designs to players, bodies, Masked; `SuitPatches.cs`: its game patches, one class per method |
 | `src/SuitTailor/Api.cs` | For other mods (Crew Expendable uses it): designs as share codes, and painting one onto a renderer. Don't rename anything in it |
-| `src/SuitTailor/Net.cs` | Named messages: everyone's worn design, host relays |
-| `src/SuitTailor/TailorTab.cs`, `UiKit.cs`, `ColorPicker.cs` | The UI inside MoreCompany's screen |
+| `src/SuitTailor/Network/Net.cs` | Named messages: everyone's worn design, host relays |
+| `src/SuitTailor/UI/` | The UI inside MoreCompany's screen: `TailorTab` partials (Layout, List, Editor, PatternDropdown, Actions), `CosmeticGuiPatch`, `Ui`/`UiButton` helpers, `ColorPicker`, `Widgets/` |
 | `tools/bake_regions.py` | Builds `Resources/regions.bin` from the game's player model |
 | `tools/make_presets.py` | 164 presets from Company R&D's `palettes.json` (panels → suit, metal → helmet, trim → straps, visor = trim translucent, backpack = metal + trim) |
 | `tools/paint_preview.py`, `tools/render_preview.py` | Offline renders of suits |

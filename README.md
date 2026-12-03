@@ -39,17 +39,25 @@ None. The mod has no BepInEx config entries (no `Config.Bind` calls), so there i
 
 | File | Class | Job |
 |---|---|---|
-| `src/SuitTailor/Plugin.cs` | `Plugin`, `Pump` | Entry point. Loads the region map, presets, saved designs and textures, then applies Harmony patches **class by class** (`CreateClassProcessor(t).Patch()` in a try/catch per class, so one patch the game no longer matches can't stop the rest). Creates a hidden `DontDestroyOnLoad` object whose `Pump.Update` finishes paint jobs each frame. |
-| `src/SuitTailor/Design.cs` | `Design`, `Part`, `Pattern` | A design (name, six parts, visor colour/alpha/glow, pants-match flag) and its share code. Code format `ST1-` + base64url of a versioned byte layout (version 3 now; versions 1 and 2 still parse). `LookKey()` is the code without the name, used as the paint cache key. |
-| `src/SuitTailor/Library.cs` | `Library` | Presets (embedded `presets.json`) and the player's saved designs and worn design (`designs.json`, Newtonsoft.Json). Raises `WornChanged` when the worn design changes. |
-| `src/SuitTailor/Textures.cs` | `Textures` | The textures folder next to `designs.json`: creates it with the two examples, loads every PNG (up to 1024 px a side) as greyscale for the Texture pattern. |
-| `src/SuitTailor/Painter.cs` | `Painter` | Paints 1024×1024 suit textures from designs on a worker thread (`Task.Run`), plus a 512×512 emission texture when anything glows. Keeps the vanilla texture's folds and shading by scaling each texel's luminance. Caches up to 16 painted materials (about 5 MB each), trimming the least recently used ones that no `SkinnedMeshRenderer` still uses. Separate live-preview job for the designer. |
-| `src/SuitTailor/Resources/regions.bin` | (data) | Gzipped map from texel to part (10 regions) plus each texel's body coordinates, so stripes run straight around the body. Built by `tools/bake_regions.py`. |
-| `src/SuitTailor/Suits.cs` | `Suits` + the patch classes | Registers the Tailored Suit unlockable and applies designs to players, the rack suit, dead bodies and Masked. All game patches except the cosmetics-screen one live here. |
-| `src/SuitTailor/Net.cs` | `Net` | Shares everyone's worn design over Netcode named messages (below). |
+| `src/SuitTailor/Plugin.cs` | `Plugin` | Entry point. Loads the region map, presets, saved designs and textures, then applies Harmony patches **class by class** (`CreateClassProcessor(t).Patch()` in a try/catch per class, so one patch the game no longer matches can't stop the rest). Creates a hidden `DontDestroyOnLoad` object with a `Pump`. |
 | `src/SuitTailor/Api.cs` | `Api` | Public interface for other mods. Names and parameters are frozen so mods can find them by reflection. |
-| `src/SuitTailor/TailorTab.cs` | `TailorTab`, `Ticker`, `WheelStep`, `ArrowKeys`, `CosmeticGuiPatch` | The Suits tab built into MoreCompany's `CosmeticsScreen`: Cosmetics/Suits tab buttons, folder list, part editor, preview on MoreCompany's display model, copy/paste code, mouse-wheel and arrow-key stepping. |
-| `src/SuitTailor/UiKit.cs`, `ColorPicker.cs` | `Ui`, `ColorPicker` | uGUI helpers and the colour square / hue bar / hex picker. |
+| `src/SuitTailor/Designs/Design.cs`, `Design.ShareCode.cs` | `Design` | A design (name, six parts, visor colour/alpha/glow, pants-match flag), and its share code: `ST1-` + base64url of a versioned byte layout (version 3 now; versions 1 and 2 still parse). `LookKey()` is the code without the name, used as the paint cache key. |
+| `src/SuitTailor/Designs/Part.cs`, `Pattern.cs` | `Part`, `Pattern` | One part of a design (pattern, two colours, glow, stripe size, texture name); the pattern numbers stored in share codes. |
+| `src/SuitTailor/Designs/PresetJson.cs` | `PresetJson`, `PresetPartJson` | The shape of the embedded `presets.json`. |
+| `src/SuitTailor/Designs/Library.cs` | `Library` | Presets (embedded `presets.json`) and the player's saved designs and worn design (`designs.json`, Newtonsoft.Json). Raises `WornChanged` when the worn design changes. |
+| `src/SuitTailor/Painting/RegionMap.cs` | `RegionMap` | Reads the embedded `regions.bin`: each texel's part and body coordinates. |
+| `src/SuitTailor/Painting/Painter.cs` (+ `Painter.Template.cs`, `.Preview.cs`, `.Materials.cs`, `.Paint.cs`) | `Painter` | Paints 1024×1024 suit textures from designs on a worker thread (`Task.Run`, `Painter.Paint.cs`), plus a 512×512 emission texture when anything glows. Keeps the vanilla texture's folds and shading by scaling each texel's luminance (`Painter.Template.cs` reads the vanilla texture back once). Caches up to 16 painted materials (about 5 MB each), trimming the least recently used ones that no `SkinnedMeshRenderer` still uses (`Painter.cs`). Separate live-preview job for the designer (`Painter.Preview.cs`). Texture and shader-keyword setup, including the glow variant, in `Painter.Materials.cs`. |
+| `src/SuitTailor/Painting/PixelMath.cs` | `PixelMath` | Pure colour and number helpers used by the worker threads. |
+| `src/SuitTailor/Painting/Textures.cs` | `Textures` | The textures folder next to `designs.json`: creates it with the two examples, loads every PNG (up to 1024 px a side) as greyscale for the Texture pattern. |
+| `src/SuitTailor/Painting/Pump.cs` | `Pump` | `Update` finishes paint jobs each frame. |
+| `src/SuitTailor/Resources/regions.bin` | (data) | Gzipped map from texel to part (10 regions) plus each texel's body coordinates, so stripes run straight around the body. Built by `tools/bake_regions.py`. |
+| `src/SuitTailor/Suits/Suits.cs` | `Suits` | Registers the Tailored Suit unlockable and applies designs to players, the rack suit, dead bodies and Masked. |
+| `src/SuitTailor/Suits/SuitPatches.cs` | `RegisterSuitPatch`, `SwitchSuitPatch`, `RackSuitPatch`, `DeadBodyPatch`, `MaskedSuitPatch` | The game patches (below), one class per patched method. |
+| `src/SuitTailor/Network/Net.cs` | `Net` | Shares everyone's worn design over Netcode named messages (below). |
+| `src/SuitTailor/UI/TailorTab.cs` (+ `.Layout.cs`, `.List.cs`, `.Editor.cs`, `.PatternDropdown.cs`, `.Actions.cs`) | `TailorTab` | The Suits tab built into MoreCompany's `CosmeticsScreen`: Cosmetics/Suits tab buttons (`TailorTab.cs`), building the panel (`Layout`), folder list and wearing what's picked (`List`), part editor (`Editor`), pattern dropdown (`PatternDropdown`), new/save/delete/copy/paste (`Actions`). Previews on MoreCompany's display model. |
+| `src/SuitTailor/UI/CosmeticGuiPatch.cs` | `CosmeticGuiPatch` | Adds the tab after MoreCompany builds its cosmetics screen. |
+| `src/SuitTailor/UI/Ui.cs`, `UiButton.cs`, `ColorPicker.cs` | `Ui`, `UiButton`, `ColorPicker` | uGUI helpers (rectangles, buttons, inputs, sliders, scroll lists) and the colour square / hue bar / hex picker. |
+| `src/SuitTailor/UI/Widgets/` | `Ticker`, `WheelStep`, `ArrowKeys` | Small components: the tab's per-frame work, mouse-wheel stepping by rows, arrow-key stepping through the list. |
 
 ### Flow
 
