@@ -24,6 +24,7 @@ namespace SuitTailor
         public static GameObject Button => button;
         public static GameObject Screen => screen;
         public static PreviewModel Preview => preview;
+        public static TailorTab Tab => tab;
 
         /// <summary>Main menu: an overlay canvas of our own (MoreCompany uses its own canvas there too).</summary>
         public static void BuildForMainMenu()

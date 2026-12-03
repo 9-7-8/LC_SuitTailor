@@ -14,7 +14,8 @@ A Lethal Company (v81) BepInEx mod for designing your own suit: a **Suits** tab 
 
 - **A designer for six parts** of the suit: shirt, pants (or *Same as shirt*), straps (also the mask's air filters), helmet, backpack (tanks and the bands round them), and gloves and boots. The visor gets its own colour, tint strength and glow.
 - **Colours** from a colour square and hue bar, a hex box, or *Random*.
-- **Patterns per part**, picked from a dropdown: solid, vertical, horizontal, diagonal-left and diagonal-right stripes, checkerboard and *Texture*; the backpack also has *Tanks + bands* (tanks one colour, the bands round them another). A *Rainbow* pattern exists only in presets (the editor shows it but can't pick it). Each part has its own size slider (stripes or tiles per body height, default 28).
+- **Patterns per part**, picked from a dropdown: solid, vertical, horizontal, diagonal-left and diagonal-right stripes, checkerboard, *Texture* and (0.3.1) *Skeleton* on the shirt, pants and gloves and boots; the backpack also has *Tanks + bands* (tanks one colour, the bands round them another). A *Rainbow* pattern exists only in presets (the editor shows it but can't pick it). Each part has its own size slider (stripes or tiles per body height, default 28).
+- **Skeleton pattern** (0.3.1): bones in colour 1 (*Bones*) on colour 2 (*Suit*): ribs, spine and arm bones on the shirt, pelvis and leg bones on the pants, hand bones on the gloves. The mask (`Resources/skeleton.bin`, `Painting/SkeletonMask.cs`) is one byte per texel, laid out like `regions.bin`; `tools/make_skeleton.py` makes it from More Suits' MIT-licensed `Skeleton.png` (x753), keeping only near-white texels on those three parts. Share codes store it as pattern 9; 0.3.0 and older read it as solid colour 1.
 - **Custom textures:** black-and-white PNGs in a textures folder (a button opens it) tile on any part. White takes colour 1, black colour 2, greys blend, transparent counts as black. A heart and a star are written there as examples the first time. A player who lacks a texture sees that part in colour 1.
 - **Glow:** any part, and the visor, can glow in its own colours (an emission texture on the game's suit material).
 - **Saved designs** in `%USERPROFILE%/AppData/LocalLow/ZeekerssRBLX/Lethal Company/SuitTailor/designs.json` (Unity's `Application.persistentDataPath`), so they survive new saves, other mod profiles and reinstalls. The Suits tab reopens on the suit picked last.
@@ -31,9 +32,9 @@ Players without the mod see the Tailored Suit as the plain orange suit.
 |---|---|---|---|
 | ![](docs/screenshots/hearts-straps.jpg) | ![](docs/screenshots/presets-bubblegum.jpg) | ![](docs/screenshots/presets-icy-blue.jpg) | ![](docs/screenshots/texture-heart.jpg) |
 
-| Without MoreCompany: the button in the quick menu | and the screen it opens |
-|---|---|
-| ![](docs/screenshots/own-button.jpg) | ![](docs/screenshots/own-screen.jpg) |
+| Without MoreCompany: the button in the quick menu | and the screen it opens | Skeleton pattern |
+|---|---|---|
+| ![](docs/screenshots/own-button.jpg) | ![](docs/screenshots/own-screen.jpg) | ![](docs/screenshots/skeleton.jpg) |
 
 ### Configuration
 
@@ -72,6 +73,7 @@ Designs themselves are chosen in the designer and saved in `designs.json`.
 | `src/SuitTailor/UI/PreviewModel.cs` | `PreviewModel` | The own screen's 3D model: a copy of the Masked enemy prefab's player model (mask, scripts, colliders and physics removed), standing at y = -2400 with its own camera and HDRP lights, drawn into a RenderTexture; drag to turn. |
 | `src/SuitTailor/Suits/SharedSuits.cs` | `SharedSuits` | Shared suits: 64 extra unlockable slots appended on every machine, the host's slot table, hanging and taking down rack suits, painting each slot. |
 | `src/SuitTailor/Config/` | `Settings`, `LethalConfigSupport` | The config entry and the optional LethalConfig registration (reflection only). |
+| `src/SuitTailor/Painting/SkeletonMask.cs`, `Resources/skeleton.bin` | `SkeletonMask` | The Skeleton pattern's bone mask (built by `tools/make_skeleton.py`; credits in `CREDITS.md`). |
 | `src/SuitTailor/Resources/button.png` | | The button picture: the mod icon on a transparent background (`tools/make_button.py`). |
 | `src/SuitTailor/Tests/` | `SelfTest`, `UiTest` | Debug-only in-game self-tests (`--st-selftest`, `--st-ui`); never compiled into Release. |
 | `src/SuitTailor/UI/Ui.cs`, `UiButton.cs`, `ColorPicker.cs` | `Ui`, `UiButton`, `ColorPicker` | uGUI helpers (rectangles, buttons, inputs, sliders, scroll lists) and the colour square / hue bar / hex picker. |
@@ -158,7 +160,7 @@ Lethal Company v81, on one Windows PC. **No human multiplayer play has been done
 - [2026-12-03, our six mods together](test-logs/2026-12-03-automated-2client-lan-our-six-mods/summary.md): PASS.
 - [2026-12-03, 0.3.0 without MoreCompany](test-logs/2026-12-03-automated-2client-lan-st030-no-morecompany/summary.md) (More Suits + TooManySuits): Suit Tailor's own self-test, 22 of 22 on host and client: shared suits on the rack (painted, named, last, up and down as suits are saved and dropped, the client wearing one is drawn in it on the host) and the quick-menu button and screen.
 - [2026-12-03, 0.3.0 with MoreCompany](test-logs/2026-12-03-automated-2client-lan-st030-with-morecompany/summary.md): 14 of 14 on host and client, and the Suits tab was added to MoreCompany's screen.
-- Main menu without MoreCompany (`--st-ui`, one copy): 6 of 6, button in the lower right, opens the designer, preview model in the worn suit, closes.
+- Main menu without MoreCompany (`--st-ui`, one copy): 6 of 6, button in the lower right, opens the designer, preview model in the worn suit, closes. With 0.3.1: 8 of 8, adding the skeleton mask and the preview showing white bones on a black suit.
 
 ### Not tested
 
@@ -205,4 +207,4 @@ These are our own automated checks, plus hand play where the rows say so, all wi
 
 ## Licence and credits
 
-GPL-3.0, like Company R&D. Presets come from Company R&D's robot palettes. With [MoreCompany](https://thunderstore.io/c/lethal-company/p/notnotnotswipez/MoreCompany/) (by notnotnotswipez) the designer is built into its cosmetics screen, and without it Suit Tailor's own button sits where MoreCompany's does (our own code and picture); the Tailored Suit is added the way More Suits adds suits.
+GPL-3.0, like Company R&D. Presets come from Company R&D's robot palettes. The Skeleton pattern's bone shapes come from [More Suits](https://github.com/x753/Lethal-Company-More-Suits)' skeleton suit by x753 (MIT; notice in [CREDITS.md](CREDITS.md), shipped in the package). With [MoreCompany](https://thunderstore.io/c/lethal-company/p/notnotnotswipez/MoreCompany/) (by notnotnotswipez) the designer is built into its cosmetics screen, and without it Suit Tailor's own button sits where MoreCompany's does (our own code and picture); the Tailored Suit is added the way More Suits adds suits.

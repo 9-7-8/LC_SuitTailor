@@ -52,6 +52,7 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     z.write(os.path.join(R, "release/README.md"), "README.md")
     z.write(os.path.join(R, "release/CHANGELOG.md"), "CHANGELOG.md")
     z.write(os.path.join(R, "LICENSE"), "LICENSE")
+    z.write(os.path.join(R, "CREDITS.md"), "CREDITS.md")   # More Suits' MIT notice (Skeleton pattern)
     z.write(dll, "plugins/SuitTailor/SuitTailor.dll")
 print("PACKAGE", out, os.path.getsize(out) // 1024, "KB")
 for i in zipfile.ZipFile(out).infolist(): print("  ", i.filename, i.file_size)

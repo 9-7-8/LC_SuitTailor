@@ -5,7 +5,7 @@
     <RootNamespace>SuitTailor</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
-    <Version>0.3.0</Version>
+    <Version>0.3.1</Version>
     <!-- no debug file: it would put this PC's folder path inside the DLL -->
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
@@ -33,6 +33,7 @@
   <ItemGroup>
     <EmbeddedResource Include="Resources\regions.bin" LogicalName="SuitTailor.regions.bin" />
     <EmbeddedResource Include="Resources\presets.json" LogicalName="SuitTailor.presets.json" />
+    <EmbeddedResource Include="Resources\skeleton.bin" LogicalName="SuitTailor.skeleton.bin" />
     <EmbeddedResource Include="Resources\button.png" LogicalName="SuitTailor.button.png" />
     <EmbeddedResource Include="Resources\textures\heart.png" LogicalName="SuitTailor.textures.heart.png" />
     <EmbeddedResource Include="Resources\textures\star.png" LogicalName="SuitTailor.textures.star.png" />

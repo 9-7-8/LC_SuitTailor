@@ -18,6 +18,7 @@ namespace SuitTailor
             var options = new List<(string label, Pattern pat, string tex)>();
             for (int i = 0; i <= (int)Pattern.Checker; i++) options.Add((PatternLabels[i], (Pattern)i, ""));
             if (part == Design.Backpack) options.Add((PatternLabels[(int)Pattern.TwoTone], Pattern.TwoTone, ""));
+            if (SkeletonMask.HasBones(part)) options.Add((PatternLabels[(int)Pattern.Skeleton], Pattern.Skeleton, ""));
             if (p.Pattern == Pattern.Rainbow) options.Add((PatternLabels[(int)Pattern.Rainbow], Pattern.Rainbow, ""));
             foreach (var n in Textures.Names) options.Add(($"Texture: {n}", Pattern.Texture, n));
 

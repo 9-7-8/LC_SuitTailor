@@ -63,6 +63,7 @@ namespace SuitTailor
                         var t = texs[r];
                         c = t == null ? p.A : Lerp(p.B, p.A, Textures.Sample(t, s / w, u / w));   // white = colour 1, black = colour 2
                         break;
+                    case Pattern.Skeleton: c = SkeletonMask.Bone == null ? p.A : Lerp(p.B, p.A, SkeletonMask.Bone[i] / 255f); break;   // bones = colour 1
                     default: c = p.A; break;
                 }
                 outPx[i] = new Color32(B(c.r * shade), B(c.g * shade), B(c.b * shade), 255);

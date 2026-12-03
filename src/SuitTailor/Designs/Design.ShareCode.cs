@@ -68,7 +68,7 @@ namespace SuitTailor
                     var pat = b[i++];
                     var part = new Part
                     {
-                        Pattern = pat <= (byte)Pattern.Texture ? (Pattern)pat : Pattern.Solid,
+                        Pattern = pat <= (byte)Pattern.Skeleton ? (Pattern)pat : Pattern.Solid,   // a newer pattern this version lacks: solid colour 1
                         A = new Color32(b[i++], b[i++], b[i++], 255),
                         B = new Color32(b[i++], b[i++], b[i++], 255),
                         Count = count

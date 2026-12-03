@@ -30,8 +30,8 @@ namespace SuitTailor
             bool two = !visor && p != null && p.Pattern != Pattern.Solid && p.Pattern != Pattern.Rainbow;
             slotB.Button.gameObject.SetActive(two);
             if (!two) slot = 0;
-            slotA.Label.text = visor ? "Visor colour" : p != null && p.Pattern == Pattern.TwoTone ? "Tanks" : "Colour 1";
-            slotB.Label.text = p != null && p.Pattern == Pattern.TwoTone ? "Bands" : "Colour 2";
+            slotA.Label.text = visor ? "Visor colour" : p != null && p.Pattern == Pattern.TwoTone ? "Tanks" : p != null && p.Pattern == Pattern.Skeleton ? "Bones" : "Colour 1";
+            slotB.Label.text = p != null && p.Pattern == Pattern.TwoTone ? "Bands" : p != null && p.Pattern == Pattern.Skeleton ? "Suit" : "Colour 2";
             Ui.SetOn(slotA, slot == 0); Ui.SetOn(slotB, slot == 1);
             swatchA.color = visor ? draft.Visor : p.A;
             if (p != null) swatchB.color = p.B;
