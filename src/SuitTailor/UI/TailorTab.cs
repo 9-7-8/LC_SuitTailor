@@ -12,24 +12,22 @@ namespace SuitTailor
     /// replaces the cosmetics list with the suit designer; the model on the right previews the design live.</summary>
     internal partial class TailorTab
     {
-        static TailorTab current;
-
         readonly Transform screen;
         readonly List<GameObject> cosmeticsBits = new List<GameObject>();
         readonly Dictionary<GameObject, bool> wasActive = new Dictionary<GameObject, bool>();
         readonly SkinnedMeshRenderer[] display;
         RectTransform panel, listContent;
         ScrollRect scroll;
-        readonly List<Ui.Btn_> rows = new List<Ui.Btn_>();
-        Ui.Btn_ tabCos, tabSuits, folderMine, folderPresets, saveBtn, deleteBtn, slotA, slotB, matchBtn;
+        readonly List<UiButton> rows = new List<UiButton>();
+        UiButton tabCos, tabSuits, folderMine, folderPresets, saveBtn, deleteBtn, slotA, slotB, matchBtn;
         Image swatchA, swatchB;
         TMP_InputField nameField;
         TextMeshProUGUI status, optionLabel, partNote;
         Slider optionSlider, glowSlider;
         TextMeshProUGUI glowLabel;
         RectTransform optionSliderRt, patternRow, slotRow;
-        readonly Ui.Btn_[] partTabs = new Ui.Btn_[7];
-        Ui.Btn_ patternBtn;
+        readonly UiButton[] partTabs = new UiButton[7];
+        UiButton patternBtn;
         RectTransform dropList;   // the pattern dropdown's open list (null when closed)
         ColorPicker picker;
 
@@ -75,7 +73,7 @@ namespace SuitTailor
                 var screen = CosmeticRegistry.cosmeticGUIGlobalScale?.Find("CosmeticsScreen");
                 if (screen == null) { Plugin.Log.LogWarning("[ST] MoreCompany's cosmetics screen not found; no Suits tab"); return; }
                 if (screen.Find("SuitTailorPanel") != null) return;
-                current = new TailorTab(screen);
+                new TailorTab(screen);   // kept alive by its own buttons' callbacks
                 Plugin.Log.LogInfo("[ST] Suits tab added to MoreCompany's cosmetics screen");
             }
             catch (Exception e) { Plugin.Log.LogError($"[ST] couldn't add the Suits tab: {e}"); }

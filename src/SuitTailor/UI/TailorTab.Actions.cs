@@ -11,12 +11,7 @@ namespace SuitTailor
         {
             var d = Design.Default();
             d.Name = Library.FreeName("New suit");
-            Library.Mine.Add(d);
-            Library.Save();
-            presets = false;
-            Ui.SetOn(folderMine, true); Ui.SetOn(folderPresets, false);
-            RebuildList();
-            Select(Library.Mine.Count - 1);
+            AddToMine(d);
             Status($"Made '{d.Name}'. Pick a part, a pattern and colours.");
         }
 
@@ -27,12 +22,7 @@ namespace SuitTailor
             {
                 var copy = draft.Clone();
                 copy.Name = Library.FreeName(draft.Name);
-                Library.Mine.Add(copy);
-                Library.Save();
-                presets = false;
-                Ui.SetOn(folderMine, true); Ui.SetOn(folderPresets, false);
-                RebuildList();
-                Select(Library.Mine.Count - 1);
+                AddToMine(copy);
                 Status($"Saved '{copy.Name}' to My suits.");
                 return;
             }
@@ -71,13 +61,19 @@ namespace SuitTailor
             var text = GUIUtility.systemCopyBuffer ?? "";
             if (!Design.TryParse(text, out var d)) { Status("No suit code on the clipboard (they start with ST1-)."); return; }
             d.Name = Library.FreeName(d.Name);
+            AddToMine(d);
+            Status($"Added '{d.Name}' to My suits.");
+        }
+
+        /// <summary>Saves a new design at the end of My suits and selects it there.</summary>
+        void AddToMine(Design d)
+        {
             Library.Mine.Add(d);
             Library.Save();
             presets = false;
             Ui.SetOn(folderMine, true); Ui.SetOn(folderPresets, false);
             RebuildList();
             Select(Library.Mine.Count - 1);
-            Status($"Added '{d.Name}' to My suits.");
         }
 
         void Status(string s) => status.text = s;

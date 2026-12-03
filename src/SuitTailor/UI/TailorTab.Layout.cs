@@ -19,20 +19,7 @@ namespace SuitTailor
             // left: folders and the list
             folderMine = Ui.Button(Ui.TL("Mine", panel, 10, 10, 82, 30), "My suits", () => ShowFolder(false), 14);
             folderPresets = Ui.Button(Ui.TL("Presets", panel, 98, 10, 82, 30), "Presets", () => ShowFolder(true), 14);
-            var view = Ui.TL("List", panel, 10, 46, 152, 384);
-            Ui.Box(view, Ui.Field);
-            view.gameObject.AddComponent<RectMask2D>();
-            listContent = Ui.TL("Content", view, 0, 0, 152, 0);
-            var vl = listContent.gameObject.AddComponent<VerticalLayoutGroup>();
-            vl.spacing = 2; vl.childControlHeight = false; vl.childControlWidth = true; vl.childForceExpandHeight = false;
-            vl.padding = new RectOffset(3, 3, 3, 3);
-            listContent.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            var sr = view.gameObject.AddComponent<ScrollRect>();
-            sr.content = listContent; sr.viewport = view; sr.horizontal = false; sr.vertical = true;
-            sr.movementType = ScrollRect.MovementType.Clamped;
-            sr.scrollSensitivity = 0;   // the wheel's raw value is ~120 per notch here; WheelStep scrolls by rows instead
-            sr.inertia = false;
-            view.gameObject.AddComponent<WheelStep>().Init(sr, listContent, 28f * 3);
+            var sr = Ui.ScrollList(Ui.TL("List", panel, 10, 46, 152, 384), Ui.Field, 152, 28f * 3, out listContent);
             panel.gameObject.AddComponent<ArrowKeys>().Step = d => { if (sel >= 0) Select(Mathf.Clamp(sel + d, 0, Folder.Count - 1)); };
             var ticker = panel.gameObject.AddComponent<Ticker>();
             ticker.Tick = Tick;

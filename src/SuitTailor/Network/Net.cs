@@ -54,7 +54,7 @@ namespace SuitTailor
         {
             if (!IsHost || client == NM.LocalClientId) return;
             var all = string.Join(";", table.Select(kv => $"{kv.Key}={kv.Value}"));
-            if (all.Length > 0) Write(MTable, all, w => NM.CustomMessagingManager.SendNamedMessage(MTable, client, w, NetworkDelivery.ReliableFragmentedSequenced));
+            if (all.Length > 0) Send(MTable, client, all);
         }
 
         static void OnDisconnected(ulong client)
@@ -73,14 +73,14 @@ namespace SuitTailor
                 Broadcast($"{NM.LocalClientId}={code}");
             }
             else
-                Write(MMine, code, w => NM.CustomMessagingManager.SendNamedMessage(MMine, NetworkManager.ServerClientId, w, NetworkDelivery.ReliableFragmentedSequenced));
+                Send(MMine, NetworkManager.ServerClientId, code);
         }
 
         static void Broadcast(string entries)
         {
             foreach (var c in NM.ConnectedClientsIds)
                 if (c != NM.LocalClientId)
-                    Write(MTable, entries, w => NM.CustomMessagingManager.SendNamedMessage(MTable, c, w, NetworkDelivery.ReliableFragmentedSequenced));
+                    Send(MTable, c, entries);
         }
 
         static void Set(ulong client, string code)
@@ -98,12 +98,13 @@ namespace SuitTailor
 
         public static Design DesignOf(ulong client) => parsed.TryGetValue(client, out var d) ? d : null;
 
-        static void Write(string name, string payload, Action<FastBufferWriter> send)
+        /// <summary>Sends one named message with a string payload to one client.</summary>
+        static void Send(string name, ulong to, string payload)
         {
             using (var w = new FastBufferWriter(FastBufferWriter.GetWriteSize(payload) + 16, Allocator.Temp, 1 << 16))
             {
                 w.WriteValueSafe(payload);
-                send(w);
+                NM.CustomMessagingManager.SendNamedMessage(name, to, w, NetworkDelivery.ReliableFragmentedSequenced);
             }
         }
     }

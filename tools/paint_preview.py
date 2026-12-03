@@ -1,5 +1,5 @@
 """python -I tools/paint_preview.py OUTDIR [preset names...]
-Paints designs the same way Painter.cs does (same maths, in numpy) and renders them with render_preview.py,
+Paints designs the same way Painting/Painter.Paint.cs does (same maths, in numpy) and renders them with render_preview.py,
 so pattern and colour changes can be checked without starting the game. With no names: a few presets plus a
 stripes / checks test suit."""
 import gzip, json, os, struct, subprocess, sys
@@ -32,7 +32,7 @@ def paint(d):
     outp = base.copy()
     H = uM - um
     bp = d["backpack"]
-    # region -> part, as Painter.cs: 5 tanks, 7 tank bands, 8 air filters (straps), 9 gloves and boots
+    # region -> part, as Painter.Paint.cs: 5 tanks, 7 tank bands, 8 air filters (straps), 9 gloves and boots
     parts = [None, d["shirt"], d["shirt"] if d.get("pantsMatch", True) else d["pants"], d["straps"], d["helmet"], bp, None, bp, d["straps"], d.get("gear", d["straps"])]
     for r in (1, 2, 3, 4, 5, 7, 8, 9):
         m = region == r

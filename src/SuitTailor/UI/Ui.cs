@@ -61,9 +61,7 @@ namespace SuitTailor
             return t;
         }
 
-        public class Btn_ { public Button Button; public Image Image; public TextMeshProUGUI Label; }
-
-        public static Btn_ Button(RectTransform rt, string label, UnityAction onClick, float size = 15)
+        public static UiButton Button(RectTransform rt, string label, UnityAction onClick, float size = 15)
         {
             var img = Box(rt, Btn);
             var b = rt.gameObject.AddComponent<Button>();
@@ -74,7 +72,7 @@ namespace SuitTailor
             b.targetGraphic = img;
             b.onClick.AddListener(onClick);
             var t = Text(rt, label, size);
-            return new Btn_ { Button = b, Image = img, Label = t };
+            return new UiButton { Button = b, Image = img, Label = t };
         }
 
         public static TMP_InputField Input(RectTransform rt, string placeholder, int limit, Action<string> onChange)
@@ -136,7 +134,27 @@ namespace SuitTailor
             return sb;
         }
 
-        public static void SetOn(Btn_ b, bool on)
+        /// <summary>Makes <paramref name="view"/> a clipped, vertically scrolling list: rows added to
+        /// <paramref name="content"/> stack top-down, and the mouse wheel moves <paramref name="wheelStep"/> pixels a notch.</summary>
+        public static ScrollRect ScrollList(RectTransform view, Color background, float width, float wheelStep, out RectTransform content)
+        {
+            Box(view, background);
+            view.gameObject.AddComponent<RectMask2D>();
+            content = TL("Content", view, 0, 0, width, 0);
+            var vl = content.gameObject.AddComponent<VerticalLayoutGroup>();
+            vl.spacing = 2; vl.childControlHeight = false; vl.childControlWidth = true; vl.childForceExpandHeight = false;
+            vl.padding = new RectOffset(3, 3, 3, 3);
+            content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            var sr = view.gameObject.AddComponent<ScrollRect>();
+            sr.content = content; sr.viewport = view; sr.horizontal = false; sr.vertical = true;
+            sr.movementType = ScrollRect.MovementType.Clamped;
+            sr.scrollSensitivity = 0;   // the wheel's raw value is ~120 per notch here; WheelStep scrolls by rows instead
+            sr.inertia = false;
+            view.gameObject.AddComponent<WheelStep>().Init(sr, content, wheelStep);
+            return sr;
+        }
+
+        public static void SetOn(UiButton b, bool on)
         {
             b.Image.color = on ? BtnOn : Btn;
             b.Label.color = on ? Color.white : TextBright;
