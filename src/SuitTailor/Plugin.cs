@@ -40,10 +40,4 @@ namespace SuitTailor
             catch (Exception e) { Log.LogError($"[ST] failed to start: {e}"); }
         }
     }
-
-    /// <summary>Runs every frame: finishes paint jobs.</summary>
-    internal class Pump : MonoBehaviour
-    {
-        void Update() => Painter.Pump();
-    }
 }

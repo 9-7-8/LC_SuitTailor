@@ -1,0 +1,16 @@
+using UnityEngine;
+
+namespace SuitTailor
+{
+    /// <summary>One part of the suit: a pattern, its two colours (B is only used by patterns), how much it glows,
+    /// how big its stripes / tiles are and, for the Texture pattern, which texture.</summary>
+    internal class Part
+    {
+        public Pattern Pattern;
+        public Color32 A, B;
+        public float Glow;            // 0..1
+        public byte Count = 28;       // stripes or tiles per body height
+        public string Tex = "";       // texture file name without .png (Pattern.Texture)
+        public Part Clone() => new Part { Pattern = Pattern, A = A, B = B, Glow = Glow, Count = Count, Tex = Tex };
+    }
+}

@@ -1,0 +1,128 @@
+using System;
+using System.IO;
+using System.Text;
+using UnityEngine;
+
+namespace SuitTailor
+{
+    // Share codes: how a design is saved, sent to other players and copied between friends.
+    internal partial class Design
+    {
+        // ST1-<base64url> of:
+        //   version 3: 3, flags, 6 x (pattern, rgb A, rgb B, glow, count, texture name length, texture name), visor rgb,
+        //              alpha, glow, name length, name (utf8)
+        //   version 2: 2, flags, stripe count, 6 x (pattern, rgb A, rgb B, glow), visor rgb, alpha, glow, name
+        //   version 1 (0.1.0): 1, flags, stripe count, 5 x (pattern, rgb A, rgb B), visor rgb, alpha, name
+
+        public string ToCode() => Prefix + B64(ToBytes(true));
+
+        /// <summary>The look only (no name): two designs that look the same share a texture.</summary>
+        public string LookKey() => B64(ToBytes(false));
+
+        static byte Byte01(float x) => (byte)Mathf.RoundToInt(Mathf.Clamp01(x) * 255f);
+
+        byte[] ToBytes(bool withName)
+        {
+            var ms = new MemoryStream();
+            ms.WriteByte(3);
+            ms.WriteByte((byte)(PantsMatch ? 1 : 0));
+            foreach (var p in Parts)
+            {
+                ms.WriteByte((byte)p.Pattern);
+                ms.WriteByte(p.A.r); ms.WriteByte(p.A.g); ms.WriteByte(p.A.b);
+                ms.WriteByte(p.B.r); ms.WriteByte(p.B.g); ms.WriteByte(p.B.b);
+                ms.WriteByte(Byte01(p.Glow));
+                ms.WriteByte(p.Count);
+                var tex = p.Pattern == Pattern.Texture ? Encoding.UTF8.GetBytes(ClipTex(p.Tex)) : new byte[0];
+                ms.WriteByte((byte)tex.Length); ms.Write(tex, 0, tex.Length);
+            }
+            ms.WriteByte(Visor.r); ms.WriteByte(Visor.g); ms.WriteByte(Visor.b);
+            ms.WriteByte(Byte01(VisorAlpha));
+            ms.WriteByte(Byte01(VisorGlow));
+            if (withName)
+            {
+                var name = Encoding.UTF8.GetBytes(Clip(Name ?? ""));
+                ms.WriteByte((byte)name.Length); ms.Write(name, 0, name.Length);
+            }
+            return ms.ToArray();
+        }
+
+        public static bool TryParse(string code, out Design d)
+        {
+            d = null;
+            if (string.IsNullOrWhiteSpace(code)) return false;
+            code = code.Trim();
+            if (code.StartsWith(Prefix, StringComparison.OrdinalIgnoreCase)) code = code.Substring(Prefix.Length);
+            try
+            {
+                var b = UnB64(code);
+                int i = 0;
+                int ver = b[i++];
+                if (ver < 1 || ver > 3) return false;
+                int parts = ver == 1 ? 5 : 6;
+                bool glow = ver >= 2;
+                var x = new Design { PantsMatch = (b[i++] & 1) != 0 };
+                byte count = ver < 3 ? b[i++] : (byte)28;   // older codes: one stripe size for the whole suit
+                for (int p = 0; p < parts; p++)
+                {
+                    var pat = b[i++];
+                    var part = new Part
+                    {
+                        Pattern = pat <= (byte)Pattern.Texture ? (Pattern)pat : Pattern.Solid,
+                        A = new Color32(b[i++], b[i++], b[i++], 255),
+                        B = new Color32(b[i++], b[i++], b[i++], 255),
+                        Count = count
+                    };
+                    if (glow) part.Glow = b[i++] / 255f;
+                    if (ver >= 3)
+                    {
+                        part.Count = b[i++];
+                        int tl = b[i++];
+                        part.Tex = tl > 0 ? ClipTex(Encoding.UTF8.GetString(b, i, tl)) : "";
+                        i += tl;
+                    }
+                    if (part.Count < 2) part.Count = 2;
+                    x.Parts[p] = part;
+                }
+                if (parts < PartCount) x.Parts[Gear] = x.Parts[Straps].Clone();   // older codes: gloves and boots match the straps
+                x.Visor = new Color32(b[i++], b[i++], b[i++], 255);
+                x.VisorAlpha = b[i++] / 255f;
+                if (glow) x.VisorGlow = b[i++] / 255f;
+                x.Name = "Shared suit";
+                if (i < b.Length)
+                {
+                    int n = b[i++];
+                    if (n > 0 && i + n <= b.Length) x.Name = Clip(Encoding.UTF8.GetString(b, i, n));
+                }
+                d = x;
+                return true;
+            }
+            catch { return false; }
+        }
+
+        /// <summary>Texture names are file names: no folders, at most 32 characters.</summary>
+        public static string ClipTex(string s)
+        {
+            s = (s ?? "").Replace('\\', '/');
+            s = s.Substring(s.LastIndexOf('/') + 1);
+            if (s.EndsWith(".png", StringComparison.OrdinalIgnoreCase)) s = s.Substring(0, s.Length - 4);
+            return s.Length > 32 ? s.Substring(0, 32) : s;
+        }
+
+        static string Clip(string s)
+        {
+            s = s.Replace("\n", " ").Replace("\r", " ").Trim();
+            while (Encoding.UTF8.GetByteCount(s) > MaxName * 2 || s.Length > MaxName) s = s.Substring(0, s.Length - 1);
+            return s;
+        }
+
+        static string B64(byte[] b) => Convert.ToBase64String(b).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+
+        static byte[] UnB64(string s)
+        {
+            s = s.Replace('-', '+').Replace('_', '/').Replace(" ", "");
+            switch (s.Length % 4) { case 2: s += "=="; break; case 3: s += "="; break; }
+            return Convert.FromBase64String(s);
+        }
+    }
+}

@@ -1,7 +1,5 @@
-using System;
 using System.Linq;
 using GameNetcodeStuff;
-using HarmonyLib;
 using UnityEngine;
 
 namespace SuitTailor
@@ -89,56 +87,6 @@ namespace SuitTailor
                 foreach (var r in new[] { masked.rendererLOD0, masked.rendererLOD1, masked.rendererLOD2 })
                     if (r != null) r.sharedMaterial = m;
             });
-        }
-    }
-
-    [HarmonyPatch(typeof(StartOfRound), "Start")]
-    internal static class RegisterSuitPatch
-    {
-        [HarmonyPriority(Priority.Low)]   // after More Suits, so its suits keep their places
-        static void Prefix(StartOfRound __instance)
-        {
-            try { Suits.Register(__instance); } catch (Exception e) { Plugin.Log.LogError($"[ST] {e}"); }
-        }
-
-        static void Postfix()
-        {
-            Net.Init();
-            Suits.RefreshRack();
-        }
-    }
-
-    [HarmonyPatch(typeof(UnlockableSuit), nameof(UnlockableSuit.SwitchSuitForPlayer))]
-    internal static class SwitchSuitPatch
-    {
-        static void Postfix(PlayerControllerB player, int suitID)
-        {
-            if (suitID == Suits.SuitIndex) Suits.Apply(player);
-        }
-    }
-
-    /// <summary>Suits are (re)hung on the rack after they spawn or someone buys one: repaint ours.</summary>
-    [HarmonyPatch(typeof(StartOfRound), nameof(StartOfRound.PositionSuitsOnRack))]
-    internal static class RackSuitPatch
-    {
-        static void Postfix() => Suits.RefreshRack();
-    }
-
-    [HarmonyPatch(typeof(PlayerControllerB), nameof(PlayerControllerB.SpawnDeadBody))]
-    internal static class DeadBodyPatch
-    {
-        static void Postfix(PlayerControllerB __instance)
-        {
-            if (__instance.currentSuitID == Suits.SuitIndex) Suits.Apply(__instance);
-        }
-    }
-
-    [HarmonyPatch(typeof(MaskedPlayerEnemy), nameof(MaskedPlayerEnemy.SetSuit))]
-    internal static class MaskedSuitPatch
-    {
-        static void Postfix(MaskedPlayerEnemy __instance, int suitId)
-        {
-            if (suitId == Suits.SuitIndex) Suits.PaintMasked(__instance);
         }
     }
 }
