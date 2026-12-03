@@ -3,6 +3,13 @@
 2026-11-27: The user tried it in game (menu, designing, presets, wearing it on the ship) and says it works great; scrolling, arrow keys and the backpack band were fixed after her feedback.
 Still unconfirmed: the **multiplayer** section below (needs a friend with the mod).
 
+## New in 0.3.0 (automated checks only; check by hand)
+1. **Without MoreCompany:** the suit button is in the lower right of the main menu, and of the quick menu while it's open. Clicking opens the designer; the model can be dragged to turn; X, or closing the quick menu, closes it and wears the edited suit.
+2. **With MoreCompany:** no extra button; the Suits tab is still in its cosmetics screen.
+3. **Shared suits (two people):** save a suit; it appears at the end of the rack for both, painted and named. The other player wears it and looks right to both. Delete it: it comes down unless someone is wearing it. Leave: your suits come down.
+4. Turn `SavedSuitsOnRack` off in LethalConfig: your suits come down; on again: they come back.
+5. Still to take: a player's-eye screenshot of the rack with shared suits on it for the store page.
+
 ## New in 0.2.0 (untested in game)
 1. Main menu cosmetics screen: the Cosmetics / Suits tabs are visible (they were cropped off before).
 2. Picking a suit wears it (the list marks it with •); no Wear button.
@@ -35,9 +42,9 @@ Still unconfirmed: the **multiplayer** section below (needs a friend with the mo
 ## Logs to send me
 `[ST]` lines in BepInEx/LogOutput.log.
 
-## Every test run (17)
+## Every test run (25)
 
-These are our own automated checks, plus hand play where the rows say so, all with one player. Nobody has played it in multiplayer yet.
+These are our own automated checks, plus hand play where the rows say so. "2 copies" means two copies of the game on one PC driven by a test plugin, not two people. Nobody has played it in multiplayer yet.
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -58,3 +65,11 @@ These are our own automated checks, plus hand play where the rows say so, all wi
 | 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Same | Crew Expendable self-test on Titan | 83 of 83 passed, Suit Tailor checks included |
 | 2026-11-28 | 0.2.1 | v81 | 1 | Copy of a real modpack (171 plugins, with More Suits and TooManySuits) | Crew Expendable full-pack test on Experimentation | 60 passed, 3 failed (scrap totals with GeneralImprovements, MoreCompany cosmetics' physics, another mod's items; none about suits) |
 | 2026-11-28 | 0.2.1 | v81 | 1 | Same | Crew Expendable full-pack retest on Experimentation | 63 passed, 1 failed (another mod's items). Suit Tailor checks passed |
+| 2026-12-02 | 0.2.1 | v81 | 2 copies (automated) | MoreCompany | Two-client LAN check (test plugin; suits not checked) | Passed |
+| 2026-12-02 | 0.2.1 | v81 | 2 copies (automated) | All our mods + forks | Two-client LAN check | Client couldn't join (Diversity v81 Patch, not this mod) |
+| 2026-12-03 | 0.2.1 | v81 | 2 copies (automated) | Our six released mods + dependencies | Two-client LAN check | Passed |
+| 2026-12-03 | 0.3.0 (before release) | v81 | 2 copies (automated) | MoreCompany, More Suits, TooManySuits | Suit Tailor self-test, run 1: shared suits | 12 of 12 passed on each side |
+| 2026-12-03 | 0.3.0 (before release) | v81 | 2 copies (automated) | Same | Suit Tailor self-test, run 2: shared suits + rack pictures | 14 of 14 passed on each side |
+| 2026-12-03 | 0.3.0 (before release) | v81 | 1 (automated) | More Suits, TooManySuits (no MoreCompany) | Main-menu button and screen (`--st-ui`), 5 runs while fixing the test | First 3: test stuck on the launch screen; then 6 of 6 twice |
+| 2026-12-03 | 0.3.0 (before release) | v81 | 2 copies (automated) | More Suits, TooManySuits (no MoreCompany) | Suit Tailor self-test: shared suits + quick-menu button | 22 of 22 passed on each side |
+| 2026-12-03 | 0.3.0 (before release) | v81 | 2 copies (automated) | MoreCompany, More Suits, TooManySuits | Suit Tailor self-test: shared suits, Suits tab | 14 of 14 passed on each side |
