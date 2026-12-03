@@ -1,0 +1,136 @@
+using UnityEngine;
+
+namespace SuitTailor
+{
+    /// <summary>The part editor: part tabs, colour slots, pattern, stripe size / visor tint, glow.</summary>
+    internal partial class TailorTab
+    {
+        Part CurrentPart => part < Visor ? (part == Design.Pants && draft.PantsMatch ? draft.Parts[Design.Shirt] : draft.Parts[part]) : null;
+
+        void ShowEditor()
+        {
+            if (draft == null) return;
+            quiet = true;
+            nameField.text = draft.Name;
+            saveBtn.Label.text = presets ? "Save copy" : dirty ? "Save*" : "Save";
+            saveBtn.Label.fontSize = presets ? 12 : 14;
+            deleteBtn.Button.interactable = !presets && sel >= 0;
+            deleteBtn.Label.color = deleteBtn.Button.interactable ? Ui.TextBright : new Color(1, 1, 1, 0.3f);
+            for (int i = 0; i < 7; i++) Ui.SetOn(partTabs[i], i == part);
+
+            bool visor = part == Visor, pantsLinked = part == Design.Pants && draft.PantsMatch;
+            var p = CurrentPart;
+            patternRow.gameObject.SetActive(!visor && !pantsLinked);
+            slotRow.gameObject.SetActive(!pantsLinked);
+            partNote.gameObject.SetActive(pantsLinked);
+            partNote.text = pantsLinked ? "The pants use the shirt's design. Turn this off to style them separately." : "";
+            picker.SetVisible(!pantsLinked);
+            CloseDropdown();
+            if (!visor && !pantsLinked) patternBtn.Label.text = "Pattern: " + PatternName(p) + "  \u25BE";
+            bool two = !visor && p != null && p.Pattern != Pattern.Solid && p.Pattern != Pattern.Rainbow;
+            slotB.Button.gameObject.SetActive(two);
+            if (!two) slot = 0;
+            slotA.Label.text = visor ? "Visor colour" : p != null && p.Pattern == Pattern.TwoTone ? "Tanks" : "Colour 1";
+            slotB.Label.text = p != null && p.Pattern == Pattern.TwoTone ? "Bands" : "Colour 2";
+            Ui.SetOn(slotA, slot == 0); Ui.SetOn(slotB, slot == 1);
+            swatchA.color = visor ? draft.Visor : p.A;
+            if (p != null) swatchB.color = p.B;
+
+            // option row
+            matchBtn.Button.gameObject.SetActive(part == 1);
+            matchBtn.Label.text = "Same as shirt: " + (draft.PantsMatch ? "Yes" : "No");
+            Ui.SetOn(matchBtn, draft.PantsMatch);
+            bool stripes = !visor && !pantsLinked && p != null && (p.Pattern >= Pattern.Vertical && p.Pattern <= Pattern.Checker || p.Pattern == Pattern.Texture);
+            bool showSlider = part != Design.Pants && (visor || stripes);
+            optionLabel.gameObject.SetActive(showSlider);
+            optionSliderRt.gameObject.SetActive(showSlider);
+            if (visor)
+            {
+                optionLabel.text = $"Tint {Mathf.RoundToInt(draft.VisorAlpha * 100)}%";
+                optionSlider.minValue = 0; optionSlider.maxValue = 1; optionSlider.wholeNumbers = false;
+                optionSlider.value = draft.VisorAlpha;
+            }
+            else if (stripes)
+            {
+                optionLabel.text = p.Pattern == Pattern.Texture ? "Texture size" : "Stripe size";
+                optionSlider.wholeNumbers = true; optionSlider.minValue = 2; optionSlider.maxValue = 60;
+                optionSlider.value = 62 - p.Count;   // right = bigger
+            }
+            if (!pantsLinked) picker.Set(visor ? draft.Visor : slot == 0 ? p.A : p.B);
+            glowLabel.gameObject.SetActive(!pantsLinked);
+            glowSlider.gameObject.SetActive(!pantsLinked);
+            float g = visor ? draft.VisorGlow : p?.Glow ?? 0;
+            glowSlider.value = g;
+            glowLabel.text = GlowText(g);
+            quiet = false;
+            if (p != null && p.Pattern == Pattern.Rainbow) Status("This part uses the rainbow pattern (presets only); pick another pattern to change it.");
+            Painter.Preview(draft, ShowOnModel);
+        }
+
+        void Dirty()
+        {
+            dirty = true;
+            if (!presets) saveBtn.Label.text = "Save*";
+            Painter.Preview(draft, ShowOnModel);
+            WearSoon(1f);   // you wear your edits too, a moment after you stop changing things
+        }
+
+        static string GlowText(float g) => g <= 0 ? "Glow: off" : $"Glow {Mathf.RoundToInt(g * 100)}%";
+
+        void GlowChanged(float v)
+        {
+            if (quiet || draft == null) return;
+            if (part == Visor) draft.VisorGlow = v;
+            else { var p = CurrentPart; if (p == null) return; p.Glow = v; }
+            glowLabel.text = GlowText(v);
+            Dirty();
+        }
+
+        void SetPattern(Pattern pat, string tex = "")
+        {
+            var p = CurrentPart;
+            if (p == null) return;
+            if (pat == Pattern.Texture && p.Pattern != Pattern.Texture) p.Count = 10;   // tiles start bigger than stripes
+            else if (pat >= Pattern.Vertical && pat <= Pattern.Checker && p.Pattern == Pattern.Texture) p.Count = 28;
+            p.Pattern = pat;
+            p.Tex = pat == Pattern.Texture ? tex : "";
+            Dirty(); ShowEditor();
+        }
+
+        static string PatternName(Part p)
+        {
+            if (p.Pattern == Pattern.Texture)
+                return Textures.Get(p.Tex) != null ? $"Texture: {p.Tex}" : $"Texture: {p.Tex} (missing)";
+            int i = (int)p.Pattern;
+            return i < PatternLabels.Length ? PatternLabels[i] : "Solid";
+        }
+
+        void SetColour(Color32 c)
+        {
+            if (part == Visor) draft.Visor = c;
+            else
+            {
+                var p = CurrentPart;
+                if (p == null) return;
+                if (slot == 0) p.A = c; else p.B = c;
+            }
+            if (part == Visor || slot == 0) swatchA.color = c; else swatchB.color = c;
+            Dirty();
+        }
+
+        void ToggleMatch()
+        {
+            draft.PantsMatch = !draft.PantsMatch;
+            if (!draft.PantsMatch) draft.Parts[Design.Pants] = draft.Parts[Design.Shirt].Clone();   // start the pants from the shirt
+            Dirty(); ShowEditor();
+        }
+
+        void OptionChanged(float v)
+        {
+            if (quiet || draft == null) return;
+            if (part == Visor) { draft.VisorAlpha = v; optionLabel.text = $"Tint {Mathf.RoundToInt(v * 100)}%"; }
+            else { var p = CurrentPart; if (p == null) return; p.Count = (byte)Mathf.Clamp(62 - Mathf.RoundToInt(v), 2, 60); }
+            Dirty();
+        }
+    }
+}
