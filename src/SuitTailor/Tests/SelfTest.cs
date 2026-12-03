@@ -26,6 +26,8 @@ namespace SuitTailor
             host.AddComponent<SelfTest>();
         }
 
+        public static void CheckFor(string what, Func<string> problem) => Check(what, problem);
+
         static void Check(string what, Func<string> problem)
         {
             string p;
@@ -126,6 +128,7 @@ namespace SuitTailor
             yield return new WaitForSecondsRealtime(8f);
             Check("a suit nobody shares or wears any more comes down", () => SharedRack.Length == expect ? null : $"{SharedRack.Length}");
             Check("one still worn stays up", () => first < 0 || SharedRack.Any(s => s.syncedSuitID.Value == first) ? null : "it was taken down");
+            if (!MoreCompanyUi.Present) yield return UiTest.QuickMenu(this);
             Write(true);
         }
 

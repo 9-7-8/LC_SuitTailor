@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace SuitTailor
 {
-    /// <summary>Small helpers for building uGUI from code, styled to sit inside MoreCompany's cosmetics screen
+    /// <summary>Small helpers for building uGUI from code, styled to sit inside MoreCompany's cosmetics screen (or Suit Tailor's own, which copies its look)
     /// (dark panels, orange-red terminal accents).</summary>
     internal static class Ui
     {

@@ -10,8 +10,11 @@ namespace SuitTailor
         void Build()
         {
             // inside the visible area: the main menu shows this screen at twice the size, cropping its edges
-            tabCos = Ui.Button(Ui.Rect("SuitTailorTabCosmetics", screen, -20, 245, 125, 32), "Cosmetics", () => ShowSuits(false), 16);
-            tabSuits = Ui.Button(Ui.Rect("SuitTailorTabSuits", screen, 112, 245, 125, 32), "Suits", () => ShowSuits(true), 16);
+            if (!own)
+            {
+                tabCos = Ui.Button(Ui.Rect("SuitTailorTabCosmetics", screen, -20, 245, 125, 32), "Cosmetics", () => ShowSuits(false), 16);
+                tabSuits = Ui.Button(Ui.Rect("SuitTailorTabSuits", screen, 112, 245, 125, 32), "Suits", () => ShowSuits(true), 16);
+            }
 
             panel = Ui.Rect("SuitTailorPanel", screen, -140, -20, 600, 480);
             Ui.Box(panel, Ui.Panel);

@@ -1,0 +1,16 @@
+ALL PASSED: 14 passed  (2026-12-03 11:40:52, Suit Tailor 0.2.1, host)
+NOTE  saved suits here: 1; More Suits: True; TooManySuits: True
+PASS  shared slots registered after every other suit
+PASS  the shared slots are never unlocked (not spawned or saved by the game)
+PASS  every player's saved suits are on the rack (2)
+PASS  they come after every other suit
+PASS  each rack suit shows its painted design
+PASS  each rack suit is named after its design
+PASS  rack: paging the rack shows the shared suits
+PASS  host: the client is drawn in the shared suit they put on
+PASS  a newly saved suit shows up on the rack (3)
+PASS  it hangs last
+PASS  it shows its painted design
+PASS  rack-after-save: paging the rack shows the shared suits
+PASS  a suit nobody shares or wears any more comes down
+PASS  one still worn stays up

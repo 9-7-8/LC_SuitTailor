@@ -2,11 +2,11 @@
 
 ![Lethal Company: tested on v81](https://img.shields.io/badge/Lethal%20Company-tested%20on%20v81-d6409f?style=flat-square&labelColor=1d1f24)
 [![needs: BepInEx 5](https://img.shields.io/badge/needs-BepInEx%205-d6409f?style=flat-square&labelColor=1d1f24)](https://thunderstore.io/c/lethal-company/p/BepInEx/BepInExPack/)
-[![needs: MoreCompany](https://img.shields.io/badge/needs-MoreCompany-d6409f?style=flat-square&labelColor=1d1f24)](https://thunderstore.io/c/lethal-company/p/notnotnotswipez/MoreCompany/)
+[![works with: MoreCompany](https://img.shields.io/badge/works%20with-MoreCompany%20(optional)-d6409f?style=flat-square&labelColor=1d1f24)](https://thunderstore.io/c/lethal-company/p/notnotnotswipez/MoreCompany/)
 ![who needs it: everyone, to see suits](https://img.shields.io/badge/who%20needs%20it-everyone%2C%20to%20see%20suits-d6409f?style=flat-square&labelColor=1d1f24)
 [![licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-d6409f?style=flat-square&labelColor=1d1f24)](https://github.com/9-7-8/LC_SuitTailor/blob/HEAD/LICENSE)
 
-**Stop looking like every other orange employee.** Suit Tailor lets you design your own **custom suit** right inside Lethal Company: pick the colours, stripes, patterns, textures and glow for every part of it, put on the **Tailored Suit** from the ship's rack, and your whole crew sees your look. No image editing, no texture packs, no hunting for the right suit mod: just open MoreCompany's cosmetics screen on Lethal Company v81 and start designing.
+**Stop looking like every other orange employee.** Suit Tailor lets you design your own **custom suit** right inside Lethal Company: pick the colours, stripes, patterns, textures and glow for every part of it, put on the **Tailored Suit** from the ship's rack, and your whole crew sees your look. No image editing, no texture packs, no hunting for the right suit mod: click the suit button in the corner of the menu (or MoreCompany's cosmetics screen, if you have it) on Lethal Company v81 and start designing. And every suit your friends save **hangs on the ship's rack**, so the whole crew can try on each other's looks.
 
 ![A suit covered in pink hearts](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/texture-heart.jpg)
 
@@ -50,21 +50,38 @@ Start from **164 ready-made suit colour schemes**, kept in their own Presets fol
 - **Save as many custom suits as you like.** They stay across save files, mod profiles and updates.
 - **Share codes**: *Copy code* gives you a short code (`ST1-...`). Send it to a friend, and *Paste code* adds the suit to their list.
 
+## Your crew's suits on the rack
+
+- **Save a suit and it appears on the ship's suit rack** for everyone in the lobby to wear, painted in your design and named after it.
+- Your friends' saved suits show up too, after all the other suits, so a crew can match outfits or swap looks in seconds.
+- Delete a suit or leave and it comes down (unless someone is still wearing it). Presets stay off the rack.
+- Pairs well with **More Suits** and **TooManySuits**, which give the rack more pages.
+- Don't want it? Turn off `SavedSuitsOnRack` in the config (or in LethalConfig, in game).
+
+## No MoreCompany? No problem
+
+Suit Tailor runs on its own. Without MoreCompany you get a suit button in the bottom-right corner of the main menu and the pause (quick) menu, right where MoreCompany's cosmetics button would be. It opens straight into the suit designer, with a 3D model of you to turn and admire.
+
+![Suit Tailor's own button in the pause menu](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/own-button.jpg)
+
+![The suit designer, opened from Suit Tailor's own button](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/own-screen.jpg)
+
 ## Playing with friends
 
 - There's one new suit on the ship's rack, the **Tailored Suit**. Everyone who wears it shows their own design, and everyone with the mod sees everyone's.
 - Made to work for players who join late, and your suit also shows on your body and on Masked that copy you.
-- Change your suit mid-game from the quick menu's cosmetics screen.
+- Change your suit mid-game from the quick menu (Suit Tailor's button, or MoreCompany's cosmetics screen).
 - Players without the mod see the Tailored Suit as the plain orange suit.
 - Custom textures are shared by name: friends need the same PNG in their textures folder to see it.
 - **Seeing each other's suits hasn't been tested with two people yet** (see Testing). If you try it, please tell us how it went.
 
 ## Compatibility
 
-- **Needs MoreCompany**: the suit maker lives in its cosmetics screen, next to your hats and cosmetics.
+- **MoreCompany is optional**: with it, the suit maker is a Suits tab in its cosmetics screen next to your hats; without it, Suit Tailor has its own button.
 - Works alongside More Suits, TooManySuits and other suit mods.
 - **Crew Expendable** can dress the bodies of earlier crews in Suit Tailor's presets and the host's saved suits.
-- Everyone in the lobby should have Suit Tailor to see each other's suits.
+- Everyone in the lobby should have Suit Tailor (the same version) to see each other's suits.
+- **LethalConfig** (optional) shows the setting in game.
 
 ## Links
 
@@ -83,7 +100,9 @@ Played by hand on Lethal Company v81 with **one player**: designing suits, prese
 
 On 2026-12-02 there were also two automated two-client LAN checks (two copies of the game on one PC, driven by a test plugin; not human play, and they didn't check suits): 0.2.1 alone passed, with only the errors every session that day showed; in the combined pack of all our mods the client couldn't join because of another mod (the Diversity v81 Patch). Their logs are in [test-logs on GitHub](https://github.com/9-7-8/LC_SuitTailor/tree/master/test-logs).
 
-<details><summary>Every test run (17)</summary>
+On 2026-12-03, 0.3.0 passed its own automated two-copy checks with and without MoreCompany: crew suits on the rack (painted, named, last, coming and going), wearing one, and the corner button and designer. Still automated, not people playing.
+
+<details><summary>Every test run (25)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -104,5 +123,13 @@ On 2026-12-02 there were also two automated two-client LAN checks (two copies of
 | 2026-11-28 | 0.2.1 (before release) | v81 | 1 | Same | Crew Expendable self-test on Titan | 83 of 83 passed, Suit Tailor checks included |
 | 2026-11-28 | 0.2.1 | v81 | 1 | Copy of a real modpack (171 plugins, with More Suits and TooManySuits) | Crew Expendable full-pack test on Experimentation | 60 passed, 3 failed (scrap totals with GeneralImprovements, MoreCompany cosmetics' physics, another mod's items; none about suits) |
 | 2026-11-28 | 0.2.1 | v81 | 1 | Same | Crew Expendable full-pack retest on Experimentation | 63 passed, 1 failed (another mod's items). Suit Tailor checks passed |
+| 2026-12-02 | 0.2.1 | v81 | 2 copies (automated) | MoreCompany | Two-client LAN check (test plugin; suits not checked) | Passed |
+| 2026-12-02 | 0.2.1 | v81 | 2 copies (automated) | All our mods + forks | Two-client LAN check | Client couldn't join (Diversity v81 Patch, not this mod) |
+| 2026-12-03 | 0.2.1 | v81 | 2 copies (automated) | Our six released mods + dependencies | Two-client LAN check | Passed |
+| 2026-12-03 | 0.3.0 (before release) | v81 | 2 copies (automated) | MoreCompany, More Suits, TooManySuits | Suit Tailor self-test, run 1: shared suits | 12 of 12 passed on each side |
+| 2026-12-03 | 0.3.0 (before release) | v81 | 2 copies (automated) | Same | Suit Tailor self-test, run 2: shared suits + rack pictures | 14 of 14 passed on each side |
+| 2026-12-03 | 0.3.0 (before release) | v81 | 1 (automated) | More Suits, TooManySuits (no MoreCompany) | Main-menu button and screen (`--st-ui`), 5 runs while fixing the test | First 3: test stuck on the launch screen; then 6 of 6 twice |
+| 2026-12-03 | 0.3.0 (before release) | v81 | 2 copies (automated) | More Suits, TooManySuits (no MoreCompany) | Suit Tailor self-test: shared suits + quick-menu button | 22 of 22 passed on each side |
+| 2026-12-03 | 0.3.0 (before release) | v81 | 2 copies (automated) | MoreCompany, More Suits, TooManySuits | Suit Tailor self-test: shared suits, Suits tab | 14 of 14 passed on each side |
 
 </details>

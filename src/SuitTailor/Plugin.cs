@@ -7,12 +7,12 @@ using UnityEngine;
 namespace SuitTailor
 {
     [BepInPlugin(Guid, Name, Version)]
-    [BepInDependency("me.swipez.melonloader.morecompany")]
+    [BepInDependency("me.swipez.melonloader.morecompany", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("x753.More_Suits", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("ainavt.lc.lethalconfig", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.2.1";
+        public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.3.0";
         internal static ManualLogSource Log;
 
         void Awake()
@@ -32,16 +32,21 @@ namespace SuitTailor
                 var harmony = new Harmony(Guid);
                 foreach (var t in typeof(Plugin).Assembly.GetTypes())
                 {
-                    if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
-                    try { harmony.CreateClassProcessor(t).Patch(); }
+                    try
+                    {
+                        if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+                        harmony.CreateClassProcessor(t).Patch();
+                    }
                     catch (Exception e) { Log.LogError($"[ST] patch {t.Name} failed: {e.GetBaseException().Message}"); }
                 }
+                MoreCompanyUi.Hook(harmony);   // the Suits tab, only if MoreCompany is installed
                 var go = new GameObject("SuitTailor");
                 DontDestroyOnLoad(go);
                 go.hideFlags = HideFlags.HideAndDontSave;
                 go.AddComponent<Pump>();
 #if DEBUG // the self-test is only in Debug builds; release builds have no test code
                 SelfTest.Start(go);   // only with --st-selftest
+                UiTest.Start(go);     // only with --st-ui
 #endif
                 Log.LogInfo($"{Name} {Version} loaded");
             }

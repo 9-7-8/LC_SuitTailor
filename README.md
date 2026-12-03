@@ -1,12 +1,12 @@
 # Suit Tailor
 
-A Lethal Company (v81) BepInEx mod for designing your own suit: a **Suits** tab in MoreCompany's cosmetics screen, and one **Tailored Suit** on the ship's rack that each player wears in their own design. This README is for developers and modders: what the mod does, how it works, every game method it patches and how it has been tested.
+A Lethal Company (v81) BepInEx mod for designing your own suit: a **Suits** tab in MoreCompany's cosmetics screen (or, without MoreCompany, its own button and screen), one **Tailored Suit** on the ship's rack that each player wears in their own design, and every player's saved suits hung on the rack for anyone to wear. This README is for developers and modders: what the mod does, how it works, every game method it patches and how it has been tested.
 
 - **Player page (Thunderstore README):** [release/README.md](release/README.md)
 - **Thunderstore:** [9_7_8-SuitTailor](https://thunderstore.io/c/lethal-company/p/9_7_8/SuitTailor/) (0.1.0 and 0.2.0 on 2026-11-27, 0.2.1 on 2026-11-28)
 - **Changelog:** [release/CHANGELOG.md](release/CHANGELOG.md)
 - **Licence:** GPL-3.0 ([LICENSE](LICENSE))
-- **Plugin GUID:** `nine78.suittailor`, version 0.2.1. Hard dependency: MoreCompany (`me.swipez.melonloader.morecompany`). Soft dependency (load order only): More Suits (`x753.More_Suits`).
+- **Plugin GUID:** `nine78.suittailor`, version 0.3.0. Soft dependencies: MoreCompany (`me.swipez.melonloader.morecompany`; with it the designer is a tab in its screen, without it Suit Tailor builds its own), More Suits (`x753.More_Suits`, load order only), LethalConfig (`ainavt.lc.lethalconfig`). Only BepInEx is required.
 
 ![The Suits tab in MoreCompany's cosmetics screen](docs/screenshots/cosmetics-tab.jpg)
 
@@ -21,6 +21,8 @@ A Lethal Company (v81) BepInEx mod for designing your own suit: a **Suits** tab 
 - **Share codes:** *Copy code* puts `ST1-<base64url>` on the clipboard; *Paste code* adds it to *My suits*. 0.1.0 and 0.2.0 codes still read.
 - **164 presets**, one per Company R&D robot paint job, kept in their own folder and never changed (*Save copy* to edit one).
 - **The Tailored Suit** on the ship's rack. Whoever wears it is drawn in their own worn design; everyone with the mod sees everyone's design, including on dead bodies and on Masked copying a player. In a lobby, picking or editing a suit wears it straight away. The main menu's Suits tab only makes and edits suits.
+- **Shared suits on the rack** (0.3.0): every saved design (not presets) of every player in the lobby hangs on the ship's rack after all other suits, painted and named after the design, so anyone can wear it. Saving one puts it up; deleting it or leaving takes it down, unless someone is wearing it. Setting `Shared suits / SavedSuitsOnRack` (default on).
+- **Works without MoreCompany** (0.3.0): a button in the lower right of the main menu and of the quick menu (where MoreCompany puts its cosmetics button, same size and place, our own picture) opens Suit Tailor's own screen straight into the designer, with a 3D preview you drag to turn.
 - **An API for other mods** (`SuitTailor.Api`, used by Crew Expendable): get designs as share codes, paint one onto a renderer.
 
 Players without the mod see the Tailored Suit as the plain orange suit.
@@ -29,9 +31,19 @@ Players without the mod see the Tailored Suit as the plain orange suit.
 |---|---|---|---|
 | ![](docs/screenshots/hearts-straps.jpg) | ![](docs/screenshots/presets-bubblegum.jpg) | ![](docs/screenshots/presets-icy-blue.jpg) | ![](docs/screenshots/texture-heart.jpg) |
 
+| Without MoreCompany: the button in the quick menu | and the screen it opens |
+|---|---|
+| ![](docs/screenshots/own-button.jpg) | ![](docs/screenshots/own-screen.jpg) |
+
 ### Configuration
 
-None. The mod has no BepInEx config entries (no `Config.Bind` calls), so there is nothing for LethalConfig to show. Everything is chosen in the Suits tab and saved in `designs.json`.
+One entry, `nine78.suittailor.cfg` (`Config/Settings.cs`), shown in LethalConfig if it's installed (`Config/LethalConfigSupport.cs`, soft dependency, changes apply live):
+
+| Section / key | Default | What it does |
+|---|---|---|
+| `Shared suits` / `SavedSuitsOnRack` | `true` | Hang every player's saved suits on the rack. The host's setting decides what goes up; each player's own setting decides whether they offer their suits. |
+
+Designs themselves are chosen in the designer and saved in `designs.json`.
 
 ## How it works
 
@@ -55,17 +67,24 @@ None. The mod has no BepInEx config entries (no `Config.Bind` calls), so there i
 | `src/SuitTailor/Suits/SuitPatches.cs` | `RegisterSuitPatch`, `SwitchSuitPatch`, `RackSuitPatch`, `DeadBodyPatch`, `MaskedSuitPatch` | The game patches (below), one class per patched method. |
 | `src/SuitTailor/Network/Net.cs` | `Net` | Shares everyone's worn design over Netcode named messages (below). |
 | `src/SuitTailor/UI/TailorTab.cs` (+ `.Layout.cs`, `.List.cs`, `.Editor.cs`, `.PatternDropdown.cs`, `.Actions.cs`) | `TailorTab` | The Suits tab built into MoreCompany's `CosmeticsScreen`: Cosmetics/Suits tab buttons (`TailorTab.cs`), building the panel (`Layout`), folder list and wearing what's picked (`List`), part editor (`Editor`), pattern dropdown (`PatternDropdown`), new/save/delete/copy/paste (`Actions`). Previews on MoreCompany's display model. |
-| `src/SuitTailor/UI/CosmeticGuiPatch.cs` | `CosmeticGuiPatch` | Adds the tab after MoreCompany builds its cosmetics screen. |
+| `src/SuitTailor/Compat/MoreCompanyUi.cs` | `MoreCompanyUi` | The only code that names MoreCompany's types (NoInlining, run only when it's installed). Patches `CosmeticRegistry.SpawnCosmeticGUI` by hand and adds the Suits tab. |
+| `src/SuitTailor/UI/OwnMenu.cs` | `OwnMenu` + 4 patch classes | Without MoreCompany: the lower-right button and Suit Tailor's own screen, on the main menu (own overlay canvas, x2 scale like MoreCompany's) and in the quick menu (`Systems/UI/Canvas`, x0.9, shown only while the quick menu is open). |
+| `src/SuitTailor/UI/PreviewModel.cs` | `PreviewModel` | The own screen's 3D model: a copy of the Masked enemy prefab's player model (mask, scripts, colliders and physics removed), standing at y = -2400 with its own camera and HDRP lights, drawn into a RenderTexture; drag to turn. |
+| `src/SuitTailor/Suits/SharedSuits.cs` | `SharedSuits` | Shared suits: 64 extra unlockable slots appended on every machine, the host's slot table, hanging and taking down rack suits, painting each slot. |
+| `src/SuitTailor/Config/` | `Settings`, `LethalConfigSupport` | The config entry and the optional LethalConfig registration (reflection only). |
+| `src/SuitTailor/Resources/button.png` | | The button picture: the mod icon on a transparent background (`tools/make_button.py`). |
+| `src/SuitTailor/Tests/` | `SelfTest`, `UiTest` | Debug-only in-game self-tests (`--st-selftest`, `--st-ui`); never compiled into Release. |
 | `src/SuitTailor/UI/Ui.cs`, `UiButton.cs`, `ColorPicker.cs` | `Ui`, `UiButton`, `ColorPicker` | uGUI helpers (rectangles, buttons, inputs, sliders, scroll lists) and the colour square / hue bar / hex picker. |
 | `src/SuitTailor/UI/Widgets/` | `Ticker`, `WheelStep`, `ArrowKeys` | Small components: the tab's per-frame work, mouse-wheel stepping by rows, arrow-key stepping through the list. |
 
 ### Flow
 
 1. **Start-up (`Plugin.Awake`):** read `regions.bin`, presets, `designs.json`, the textures folder; hook `Library.WornChanged` to `Suits.ApplyAll`; patch.
-2. **Cosmetics screen:** after MoreCompany's `CosmeticRegistry.SpawnCosmeticGUI`, `TailorTab.Attach` finds `CosmeticsScreen` and adds the tabs and panel (once). On the main menu MoreCompany's display model's material is the paint template; in a lobby the game's own suit material is used (MoreCompany's menu copy can't glow, its shader lacks the variants).
+2. **Designer:** without MoreCompany, `OwnMenu` builds the button and screen after `MenuManager.Start` (main menu) and `QuickMenuManager.Start` (lobby), and `TailorTab.AttachOwn` fills the screen with the designer (no Cosmetics/Suits tabs). With MoreCompany, after its `CosmeticRegistry.SpawnCosmeticGUI`, `TailorTab.Attach` finds `CosmeticsScreen` and adds the tabs and panel (once). On the main menu MoreCompany's display model's material is the paint template; in a lobby the game's own suit material is used (MoreCompany's menu copy can't glow, its shader lacks the variants).
 3. **Ship load (`StartOfRound.Start`):** the prefix copies the first already-unlocked suit into a new `UnlockableItem` named "Tailored Suit" (fresh material instance) and appends it to `unlockablesList`, once per game launch, at low Harmony priority so More Suits adds its suits first. Its index is the same on every machine that has the same suit mods. The postfix starts networking and paints the rack suit.
 4. **Wearing:** after `UnlockableSuit.SwitchSuitForPlayer` with the Tailored Suit's index, the player's LOD0/1/2 and arms renderers get that player's painted material (the local player's own worn design; other players' designs from `Net`, or the default design if none has arrived). Painting is asynchronous: the material is set by callback once the worker thread finishes.
-5. **Rack, bodies, Masked:** `PositionSuitsOnRack` repaints the rack suit in the local player's design; `SpawnDeadBody` repaints the body; `MaskedPlayerEnemy.SetSuit` paints a Masked in the design of the player it mimics.
+5. **Shared suits:** `SharedSuits.Register` (in the same `StartOfRound.Start` prefix) appends 64 slots ("Shared suit N", clones of the default suit, never unlocked, so the game never spawns or saves them) after every other suit. Each player sends their saved share codes to the host (`SuitTailor.Saved`) at join and after each save or delete. Every 3 seconds the host frees slots nobody offers or wears, fills free ones, spawns a rack suit (`suitPrefab`, `syncedSuitID` = slot) for each new one and despawns the old, then sends the table (`SuitTailor.Slots`) and calls `SyncSuitsServerRpc` so the rack is re-hung. Every machine names each slot after its design and paints the slot's own `suitMaterial`, so the game's own code draws the rack suit, the wearers and Masked correctly. More Suits / TooManySuits sort the rack by ID, so the slots come last.
+6. **Rack, bodies, Masked:** `PositionSuitsOnRack` repaints the rack suit in the local player's design; `SpawnDeadBody` repaints the body; `MaskedPlayerEnemy.SetSuit` paints a Masked in the design of the player it mimics.
 
 ### Networking (host vs client)
 
@@ -73,15 +92,17 @@ Two Netcode named messages, both `ReliableFragmentedSequenced`, payload a string
 
 - `SuitTailor.Mine` (client → host): the client's worn share code, sent at ship load and whenever the worn design changes.
 - `SuitTailor.Table` (host → clients): `clientId=code` entries separated by `;`. The host sends one entry to every other client when someone's design changes, and the whole table to a player who joins.
+- `SuitTailor.Saved` (client → host): that player's saved share codes, one per line (only when the list changed).
+- `SuitTailor.Slots` (host → clients): the shared-suit table, `slot=owner|code` lines; sent on every change and to a player who joins.
 
 The host keeps the table and drops a player's entry when they disconnect. Codes longer than 200 characters or that don't parse are ignored. No `NetworkObject`, no RPCs and no prefab registration, so nothing changes the network prefab list. A player without the mod never sends a code and is drawn in the default design by those who have it; they see the Tailored Suit as the plain orange suit. Each machine paints locally from the codes; no textures are sent.
 
 ### Integrations
 
-- **MoreCompany** (hard): the designer lives in its cosmetics screen. Built against MoreCompany with a publicized reference (`CosmeticRegistry.cosmeticGUIGlobalScale`).
-- **More Suits** (soft): only orders loading, so More Suits' suits keep their places before the Tailored Suit is appended. Also used alongside TooManySuits.
+- **MoreCompany** (soft, 0.3.0): with it, the designer is a tab in its cosmetics screen and Suit Tailor adds no button. Built against MoreCompany with a publicized reference (`CosmeticRegistry.cosmeticGUIGlobalScale`, `displayGuy`), used only in `Compat/MoreCompanyUi.cs`, whose methods are NoInlining and run only when `Chainloader.PluginInfos` has MoreCompany, so the DLL loads without it.
+- **More Suits** (soft): only orders loading, so More Suits' suits keep their places before the Tailored Suit and the shared slots are appended. **TooManySuits** pages the rack; shared suits are on its last pages.
 - **Crew Expendable** calls `SuitTailor.Api` to dress dead earlier crews in presets or saved designs.
-- **LethalConfig:** not used, since there are no config entries.
+- **LethalConfig** (soft): registers the config entry through reflection; nothing happens without it.
 
 ### `SuitTailor.Api`
 
@@ -95,25 +116,29 @@ Call from the main thread.
 
 ## Patched game methods
 
-7 Harmony patches on 6 methods, generated on 2026-12-02 from the release DLL in `release/SuitTailor-0.2.1.zip` with a Mono.Cecil inventory of every Harmony attribute, manual `Harmony.Patch` call and MonoMod hook, then checked against the source. There are no transpilers, no prefixes that skip the original, no manual patches and no MonoMod hooks.
+11 Harmony patches on 10 methods in 0.3.0 (the 0.2.1 list was generated on 2026-12-02 from the release DLL in `release/SuitTailor-0.2.1.zip` with a Mono.Cecil inventory of every Harmony attribute, manual `Harmony.Patch` call and MonoMod hook, then checked against the source; the 0.3.0 rows were added from the source). There are no transpilers, no prefixes that skip the original and no MonoMod hooks; the MoreCompany patch is applied by hand (`Harmony.Patch`) and only when MoreCompany is installed.
 
 | Type::Method | Patch kind | Can skip original? | Why |
 |---|---|---|---|
-| `StartOfRound::Start` | Prefix (`RegisterSuitPatch`, priority Low) | No (returns void) | Appends the Tailored Suit to `unlockablesList` before the ship's suits are spawned, after More Suits has added its own. Also takes the game's suit material as the paint template. |
+| `StartOfRound::Start` | Prefix (`RegisterSuitPatch`, priority Low) | No (returns void) | Appends the Tailored Suit and the 64 shared-suit slots to `unlockablesList` before the ship's suits are spawned, after More Suits has added its own. Also takes the game's suit material as the paint template. |
 | `StartOfRound::Start` | Postfix (`RegisterSuitPatch`) | No | Registers the named-message handlers and join/leave callbacks, sends this player's design, paints the rack suit. |
 | `UnlockableSuit::SwitchSuitForPlayer` | Postfix (`SwitchSuitPatch`) | No | When the new suit is the Tailored Suit, paints that player in their design. |
 | `StartOfRound::PositionSuitsOnRack` | Postfix (`RackSuitPatch`) | No | Suits are re-hung after they spawn or one is bought; repaints the rack copy in the local design. |
 | `GameNetcodeStuff.PlayerControllerB::SpawnDeadBody` | Postfix (`DeadBodyPatch`) | No | Paints the new body in the player's design. |
 | `MaskedPlayerEnemy::SetSuit` | Postfix (`MaskedSuitPatch`) | No | A Masked copying a player in the Tailored Suit gets that player's design. |
-| `MoreCompany.Cosmetics.CosmeticRegistry::SpawnCosmeticGUI` | Postfix (`CosmeticGuiPatch`) | No | MoreCompany method, not the game's: adds the Suits tab to its cosmetics screen. |
+| `MoreCompany.Cosmetics.CosmeticRegistry::SpawnCosmeticGUI` | Postfix (`MoreCompanyUi.AfterSpawnGui`, manual, only with MoreCompany) | No | MoreCompany method, not the game's: adds the Suits tab to its cosmetics screen. |
+| `MenuManager::Start` | Postfix (`OwnMenuMainMenuPatch`) | No | Without MoreCompany: builds the main menu's button and screen (not in the init scene). |
+| `QuickMenuManager::Start` | Postfix (`OwnMenuQuickMenuPatch`) | No | Without MoreCompany: builds the in-game button and screen on the HUD canvas. |
+| `QuickMenuManager::OpenQuickMenu` | Postfix (`OwnMenuOpenPatch`) | No | Shows the button with the quick menu. |
+| `QuickMenuManager::CloseQuickMenu` | Postfix (`OwnMenuClosePatch`) | No | Hides the button and closes the screen (wearing the edited suit). |
 
 Other game state it touches without patching: `StartOfRound.unlockablesList`, `UnlockableSuit.suitRenderer` / `syncedSuitID`, the player's `thisPlayerModel*` renderers, `DeadBodyInfo` renderers, `MaskedPlayerEnemy.rendererLOD0-2`, `NetworkManager.CustomMessagingManager` and its client connect/disconnect callbacks.
 
 ## Building
 
-- **Requirements:** .NET SDK, the game installed in the default Steam folder, and a Thunderstore Mod Manager profile with BepInEx and MoreCompany (the csproj reads them from the `HomeBase-dev` profile; change `Profile` and `GameManaged` for your machine). `BepInEx.AssemblyPublicizer.MSBuild` publicizes `Assembly-CSharp` and MoreCompany at build time.
+- **Requirements:** .NET SDK, the game installed in the default Steam folder, and a Thunderstore Mod Manager profile with BepInEx and MoreCompany (MoreCompany is only needed to build, not to run; the csproj reads them from the `HomeBase-dev` profile; change `Profile` and `GameManaged` for your machine). `BepInEx.AssemblyPublicizer.MSBuild` publicizes `Assembly-CSharp` and MoreCompany at build time.
 - **Build:** `dotnet build -c Release` in `src/SuitTailor`. After each build the `DeployToProfile` target copies the DLL into a test profile (`TestProfile` in the csproj, `CE-SelfTest-Mods`), and does nothing if `Lethal Company.exe` is running. To build without installing anywhere, change `TestProfile` or build with `-p:TestProfile=<scratch folder>`.
-- **Configurations:** Debug and Release compile the same code. This mod has no test code, `#if DEBUG` blocks or self-test; Release (no PDB, so no local paths in the DLL) is what ships.
+- **Configurations:** Debug adds the in-game self-tests in `Tests/` (`--st-selftest`: shared suits and, without MoreCompany, the quick-menu button, on host and client; `--st-ui`: the main-menu button and screen, run with `sh tools/ui_test.sh <MP-profile>`). Release removes `Tests/**` and the `#if DEBUG` calls; Release (no PDB, so no local paths in the DLL) is what ships.
 - **Packaging:** `python -I tools/package_release.py` builds `release/SuitTailor-<version>.zip` (manifest, icon, `release/README.md`, `release/CHANGELOG.md`, LICENSE, `plugins/SuitTailor/SuitTailor.dll`). It first decompiles the Release DLL with `ilspycmd` and **refuses to package** if it finds test-code patterns (`SelfTest`, `smoketest`, a `*Test*` class, `GetCommandLineArgs`, `GetEnvironmentVariable`, `TestLog`); `python -I tools/package_release.py --check <dll>` runs only that check. It also checks that `Plugin.cs` and the csproj agree on the version and that no private names are in the package.
 - **Data files:**
   - `python -I tools/bake_regions.py` rebuilds `Resources/regions.bin` from the player model in your game install (needs `pip install UnityPy`).
@@ -130,6 +155,10 @@ Lethal Company v81, on one Windows PC. **No human multiplayer play has been done
 **Automated two-client LAN checks** ([test-logs/](test-logs/)): two copies of the game on one PC over LAN, driven by a test plugin that is never part of a release. They catch basic multiplayer errors; they are not human play.
 - [2026-12-02, Suit Tailor 0.2.1 + MoreCompany](test-logs/2026-12-02-automated-2client-lan/summary.md): PASS. Both sides logged one `NullReferenceException` at the main menu and one ragdoll "Invalid Destroy" error, which showed up in every session that day, including one with only BepInEx and Collider Fix.
 - [2026-12-02, combined pack](test-logs/2026-12-02-automated-2client-lan-combined-pack/summary.md): the client could not join because of the Diversity v81 Patch 81.1.0, not this mod.
+- [2026-12-03, our six mods together](test-logs/2026-12-03-automated-2client-lan-our-six-mods/summary.md): PASS.
+- [2026-12-03, 0.3.0 without MoreCompany](test-logs/2026-12-03-automated-2client-lan-st030-no-morecompany/summary.md) (More Suits + TooManySuits): Suit Tailor's own self-test, 22 of 22 on host and client: shared suits on the rack (painted, named, last, up and down as suits are saved and dropped, the client wearing one is drawn in it on the host) and the quick-menu button and screen.
+- [2026-12-03, 0.3.0 with MoreCompany](test-logs/2026-12-03-automated-2client-lan-st030-with-morecompany/summary.md): 14 of 14 on host and client, and the Suits tab was added to MoreCompany's screen.
+- Main menu without MoreCompany (`--st-ui`, one copy): 6 of 6, button in the lower right, opens the designer, preview model in the worn suit, closes.
 
 ### Not tested
 
@@ -168,12 +197,12 @@ These are our own automated checks, plus hand play where the rows say so, all wi
 
 - The Tailored Suit's place in the unlockables list must match between host and clients. It is appended after the other suits, so everyone needs the same suit mods (as with any suit mod).
 - One Tailored Suit on the rack; the rack copy always shows the local player's design.
+- Up to 64 shared suits at once (extras wait for a free slot). Everyone needs Suit Tailor 0.3.0 for the slots to line up; players without it see the shared suits as orange suits.
 - Players without the mod see the plain orange suit; textures a player doesn't have show as that part's colour 1.
 - Painting takes a moment on a worker thread; a player can show the previous material briefly.
-- The main menu's preview uses MoreCompany's display model, which can't glow; glow shows in a lobby.
+- With MoreCompany, the main menu's preview uses MoreCompany's display model, which can't glow; glow shows in a lobby.
 - The region map is baked from the v81 player model. If the game's suit texture layout changes, `regions.bin` must be rebuilt.
-- MoreCompany is required: without its cosmetics screen there is no designer.
 
 ## Licence and credits
 
-GPL-3.0, like Company R&D. Presets come from Company R&D's robot palettes. The designer is built into [MoreCompany](https://thunderstore.io/c/lethal-company/p/notnotnotswipez/MoreCompany/)'s cosmetics screen by notnotnotswipez; the Tailored Suit is added the way More Suits adds suits.
+GPL-3.0, like Company R&D. Presets come from Company R&D's robot palettes. With [MoreCompany](https://thunderstore.io/c/lethal-company/p/notnotnotswipez/MoreCompany/) (by notnotnotswipez) the designer is built into its cosmetics screen, and without it Suit Tailor's own button sits where MoreCompany's does (our own code and picture); the Tailored Suit is added the way More Suits adds suits.

@@ -1,0 +1,24 @@
+ALL PASSED: 22 passed  (2026-12-03 11:36:16, Suit Tailor 0.2.1, host)
+NOTE  saved suits here: 1; More Suits: True; TooManySuits: True
+PASS  shared slots registered after every other suit
+PASS  the shared slots are never unlocked (not spawned or saved by the game)
+PASS  every player's saved suits are on the rack (2)
+PASS  they come after every other suit
+PASS  each rack suit shows its painted design
+PASS  each rack suit is named after its design
+PASS  rack: paging the rack shows the shared suits
+PASS  host: the client is drawn in the shared suit they put on
+PASS  a newly saved suit shows up on the rack (3)
+PASS  it hangs last
+PASS  it shows its painted design
+PASS  rack-after-save: paging the rack shows the shared suits
+PASS  a suit nobody shares or wears any more comes down
+PASS  one still worn stays up
+PASS  quick menu closed: no suit button
+PASS  quick-menu: Suit Tailor's own button is showing
+PASS  quick-menu: it's in the lower right, like MoreCompany's
+PASS  quick-menu: clicking it opens the designer
+PASS  quick-menu: the button hides while it's open
+PASS  quick-menu: the preview shows the player model in the worn suit
+PASS  quick-menu: closing it brings the button back
+PASS  closing the quick menu closes the designer and hides the button
