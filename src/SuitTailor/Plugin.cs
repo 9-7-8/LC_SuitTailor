@@ -19,7 +19,7 @@ namespace SuitTailor
             Log = Logger;
             try
             {
-                Painter.LoadRegions();
+                RegionMap.Load();
                 Library.Load();
                 Textures.Refresh();
                 Library.WornChanged += Suits.ApplyAll;
