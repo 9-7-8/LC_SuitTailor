@@ -2,9 +2,27 @@
 Builds the Thunderstore package release/SuitTailor-<version>.zip: manifest.json, icon.png, README.md (the player
 README in release/), CHANGELOG.md, LICENSE and plugins/SuitTailor/SuitTailor.dll. Build the DLL first
 (dotnet build -c Release in src/SuitTailor)."""
-import json, os, re, zipfile
+import json, os, re, subprocess, sys, zipfile
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Thunderstore's rule: no test code in a release. This mod has none; the check is here so none can slip in later.
+# Searched for in the whole decompiled DLL.
+TEST_CODE = [r"\bSelfTest", r"selftest", r"smoketest", r"\bclass \w*Test\w*\b", r"\bGetCommandLineArgs\b",
+             r"\bGetEnvironmentVariable\b", r"\bTestLog\b"]
+
+def test_code_in(dll):
+    """Every test-code pattern found in the decompiled DLL."""
+    ilspy = os.path.join(os.path.expanduser("~"), ".dotnet", "tools", "ilspycmd")
+    code = subprocess.run([ilspy, dll], capture_output=True, text=True, check=True).stdout
+    assert "class Plugin" in code, "couldn't decompile " + dll
+    return [p for p in TEST_CODE if re.search(p, code, re.I if p.islower() else 0)]
+
+if len(sys.argv) == 3 and sys.argv[1] == "--check":   # python -I tools/package_release.py --check <dll>: only the test-code check
+    found = test_code_in(sys.argv[2])
+    if found: sys.exit("test code in " + sys.argv[2] + ": " + ", ".join(found))
+    print("no test code in", sys.argv[2]); sys.exit(0)
+
 plugin = open(os.path.join(R, "src/SuitTailor/Plugin.cs"), encoding="utf-8").read()
 version = re.search(r'Version = "([0-9.]+)"', plugin).group(1)
 csproj = open(os.path.join(R, "src/SuitTailor/SuitTailor.csproj"), encoding="utf-8").read()
@@ -22,6 +40,10 @@ assert len(manifest["description"]) <= 250, len(manifest["description"])
 dll = os.path.join(R, "src/SuitTailor/bin/Release/netstandard2.1/SuitTailor.dll")
 for f in (dll, os.path.join(R, "release/icon.png"), os.path.join(R, "release/README.md"), os.path.join(R, "release/CHANGELOG.md")):
     assert os.path.exists(f), f
+
+found = test_code_in(dll)
+if found: sys.exit("test code in the release DLL, not packaging: " + ", ".join(found))
+print("release DLL: no test code")
 
 out = os.path.join(R, "release", f"SuitTailor-{version}.zip")
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
