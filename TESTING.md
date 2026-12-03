@@ -8,7 +8,7 @@ Still unconfirmed: the **multiplayer** section below (needs a friend with the mo
 2. **With MoreCompany:** no extra button; the Suits tab is still in its cosmetics screen.
 3. **Shared suits (two people):** save a suit; it appears at the end of the rack for both, painted and named. The other player wears it and looks right to both. Delete it: it comes down unless someone is wearing it. Leave: your suits come down.
 4. Turn `SavedSuitsOnRack` off in LethalConfig: your suits come down; on again: they come back.
-5. **Skeleton pattern (0.3.1):** pick it on shirt, pants and gloves; bones line up on the body in a lobby; glow on bones; a friend on 0.3.1 sees it.
+5. **Skeleton pattern (0.3.1):** pick it on shirt, pants and gloves; bones line up on the body in a lobby; glow on bones; a friend on 0.3.1 sees it. The button by Glow (both / colour 1 / colour 2) glows only that colour in the dark.
 6. Still to take: a player's-eye screenshot of the rack with shared suits on it for the store page.
 
 ## New in 0.2.0 (untested in game)
@@ -43,7 +43,7 @@ Still unconfirmed: the **multiplayer** section below (needs a friend with the mo
 ## Logs to send me
 `[ST]` lines in BepInEx/LogOutput.log.
 
-## Every test run (26)
+## Every test run (27)
 
 These are our own automated checks, plus hand play where the rows say so. "2 copies" means two copies of the game on one PC driven by a test plugin, not two people. Nobody has played it in multiplayer yet.
 
@@ -75,3 +75,4 @@ These are our own automated checks, plus hand play where the rows say so. "2 cop
 | 2026-12-03 | 0.3.0 (before release) | v81 | 2 copies (automated) | More Suits, TooManySuits (no MoreCompany) | Suit Tailor self-test: shared suits + quick-menu button | 22 of 22 passed on each side |
 | 2026-12-03 | 0.3.0 (before release) | v81 | 2 copies (automated) | MoreCompany, More Suits, TooManySuits | Suit Tailor self-test: shared suits, Suits tab | 14 of 14 passed on each side |
 | 2026-12-03 | 0.3.1 (before release) | v81 | 1 (automated) | More Suits, TooManySuits (no MoreCompany) | Main-menu test with the Skeleton pattern, 2 runs | First: the white-pixel check was too strict for thin bones (picture looked right); after the fix 8 of 8 |
+| 2026-12-03 | 0.3.1 (before release) | v81 | 1 (automated) | More Suits, TooManySuits (no MoreCompany) | Main-menu test with which-colour-glows checks, 2 runs (second after widening the Glow label) | 14 of 14 both times |

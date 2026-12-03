@@ -2,7 +2,8 @@
 
 ## 0.3.1
 - **Skeleton pattern** for the shirt, pants, and gloves and boots: ribs, spine, pelvis, arm and leg bones and hand bones, in any two colours (*Bones* and *Suit*). Each part picks it on its own, so you can have skeleton arms with plain pants, or glowing bones. The bone shapes come from More Suits' skeleton suit (x753, MIT licence; see CREDITS.md).
-- Suit Tailor 0.3.0 and older show a Skeleton part as solid bone colour.
+- **Pick which colour glows**: on any part with two colours (stripes, checks, textures, skeleton, tanks and bands), a button next to Glow chooses colour 1 only, colour 2 only, or both. Glowing bones on a dark suit, or glowing stripes, are now possible.
+- Suit Tailor 0.3.0 and older show a Skeleton part as solid bone colour, and a part where only one colour glows as solid colour 1.
 
 ## 0.3.0
 - **MoreCompany is optional now.** Without it, Suit Tailor puts its own suit button in the lower right of the main menu and the quick menu (where MoreCompany's cosmetics button sits), which opens straight into the suit designer, with a 3D model you can turn. With MoreCompany installed nothing changes: the designer is still the Suits tab in its cosmetics screen.

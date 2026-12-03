@@ -32,7 +32,7 @@
 - **Patterns**: vertical, horizontal and diagonal stripes or a checkerboard, in any two colours, each with its own size slider.
 - **Skeleton suit**: put bones on the shirt, pants, or gloves and boots: a ribcage, spine, arm and leg bones, bony hands. Pick the bone and suit colours, mix it per part, and make the bones glow for a spooky glow-in-the-dark skeleton costume.
 - **Custom textures**: drop black-and-white PNGs into the textures folder and tile them on any part. White takes colour 1, black colour 2, and greys blend between them. A heart and a star are included.
-- **Glow**: make any part, or the visor, glow in its own colours.
+- **Glow**: make any part, or the visor, glow in its own colours. On stripes, checks, textures and the skeleton, pick which colour glows: one, the other, or both. Glow-in-the-dark bones, neon stripes, glowing hearts.
 - **Tinted visor**, as faint or as strong as you like.
 - **Colour picker**: a colour square and hue bar, a hex box, and a **Random** button.
 
@@ -105,7 +105,7 @@ On 2026-12-02 there were also two automated two-client LAN checks (two copies of
 
 On 2026-12-03, 0.3.0 passed its own automated two-copy checks with and without MoreCompany: crew suits on the rack (painted, named, last, coming and going), wearing one, and the corner button and designer. Still automated, not people playing.
 
-<details><summary>Every test run (26)</summary>
+<details><summary>Every test run (27)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -135,5 +135,6 @@ On 2026-12-03, 0.3.0 passed its own automated two-copy checks with and without M
 | 2026-12-03 | 0.3.0 (before release) | v81 | 2 copies (automated) | More Suits, TooManySuits (no MoreCompany) | Suit Tailor self-test: shared suits + quick-menu button | 22 of 22 passed on each side |
 | 2026-12-03 | 0.3.0 (before release) | v81 | 2 copies (automated) | MoreCompany, More Suits, TooManySuits | Suit Tailor self-test: shared suits, Suits tab | 14 of 14 passed on each side |
 | 2026-12-03 | 0.3.1 (before release) | v81 | 1 (automated) | More Suits, TooManySuits (no MoreCompany) | Main-menu test with the Skeleton pattern, 2 runs | First: the white-pixel check was too strict for thin bones (picture looked right); after the fix 8 of 8 |
+| 2026-12-03 | 0.3.1 (before release) | v81 | 1 (automated) | More Suits, TooManySuits (no MoreCompany) | Main-menu test with which-colour-glows checks, 2 runs (second after widening the Glow label) | 14 of 14 both times |
 
 </details>

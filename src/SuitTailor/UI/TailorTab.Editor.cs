@@ -62,6 +62,7 @@ namespace SuitTailor
             float g = visor ? draft.VisorGlow : p?.Glow ?? 0;
             glowSlider.value = g;
             glowLabel.text = GlowText(g);
+            UpdateGlowWhich(visor, pantsLinked, p, two);
             quiet = false;
             if (p != null && p.Pattern == Pattern.Rainbow) Status("This part uses the rainbow pattern (presets only); pick another pattern to change it.");
             Painter.Preview(draft, ShowOnModel);
@@ -75,6 +76,24 @@ namespace SuitTailor
             WearSoon(1f);   // you wear your edits too, a moment after you stop changing things
         }
 
+        /// <summary>The "which colour glows" button: only for parts with two colours, once they glow.</summary>
+        void UpdateGlowWhich(bool visor, bool pantsLinked, Part p, bool two)
+        {
+            bool show = !visor && !pantsLinked && p != null && two && p.Glow > 0;
+            glowWhich.Button.gameObject.SetActive(show);
+            if (!show) return;
+            glowWhich.Label.text = p.GlowOn == GlowOn.First ? slotA.Label.text : p.GlowOn == GlowOn.Second ? slotB.Label.text : "Both";
+        }
+
+        void CycleGlowOn()
+        {
+            var p = CurrentPart;
+            if (p == null || draft == null) return;
+            p.GlowOn = (GlowOn)(((int)p.GlowOn + 1) % 3);
+            ShowEditor();
+            Dirty();
+        }
+
         static string GlowText(float g) => g <= 0 ? "Glow: off" : $"Glow {Mathf.RoundToInt(g * 100)}%";
 
         void GlowChanged(float v)
@@ -83,6 +102,11 @@ namespace SuitTailor
             if (part == Visor) draft.VisorGlow = v;
             else { var p = CurrentPart; if (p == null) return; p.Glow = v; }
             glowLabel.text = GlowText(v);
+            if (part != Visor)
+            {
+                var cp = CurrentPart;
+                UpdateGlowWhich(false, part == Design.Pants && draft.PantsMatch, cp, cp != null && cp.Pattern != Pattern.Solid && cp.Pattern != Pattern.Rainbow);
+            }
             Dirty();
         }
 

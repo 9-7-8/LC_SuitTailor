@@ -9,8 +9,9 @@ namespace SuitTailor
         public Pattern Pattern;
         public Color32 A, B;
         public float Glow;            // 0..1
+        public GlowOn GlowOn;         // which colour glows (patterns with two colours)
         public byte Count = 28;       // stripes or tiles per body height
         public string Tex = "";       // texture file name without .png (Pattern.Texture)
-        public Part Clone() => new Part { Pattern = Pattern, A = A, B = B, Glow = Glow, Count = Count, Tex = Tex };
+        public Part Clone() => new Part { Pattern = Pattern, A = A, B = B, Glow = Glow, GlowOn = GlowOn, Count = Count, Tex = Tex };
     }
 }

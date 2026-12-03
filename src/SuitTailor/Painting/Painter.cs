@@ -24,6 +24,12 @@ namespace SuitTailor
         /// <summary>A painted suit: its colours, and what glows (null if nothing does).</summary>
         class Painted { public Color32[] Albedo, Emis; }
 
+#if DEBUG
+        /// <summary>Self-test only: paint now on this thread and return the glow pixels (EmisSize square, or null).</summary>
+        internal static Color32[] GlowForTest(Design d) => Paint(d).Emis;
+        internal const int EmisSizeForTest = EmisSize;
+#endif
+
         class Entry { public Material Mat; public Task<Painted> Work; public List<Action<Material>> Waiting = new List<Action<Material>>(); public float Used; }
         static readonly Dictionary<string, Entry> cache = new Dictionary<string, Entry>();
 
