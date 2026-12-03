@@ -24,17 +24,7 @@ namespace SuitTailor
             const float row = 26f;
             float h = Mathf.Min(options.Count * (row + 2) + 6, 300);
             dropList = Ui.TL("PatternList", panel, 192, 176, 260, h);
-            Ui.Box(dropList, new Color(0.08f, 0.08f, 0.09f, 0.98f));
-            dropList.gameObject.AddComponent<RectMask2D>();
-            var content = Ui.TL("Content", dropList, 0, 0, 260, 0);
-            var vl = content.gameObject.AddComponent<VerticalLayoutGroup>();
-            vl.spacing = 2; vl.childControlHeight = false; vl.childControlWidth = true; vl.childForceExpandHeight = false;
-            vl.padding = new RectOffset(3, 3, 3, 3);
-            content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            var sr = dropList.gameObject.AddComponent<ScrollRect>();
-            sr.content = content; sr.viewport = dropList; sr.horizontal = false; sr.vertical = true;
-            sr.movementType = ScrollRect.MovementType.Clamped; sr.scrollSensitivity = 0; sr.inertia = false;
-            dropList.gameObject.AddComponent<WheelStep>().Init(sr, content, (row + 2) * 3);
+            Ui.ScrollList(dropList, new Color(0.08f, 0.08f, 0.09f, 0.98f), 260, (row + 2) * 3, out var content);
             foreach (var o in options)
             {
                 var opt = o;
