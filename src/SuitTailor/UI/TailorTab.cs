@@ -26,6 +26,7 @@ namespace SuitTailor
         TextMeshProUGUI status, optionLabel, partNote;
         Slider optionSlider, glowSlider;
         TextMeshProUGUI glowLabel;
+        UiButton glowWhich;
         RectTransform optionSliderRt, patternRow, slotRow;
         readonly UiButton[] partTabs = new UiButton[7];
         UiButton patternBtn;

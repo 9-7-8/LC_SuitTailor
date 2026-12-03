@@ -72,7 +72,8 @@ namespace SuitTailor
             picker.Changed += c => { if (!quiet) SetColour(c); };
 
             // glow, under the hex box and Random
-            glowLabel = Ui.Text(Ui.TL("GlowLabel", panel, X + 246, 412, 152, 20), "Glow", 13, TextAlignmentOptions.Left, Ui.TextCol);
+            glowLabel = Ui.Text(Ui.TL("GlowLabel", panel, X + 246, 412, 92, 20), "Glow", 13, TextAlignmentOptions.Left, Ui.TextCol);
+            glowWhich = Ui.Button(Ui.TL("GlowWhich", panel, X + 338, 409, 60, 22), "Both", CycleGlowOn, 11);   // which colour glows
             glowSlider = Ui.Slider(Ui.TL("Glow", panel, X + 246, 434, 152, 22), 0, 1, false, GlowChanged);
         }
     }

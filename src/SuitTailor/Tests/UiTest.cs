@@ -105,6 +105,27 @@ namespace SuitTailor
                     return white > 5 ? null : $"only {white} per thousand light";
                 });
                 yield return Shot($"SuitTailor-{name}-skeleton.png");
+
+                // which colour glows: bones only, then suit only
+                foreach (var which in new[] { GlowOn.First, GlowOn.Second, GlowOn.Both })
+                {
+                    var g = d.Clone();
+                    g.Parts[Design.Shirt] = new Part { Pattern = Pattern.Skeleton, A = new Color32(240, 240, 235, 255), B = new Color32(200, 40, 40, 255), Glow = 1f, GlowOn = which };
+                    check($"{name}: glow on {which}: the share code keeps it", () => Design.TryParse(g.ToCode(), out var back) && back.Parts[Design.Shirt].GlowOn == which ? null : "lost");
+                    check($"{name}: glow on {which}: the right colour glows", () =>
+                    {
+                        var emis = Painter.GlowForTest(g);
+                        if (emis == null) return "nothing glows";
+                        GlowMeans(emis, out float bone, out float suit);
+                        bool ok = which == GlowOn.First ? bone > 40 && suit < 3 : which == GlowOn.Second ? suit > 20 && bone < 3 : bone > 40 && suit > 20;
+                        return ok ? null : $"bones {bone:0}, suit {suit:0}";
+                    });
+                }
+                var lit = d.Clone();
+                foreach (var k in new[] { Design.Shirt, Design.Pants, Design.Gear }) { lit.Parts[k].Glow = 1f; lit.Parts[k].GlowOn = GlowOn.First; }
+                OwnMenu.Tab.ShowForTest(lit);
+                yield return new WaitForSecondsRealtime(4f);
+                yield return Shot($"SuitTailor-{name}-skeleton-glow.png");
             }
             OwnMenu.Show(false);
             yield return new WaitForSecondsRealtime(1f);
@@ -143,6 +164,31 @@ namespace SuitTailor
             File.WriteAllBytes(Path.Combine(Paths.BepInExRootPath, "SuitTailor-preview-texture.png"), tex.EncodeToPNG());
             Destroy(tex);
             return n * 100 / Math.Max(1, px.Length);
+        }
+
+        /// <summary>Mean glow brightness on shirt texels that are all bone, and on shirt texels with no bone.</summary>
+        static void GlowMeans(Color32[] emis, out float bone, out float suit)
+        {
+            int es = Painter.EmisSizeForTest, f = RegionMap.Size / es;
+            double sb = 0, ss = 0; int nb = 0, ns = 0;
+            for (int i = 0; i < RegionMap.Region.Length; i++)
+            {
+                if (RegionMap.Region[i] != 1) continue;
+                int x = i % RegionMap.Size, y = i / RegionMap.Size;
+                var e = emis[(y / f) * es + x / f];
+                float v = (e.r + e.g + e.b) / 3f;
+                byte m = SkeletonMask.Bone[i];
+                // only texels whose whole glow block is one kind (bone or not)
+                bool allBone = true, noBone = true;
+                for (int dy = 0; dy < f; dy++) for (int dx = 0; dx < f; dx++)
+                {
+                    int j = (y / f * f + dy) * RegionMap.Size + x / f * f + dx;
+                    if (RegionMap.Region[j] != 1 || SkeletonMask.Bone[j] < 250) allBone = false;
+                    if (RegionMap.Region[j] != 1 || SkeletonMask.Bone[j] > 0) noBone = false;
+                }
+                if (allBone) { sb += v; nb++; } else if (noBone) { ss += v; ns++; }
+            }
+            bone = nb > 0 ? (float)(sb / nb) : -1; suit = ns > 0 ? (float)(ss / ns) : -1;
         }
 
         static int WhitePixels(RenderTexture rt)

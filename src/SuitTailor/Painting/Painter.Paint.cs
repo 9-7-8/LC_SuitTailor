@@ -49,25 +49,33 @@ namespace SuitTailor
                 float u = RegionMap.UpMin + RegionMap.QUp[k] / 65535f * height;
                 float s = RegionMap.SideMin + RegionMap.QSide[k] / 65535f * (RegionMap.SideMax - RegionMap.SideMin);
                 float w = size[r];
-                Color32 c;
+                // a: how much of colour 1 (the rest is colour 2)
+                float a1;
                 switch (p.Pattern)
                 {
-                    case Pattern.Vertical: c = Odd(s / w) ? p.B : p.A; break;
-                    case Pattern.Horizontal: c = Odd(u / w) ? p.B : p.A; break;
-                    case Pattern.DiagonalL: c = Odd((u + s) * 0.7071f / w) ? p.B : p.A; break;
-                    case Pattern.DiagonalR: c = Odd((u - s) * 0.7071f / w) ? p.B : p.A; break;
-                    case Pattern.Checker: c = (Floor(u / w) + Floor(s / w)) % 2 != 0 ? p.B : p.A; break;
-                    case Pattern.TwoTone: c = r == 7 ? p.B : p.A; break;   // backpack: tanks / the bands round them
-                    case Pattern.Rainbow: c = Rainbow((u - RegionMap.UpMin + s - RegionMap.SideMin) / height * 2f); break;
+                    case Pattern.Vertical: a1 = Odd(s / w) ? 0f : 1f; break;
+                    case Pattern.Horizontal: a1 = Odd(u / w) ? 0f : 1f; break;
+                    case Pattern.DiagonalL: a1 = Odd((u + s) * 0.7071f / w) ? 0f : 1f; break;
+                    case Pattern.DiagonalR: a1 = Odd((u - s) * 0.7071f / w) ? 0f : 1f; break;
+                    case Pattern.Checker: a1 = (Floor(u / w) + Floor(s / w)) % 2 != 0 ? 0f : 1f; break;
+                    case Pattern.TwoTone: a1 = r == 7 ? 0f : 1f; break;   // backpack: tanks / the bands round them
                     case Pattern.Texture:
                         var t = texs[r];
-                        c = t == null ? p.A : Lerp(p.B, p.A, Textures.Sample(t, s / w, u / w));   // white = colour 1, black = colour 2
+                        a1 = t == null ? 1f : Textures.Sample(t, s / w, u / w);   // white = colour 1, black = colour 2
                         break;
-                    case Pattern.Skeleton: c = SkeletonMask.Bone == null ? p.A : Lerp(p.B, p.A, SkeletonMask.Bone[i] / 255f); break;   // bones = colour 1
-                    default: c = p.A; break;
+                    case Pattern.Skeleton: a1 = SkeletonMask.Bone == null ? 1f : SkeletonMask.Bone[i] / 255f; break;   // bones = colour 1
+                    default: a1 = 1f; break;
                 }
+                Color32 c = p.Pattern == Pattern.Rainbow ? Rainbow((u - RegionMap.UpMin + s - RegionMap.SideMin) / height * 2f)
+                          : a1 >= 1f ? p.A : a1 <= 0f ? p.B : Lerp(p.B, p.A, a1);
                 outPx[i] = new Color32(B(c.r * shade), B(c.g * shade), B(c.b * shade), 255);
-                if (glow && p.Glow > 0) glowPx[i] = Scale(c, p.Glow);
+                if (glow && p.Glow > 0)
+                {
+                    // only colour 1, only colour 2, or both glow (one-colour patterns: always)
+                    float g = p.Pattern == Pattern.Solid || p.Pattern == Pattern.Rainbow || p.GlowOn == GlowOn.Both ? 1f
+                            : p.GlowOn == GlowOn.First ? a1 : 1f - a1;
+                    if (g > 0f) glowPx[i] = Scale(c, p.Glow * g);
+                }
             }
             return new Painted { Albedo = outPx, Emis = glow ? Shrink(glowPx) : null };
         }
