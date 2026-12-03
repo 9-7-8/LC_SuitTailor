@@ -48,6 +48,7 @@ namespace SuitTailor
             NM.OnClientDisconnectCallback += OnDisconnected;
             if (!hooked) { Library.WornChanged += SendMine; hooked = true; }
             SendMine();
+            SharedSuits.Init();
         }
 
         static void OnConnected(ulong client)
@@ -55,11 +56,13 @@ namespace SuitTailor
             if (!IsHost || client == NM.LocalClientId) return;
             var all = string.Join(";", table.Select(kv => $"{kv.Key}={kv.Value}"));
             if (all.Length > 0) Send(MTable, client, all);
+            SharedSuits.Joined(client);
         }
 
         static void OnDisconnected(ulong client)
         {
             if (IsHost) { table.Remove(client); parsed.Remove(client); }
+            SharedSuits.Left(client);
         }
 
         /// <summary>Tells everyone what this player wears (the host just records it and passes it on).</summary>
@@ -99,7 +102,7 @@ namespace SuitTailor
         public static Design DesignOf(ulong client) => parsed.TryGetValue(client, out var d) ? d : null;
 
         /// <summary>Sends one named message with a string payload to one client.</summary>
-        static void Send(string name, ulong to, string payload)
+        internal static void Send(string name, ulong to, string payload)
         {
             using (var w = new FastBufferWriter(FastBufferWriter.GetWriteSize(payload) + 16, Allocator.Temp, 1 << 16))
             {

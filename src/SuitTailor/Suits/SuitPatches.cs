@@ -14,6 +14,7 @@ namespace SuitTailor
         static void Prefix(StartOfRound __instance)
         {
             try { Suits.Register(__instance); } catch (Exception e) { Plugin.Log.LogError($"[ST] {e}"); }
+            try { SharedSuits.Register(__instance); } catch (Exception e) { Plugin.Log.LogError($"[ST] {e}"); }
         }
 
         static void Postfix()

@@ -1,0 +1,182 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using BepInEx;
+using Unity.Netcode;
+using UnityEngine;
+
+namespace SuitTailor
+{
+    /// <summary>Debug builds only (the csproj leaves this folder out of release builds). Runs with --st-selftest, on top of
+    /// the Modpack Builder two-client LAN driver (lan.py), which hosts, joins and later lands the ship. Once both players
+    /// are in the ship it checks the shared suits on the rack from each side, has the client put one on, has the client
+    /// "save" one more suit, and takes a picture of the rack. Results: BepInEx/SuitTailor-selftest.txt.</summary>
+    internal class SelfTest : MonoBehaviour
+    {
+        static readonly List<string> lines = new List<string>();
+        static int pass, fail;
+        static string Out => Path.Combine(Paths.BepInExRootPath, "SuitTailor-selftest.txt");
+
+        public static void Start(GameObject host)
+        {
+            if (!Environment.GetCommandLineArgs().Contains("--st-selftest")) return;
+            File.WriteAllText(Out, "RUNNING\n");
+            host.AddComponent<SelfTest>();
+        }
+
+        static void Check(string what, Func<string> problem)
+        {
+            string p;
+            try { p = problem(); } catch (Exception e) { p = "exception: " + e.GetBaseException().Message; }
+            if (p == null) { pass++; lines.Add("PASS  " + what); } else { fail++; lines.Add($"FAIL  {what}  ({p})"); }
+            Plugin.Log.LogInfo("[ST-TEST] " + lines.Last());
+        }
+
+        static void Note(string s) { lines.Add("NOTE  " + s); Plugin.Log.LogInfo("[ST-TEST] NOTE " + s); }
+
+        static void Write(bool done)
+        {
+            var head = done ? (fail == 0 ? $"ALL PASSED: {pass} passed" : $"{fail} FAILED: {pass} passed, {fail} failed") : "RUNNING";
+            File.WriteAllText(Out, head + $"  ({DateTime.Now:yyyy-MM-dd HH:mm:ss}, Suit Tailor {Plugin.Version}, {(IsHost ? "host" : "client")})\n" + string.Join("\n", lines) + "\n");
+        }
+
+        static bool IsHost => NetworkManager.Singleton != null && NetworkManager.Singleton.IsServer;
+        static List<UnlockableItem> List => StartOfRound.Instance.unlockablesList.unlockables;
+        static UnlockableSuit[] Rack => FindObjectsOfType<UnlockableSuit>().Where(s => s.NetworkObject != null && s.NetworkObject.IsSpawned).ToArray();
+        static UnlockableSuit[] SharedRack => Rack.Where(s => SharedSuits.IsSlot(s.syncedSuitID.Value)).OrderBy(s => s.syncedSuitID.Value).ToArray();
+
+        IEnumerator Start()
+        {
+            // both players in the ship
+            float t0 = Time.realtimeSinceStartup;
+            while (Time.realtimeSinceStartup - t0 < 240f)
+            {
+                var sor = StartOfRound.Instance;
+                if (sor != null && sor.connectedPlayersAmount >= 1 && GameNetworkManager.Instance?.localPlayerController != null) break;
+                yield return new WaitForSecondsRealtime(1f);
+            }
+            if (StartOfRound.Instance == null) { Check("reached the ship with two players", () => "no"); Write(true); yield break; }
+            yield return new WaitForSecondsRealtime(8f);
+            Note($"saved suits here: {Library.Mine.Count}; More Suits: {SharedSuits.Available}; TooManySuits: {BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("verity.toomanysuits") || BepInEx.Bootstrap.Chainloader.PluginInfos.Keys.Any(k => k.ToLowerInvariant().Contains("toomanysuits"))}");
+
+            Check("shared slots registered after every other suit", () =>
+                SharedSuits.FirstSlot > Suits.SuitIndex && SharedSuits.FirstSlot + SharedSuits.SlotCount == List.Count ? null : $"first {SharedSuits.FirstSlot}, Tailored {Suits.SuitIndex}, list {List.Count}");
+            Check("the shared slots are never unlocked (not spawned or saved by the game)", () =>
+                Enumerable.Range(SharedSuits.FirstSlot, SharedSuits.SlotCount).All(i => !List[i].alreadyUnlocked && !List[i].hasBeenUnlockedByPlayer) ? null : "one is");
+            int expect = 2 * Library.Mine.Count;   // both copies read the same designs.json: each player shares the same ones
+            Check($"every player's saved suits are on the rack ({expect})", () => SharedRack.Length == expect && SharedSuits.Filled == expect ? null : $"{SharedRack.Length} on the rack, {SharedSuits.Filled} slots filled");
+            Check("they come after every other suit", () =>
+            {
+                var others = Rack.Where(s => !SharedSuits.IsSlot(s.syncedSuitID.Value)).Select(s => s.syncedSuitID.Value).DefaultIfEmpty(-1).Max();
+                return SharedRack.All(s => s.syncedSuitID.Value > others) ? null : $"highest other #{others}";
+            });
+            Check("each rack suit shows its painted design", () =>
+            {
+                var bad = SharedRack.Where(s => s.suitRenderer == null || s.suitRenderer.sharedMaterial == null || s.suitRenderer.sharedMaterial != List[s.syncedSuitID.Value].suitMaterial
+                    || s.suitRenderer.sharedMaterial.name != "SuitTailor suit").Select(s => $"#{s.syncedSuitID.Value}: {s.suitRenderer?.sharedMaterial?.name}").ToList();
+                return bad.Count == 0 ? null : string.Join(", ", bad);
+            });
+            Check("each rack suit is named after its design", () =>
+            {
+                var bad = SharedRack.Where(s => SharedSuits.DesignOf(s.syncedSuitID.Value) == null
+                    || s.GetComponent<InteractTrigger>().hoverTip != "Change: " + SharedSuits.DesignOf(s.syncedSuitID.Value).Name).Select(s => s.GetComponent<InteractTrigger>().hoverTip).ToList();
+                return bad.Count == 0 ? null : string.Join(", ", bad);
+            });
+            yield return Picture("rack");
+
+            // the client puts on the first shared suit; the host should see it on them
+            int first = SharedRack.Select(s => s.syncedSuitID.Value).DefaultIfEmpty(-1).First();
+            if (!IsHost && first >= 0)
+            {
+                SharedRack[0].SwitchSuitToThis(GameNetworkManager.Instance.localPlayerController);
+                yield return new WaitForSecondsRealtime(1f);
+                Check("client: wearing it paints you in the design", () =>
+                {
+                    var p = GameNetworkManager.Instance.localPlayerController;
+                    return p.currentSuitID == first && p.thisPlayerModel.sharedMaterial == List[first].suitMaterial ? null : $"suit #{p.currentSuitID}, {p.thisPlayerModel.sharedMaterial?.name}";
+                });
+            }
+            yield return new WaitForSecondsRealtime(4f);
+            if (IsHost && first >= 0)
+                Check("host: the client is drawn in the shared suit they put on", () =>
+                {
+                    var p = StartOfRound.Instance.allPlayerScripts.FirstOrDefault(x => x != null && x.isPlayerControlled && x != GameNetworkManager.Instance.localPlayerController);
+                    return p == null ? "no client" : p.currentSuitID == first && p.thisPlayerModel.sharedMaterial == List[first].suitMaterial ? null : $"suit #{p.currentSuitID}, {p.thisPlayerModel.sharedMaterial?.name}";
+                });
+
+            // the client saves one more suit: it should show up for both, last
+            if (!IsHost)
+            {
+                var d = (Library.Mine.FirstOrDefault() ?? Design.Default()).Clone();
+                d.Name = "Self-test suit";
+                d.Parts[Design.Shirt].A = new Color32(250, 40, 200, 255);
+                SharedSuits.ExtraForTest = new List<string> { d.ToCode() };
+                SharedSuits.OfferMine();
+            }
+            yield return new WaitForSecondsRealtime(6f);
+            Check($"a newly saved suit shows up on the rack ({expect + 1})", () => SharedRack.Length == expect + 1 ? null : $"{SharedRack.Length}");
+            Check("it hangs last", () => SharedSuits.DesignOf(SharedRack.Last().syncedSuitID.Value)?.Name == "Self-test suit" ? null : SharedSuits.DesignOf(SharedRack.Last().syncedSuitID.Value)?.Name);
+            Check("it shows its painted design", () => SharedRack.Last().suitRenderer.sharedMaterial == List[SharedRack.Last().syncedSuitID.Value].suitMaterial && SharedRack.Last().suitRenderer.sharedMaterial.name == "SuitTailor suit" ? null : SharedRack.Last().suitRenderer.sharedMaterial?.name);
+            yield return Picture("rack-after-save");
+
+            // the client stops sharing it: it comes down again (nobody wears it)
+            if (!IsHost) { SharedSuits.ExtraForTest = null; SharedSuits.OfferMine(); }
+            yield return new WaitForSecondsRealtime(8f);
+            Check("a suit nobody shares or wears any more comes down", () => SharedRack.Length == expect ? null : $"{SharedRack.Length}");
+            Check("one still worn stays up", () => first < 0 || SharedRack.Any(s => s.syncedSuitID.Value == first) ? null : "it was taken down");
+            Write(true);
+        }
+
+        /// <summary>Pages the rack to the shared suits the way a player would (TooManySuits' arrow, if it's installed),
+        /// then takes pictures of that page and of the first shared suit up close. Only suits the rack is showing are drawn.</summary>
+        IEnumerator Picture(string name)
+        {
+            var pager = FindObjectsOfType<MonoBehaviour>().FirstOrDefault(m => m.GetType().Name == "PaginationController");
+            if (pager != null)
+            {
+                var next = pager.GetType().GetMethod("NextPage", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+                for (int i = 0; i < 20; i++) next?.Invoke(pager, null);
+            }
+            yield return new WaitForSecondsRealtime(1f);
+            var shown = SharedRack.Where(s => s.suitRenderer != null && s.suitRenderer.enabled).ToArray();
+            Check($"{name}: paging the rack shows the shared suits", () => shown.Length == SharedRack.Length ? null : $"{shown.Length} of {SharedRack.Length} showing");
+            var page = Rack.Where(s => s.suitRenderer != null && s.suitRenderer.enabled).ToArray();
+            if (page.Length == 0) yield break;
+            try
+            {
+                var mid = page.Aggregate(Vector3.zero, (a, s) => a + s.suitRenderer.bounds.center) / page.Length;
+                var side = StartOfRound.Instance.rightmostSuitPosition.forward;
+                var look = Vector3.Cross(side, Vector3.up).normalized;
+                Shoot($"SuitTailor-{name}-page-{(IsHost ? "host" : "client")}.png", mid + look * 1.9f, mid);
+                if (shown.Length > 0)
+                {
+                    var c = shown.Last().suitRenderer.bounds.center;
+                    Shoot($"SuitTailor-{name}-closeup-{(IsHost ? "host" : "client")}.png", c + look * 0.9f, c);
+                }
+            }
+            catch (Exception e) { Note("picture failed: " + e.Message); }
+        }
+
+        static void Shoot(string file, Vector3 from, Vector3 at)
+        {
+            var go = new GameObject("ST-TestCam");
+            var cam = go.AddComponent<Camera>();
+            cam.fieldOfView = 60f; cam.nearClipPlane = 0.05f;
+            var rt = new RenderTexture(960, 540, 24);
+            cam.targetTexture = rt;
+            go.transform.position = from;
+            go.transform.LookAt(at);
+            cam.Render();
+            RenderTexture.active = rt;
+            var tex = new Texture2D(960, 540, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, 960, 540), 0, 0);
+            tex.Apply();
+            RenderTexture.active = null;
+            File.WriteAllBytes(Path.Combine(Paths.BepInExRootPath, file), tex.EncodeToPNG());
+            cam.targetTexture = null;
+            Destroy(tex); Destroy(go); Destroy(rt);
+        }
+    }
+}

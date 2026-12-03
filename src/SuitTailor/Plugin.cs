@@ -9,6 +9,7 @@ namespace SuitTailor
     [BepInPlugin(Guid, Name, Version)]
     [BepInDependency("me.swipez.melonloader.morecompany")]
     [BepInDependency("x753.More_Suits", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("ainavt.lc.lethalconfig", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.2.1";
@@ -17,12 +18,16 @@ namespace SuitTailor
         void Awake()
         {
             Log = Logger;
+            Settings.Bind(Config);
+            LethalConfigSupport.TryRegister(Config, "Design your own suits, and share them with your crew.", Logger, "Shared suits/SavedSuitsOnRack");
+            Settings.SavedSuitsOnRack.SettingChanged += (_, __) => { SharedSuits.OfferMine(); SharedSuits.Arrange(); };
             try
             {
                 RegionMap.Load();
                 Library.Load();
                 Textures.Refresh();
                 Library.WornChanged += Suits.ApplyAll;
+                Library.MineChanged += () => SharedSuits.OfferMine();
                 // patch class by class, so one patch the game no longer matches can't stop the rest
                 var harmony = new Harmony(Guid);
                 foreach (var t in typeof(Plugin).Assembly.GetTypes())
@@ -35,6 +40,9 @@ namespace SuitTailor
                 DontDestroyOnLoad(go);
                 go.hideFlags = HideFlags.HideAndDontSave;
                 go.AddComponent<Pump>();
+#if DEBUG // the self-test is only in Debug builds; release builds have no test code
+                SelfTest.Start(go);   // only with --st-selftest
+#endif
                 Log.LogInfo($"{Name} {Version} loaded");
             }
             catch (Exception e) { Log.LogError($"[ST] failed to start: {e}"); }

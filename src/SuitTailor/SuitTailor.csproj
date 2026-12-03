@@ -12,6 +12,10 @@
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <GameManaged>C:\Program Files (x86)\Steam\steamapps\common\Lethal Company\Lethal Company_Data\Managed</GameManaged>
+    <!-- LethalConfig (soft dependency, not shipped): any profile that has it -->
+    <LethalConfigDll Condition="'$(LethalConfigDll)' == ''">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MB-PreV81\BepInEx\plugins\AinaVT-LethalConfig\LethalConfig\LethalConfig.dll</LethalConfigDll>
+    <!-- if that profile is gone (the laptop), the copy in the 2026.11.27.01 pack: only read from, never written to -->
+    <LethalConfigDll Condition="!Exists('$(LethalConfigDll)')">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\2026.11.27.01\BepInEx\plugins\AinaVT-LethalConfig\LethalConfig\LethalConfig.dll</LethalConfigDll>
     <!-- HomeBase-dev is a real modpack: it's only read from, for BepInEx and the mods this builds against. Builds only go to TestProfile. -->
     <Profile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\HomeBase-dev</Profile>
     <TestProfile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\CE-SelfTest-Mods</TestProfile>
@@ -19,6 +23,11 @@
 
   <ItemGroup>
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- the self-test is test code: only in Debug builds, never in a release -->
+  <ItemGroup Condition="'$(Configuration)' != 'Debug'">
+    <Compile Remove="Tests\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -29,6 +38,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Reference Include="LethalConfig"><HintPath>$(LethalConfigDll)</HintPath><Private>false</Private></Reference>
     <Reference Include="BepInEx"><HintPath>$(Profile)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(Profile)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="MoreCompany" Publicize="true"><HintPath>$(Profile)\BepInEx\plugins\notnotnotswipez-MoreCompany\MoreCompany.dll</HintPath><Private>false</Private></Reference>
