@@ -90,6 +90,22 @@ namespace SuitTailor
                 return lit > 3 ? null : $"only {lit}% of the picture isn't background";
             });
             yield return Shot($"SuitTailor-{name}-open.png");
+            if (!inGame)
+            {
+                // the Skeleton pattern: black suit, white bones on shirt, pants, gloves and boots
+                var d = Design.Default(); d.Name = "Skeleton test";
+                foreach (var k in new[] { Design.Shirt, Design.Pants, Design.Gear })
+                    d.Parts[k] = new Part { Pattern = Pattern.Skeleton, A = new Color32(240, 240, 235, 255), B = new Color32(20, 20, 24, 255) };
+                OwnMenu.Tab.ShowForTest(d);
+                yield return new WaitForSecondsRealtime(4f);
+                check($"{name}: the Skeleton pattern's bone mask loaded", () => SkeletonMask.Bone != null && SkeletonMask.Bone.Any(b => b > 200) ? null : "no mask");
+                check($"{name}: the preview shows white bones on the black suit", () =>
+                {
+                    int white = WhitePixels(OwnMenu.Preview.Texture);
+                    return white > 5 ? null : $"only {white} per thousand light";
+                });
+                yield return Shot($"SuitTailor-{name}-skeleton.png");
+            }
             OwnMenu.Show(false);
             yield return new WaitForSecondsRealtime(1f);
             check($"{name}: closing it brings the button back", () => !OwnMenu.Screen.activeInHierarchy && OwnMenu.Button.activeInHierarchy == (!inGame || QuickOpen()) ? null : $"screen {OwnMenu.Screen.activeInHierarchy}, button {OwnMenu.Button.activeInHierarchy}");
@@ -127,6 +143,20 @@ namespace SuitTailor
             File.WriteAllBytes(Path.Combine(Paths.BepInExRootPath, "SuitTailor-preview-texture.png"), tex.EncodeToPNG());
             Destroy(tex);
             return n * 100 / Math.Max(1, px.Length);
+        }
+
+        static int WhitePixels(RenderTexture rt)
+        {
+            var was = RenderTexture.active;
+            RenderTexture.active = rt;
+            var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false);
+            tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+            tex.Apply();
+            RenderTexture.active = was;
+            var px = tex.GetPixels();
+            int n = px.Count(c => c.r > 0.55f && c.g > 0.55f && c.b > 0.55f);
+            Destroy(tex);
+            return n * 1000 / Math.Max(1, px.Length);
         }
 
         static IEnumerator Shot(string file)

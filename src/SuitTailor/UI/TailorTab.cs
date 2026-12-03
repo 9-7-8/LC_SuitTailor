@@ -43,7 +43,7 @@ namespace SuitTailor
         int slot;               // 0 = colour 1, 1 = colour 2
 
         static readonly string[] PartLabels = { "Shirt", "Pants", "Straps", "Helmet", "Backpack", "Gloves &\nboots", "Visor" };
-        static readonly string[] PatternLabels = { "Solid", "Vertical stripes", "Horizontal stripes", "Diagonal stripes (left)", "Diagonal stripes (right)", "Checkerboard", "Tanks + bands", "Rainbow", "Texture" };
+        static readonly string[] PatternLabels = { "Solid", "Vertical stripes", "Horizontal stripes", "Diagonal stripes (left)", "Diagonal stripes (right)", "Checkerboard", "Tanks + bands", "Rainbow", "Texture", "Skeleton" };
 
         TailorTab(Transform screen, Transform model, bool own)
         {
@@ -82,6 +82,11 @@ namespace SuitTailor
             Plugin.Log.LogInfo("[ST] suit designer added to Suit Tailor's own screen");
             return tab;
         }
+
+#if DEBUG
+        /// <summary>Self-test only: show a design in the editor and on the model (not saved or worn).</summary>
+        internal void ShowForTest(Design d) { draft = d; ShowEditor(); }
+#endif
 
         /// <summary>Own screen: it was opened (show the worn suit or the last picked one) or closed (wear and save).</summary>
         public void Opened(bool open) => ShowSuits(open);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+- **Skeleton pattern** for the shirt, pants, and gloves and boots: ribs, spine, pelvis, arm and leg bones and hand bones, in any two colours (*Bones* and *Suit*). Each part picks it on its own, so you can have skeleton arms with plain pants, or glowing bones. The bone shapes come from More Suits' skeleton suit (x753, MIT licence; see CREDITS.md).
+- Suit Tailor 0.3.0 and older show a Skeleton part as solid bone colour.
+
 ## 0.3.0
 - **MoreCompany is optional now.** Without it, Suit Tailor puts its own suit button in the lower right of the main menu and the quick menu (where MoreCompany's cosmetics button sits), which opens straight into the suit designer, with a 3D model you can turn. With MoreCompany installed nothing changes: the designer is still the Suits tab in its cosmetics screen.
 - **Your crew's saved suits on the rack.** Every saved suit of every player in the lobby hangs on the ship's rack (after all the other suits), painted in its design and named after it, so anyone can walk up and wear it. Save a suit and it shows up; delete it, or leave, and it comes down (unless someone is wearing it). Presets aren't put up. Best with More Suits / TooManySuits, which page the rack. Setting: `Shared suits / SavedSuitsOnRack` (on by default; LethalConfig can change it in game).
