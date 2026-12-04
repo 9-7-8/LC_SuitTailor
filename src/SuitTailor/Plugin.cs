@@ -12,7 +12,7 @@ namespace SuitTailor
     [BepInDependency("ainavt.lc.lethalconfig", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.3.1";
+        public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.3.2";
         internal static ManualLogSource Log;
 
         void Awake()

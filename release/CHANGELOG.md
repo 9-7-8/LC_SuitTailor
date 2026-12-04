@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.2
+- Fixed: with DawnLib installed, saving logged "Unlockable: Tailored Suit doesn't have a DawnUnlockableInfo" and DawnLib couldn't keep the suit in the save. The Tailored Suit is now added before DawnLib takes stock of the suits.
+
 ## 0.3.1
 - **Skeleton pattern** for the shirt, pants, and gloves and boots: ribs, spine, pelvis, arm and leg bones and hand bones, in any two colours (*Bones* and *Suit*). Each part picks it on its own, so you can have skeleton arms with plain pants, or glowing bones. The bone shapes come from More Suits' skeleton suit (x753, MIT licence; see CREDITS.md).
 - **Pick which colour glows**: on any part with two colours (stripes, checks, textures, skeleton, tanks and bands), a button next to Glow chooses colour 1 only, colour 2 only, or both. Glowing bones on a dark suit, or glowing stripes, are now possible.
