@@ -11,6 +11,9 @@ namespace SuitTailor
     internal static class RegisterSuitPatch
     {
         [HarmonyPriority(Priority.Low)]   // after More Suits, so its suits keep their places
+        // Before DawnLib's FreezeShipUnlockables (also a StartOfRound.Start prefix), which gives every suit already in
+        // the list its save info. Added after it, the Tailored Suit logged "doesn't have a DawnUnlockableInfo" on save.
+        [HarmonyBefore("com.github.teamxiaolan.dawnlib")]
         static void Prefix(StartOfRound __instance)
         {
             try { Suits.Register(__instance); } catch (Exception e) { Plugin.Log.LogError($"[ST] {e}"); }
