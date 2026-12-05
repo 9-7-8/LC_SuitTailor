@@ -68,6 +68,12 @@ namespace SuitTailor
 
             Check("suits are painted onto the rack's own suit material (other mods' copies can't glow)", () =>
                 Painter.TemplateForTest == List.First(u => u.suitMaterial != null && u.alreadyUnlocked).suitMaterial && Painter.TemplateCanGlowForTest ? null : $"template '{Painter.TemplateForTest?.name}', can glow {Painter.TemplateCanGlowForTest}");
+            // shared suits need More Suits (its rack holds the extra slots); without it Suit Tailor adds none
+            if (!SharedSuits.Available)
+                Check("without More Suits: no shared slots, only the Tailored Suit is added (last)", () =>
+                    SharedSuits.FirstSlot == -1 && Suits.SuitIndex == List.Count - 1 ? null : $"first {SharedSuits.FirstSlot}, Tailored {Suits.SuitIndex}, list {List.Count}");
+            else
+            {
             Check("shared slots registered after every other suit", () =>
                 SharedSuits.FirstSlot > Suits.SuitIndex && SharedSuits.FirstSlot + SharedSuits.SlotCount == List.Count ? null : $"first {SharedSuits.FirstSlot}, Tailored {Suits.SuitIndex}, list {List.Count}");
             Check("the shared slots are never unlocked (not spawned or saved by the game)", () =>
@@ -133,6 +139,7 @@ namespace SuitTailor
             yield return new WaitForSecondsRealtime(8f);
             Check("a suit nobody shares or wears any more comes down", () => SharedRack.Length == expect ? null : $"{SharedRack.Length}");
             Check("one still worn stays up", () => first < 0 || SharedRack.Any(s => s.syncedSuitID.Value == first) ? null : "it was taken down");
+            }
             // the host puts on the Tailored Suit; then a ship sync (what a player joining causes) must not undo the paint
             if (IsHost)
             {
