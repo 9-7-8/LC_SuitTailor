@@ -13,6 +13,8 @@ FREE=$(powershell -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSys
 echo "Memory available: $FREE MB"
 [ "$FREE" -ge 5500 ] || { echo "Not enough memory: not starting."; exit 3; }
 rm -f "$OUT" "$BASE/BepInEx/"SuitTailor-*.png
+# Blame Finder in every mod test (her rule, 2026-12-05); skipped with MB_NO_BLAME=1
+[ -f "$(dirname "$0")/../../blame-finder/tools/add-to-profile.sh" ] && sh "$(dirname "$0")/../../blame-finder/tools/add-to-profile.sh" "$BASE"
 PRELOADER="$(cygpath -w "$BASE/BepInEx/core/BepInEx.Preloader.dll")"
 cd "$(dirname "$GAME")"
 "$GAME" --doorstop-enabled true --doorstop-target-assembly "$PRELOADER" --st-ui -screen-fullscreen 0 -screen-width 1600 -screen-height 900 >/dev/null 2>&1 &
