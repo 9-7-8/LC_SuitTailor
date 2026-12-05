@@ -20,8 +20,8 @@ namespace SuitTailor
             Ui.Box(panel, Ui.Panel);
 
             // left: folders and the list
-            folderMine = Ui.Button(Ui.TL("Mine", panel, 10, 10, 82, 30), "My suits", () => ShowFolder(false), 14);
-            folderPresets = Ui.Button(Ui.TL("Presets", panel, 98, 10, 82, 30), "Presets", () => ShowFolder(true), 14);
+            folderMine = Ui.Button(Ui.TL("Mine", panel, 10, 10, 82, 30), "My suits", () => SwitchFolder(false), 14);
+            folderPresets = Ui.Button(Ui.TL("Presets", panel, 98, 10, 82, 30), "Presets", () => SwitchFolder(true), 14);
             var sr = Ui.ScrollList(Ui.TL("List", panel, 10, 46, 152, 384), Ui.Field, 152, 28f * 3, out listContent);
             panel.gameObject.AddComponent<ArrowKeys>().Step = d => { if (sel >= 0) Select(Mathf.Clamp(sel + d, 0, Folder.Count - 1)); };
             var ticker = panel.gameObject.AddComponent<Ticker>();

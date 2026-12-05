@@ -126,6 +126,7 @@ Call from the main thread.
 | `StartOfRound::Start` | Postfix (`RegisterSuitPatch`) | No | Registers the named-message handlers and join/leave callbacks, sends this player's design, paints the rack suit. |
 | `UnlockableSuit::SwitchSuitForPlayer` | Postfix (`SwitchSuitPatch`) | No | When the new suit is the Tailored Suit, paints that player in their design. |
 | `StartOfRound::PositionSuitsOnRack` | Postfix (`RackSuitPatch`) | No | Suits are re-hung after they spawn or one is bought; repaints the rack copy in the local design. |
+| `StartOfRound::SyncShipUnlockablesClientRpc` | Postfix (`SyncSuitsPatch`, unreleased) | No | When a player joins, the game ends this sync by setting each player's model straight to the suit's plain material; repaints everyone in the Tailored Suit. |
 | `GameNetcodeStuff.PlayerControllerB::SpawnDeadBody` | Postfix (`DeadBodyPatch`) | No | Paints the new body in the player's design. |
 | `MaskedPlayerEnemy::SetSuit` | Postfix (`MaskedSuitPatch`) | No | A Masked copying a player in the Tailored Suit gets that player's design. |
 | `MoreCompany.Cosmetics.CosmeticRegistry::SpawnCosmeticGUI` | Postfix (`MoreCompanyUi.AfterSpawnGui`, manual, only with MoreCompany) | No | MoreCompany method, not the game's: adds the Suits tab to its cosmetics screen. |
@@ -203,6 +204,7 @@ These are our own automated checks, plus hand play where the rows say so, all wi
 - Players without the mod see the plain orange suit; textures a player doesn't have show as that part's colour 1.
 - Painting takes a moment on a worker thread; a player can show the previous material briefly.
 - With MoreCompany, the main menu's preview uses MoreCompany's display model, which can't glow; glow shows in a lobby.
+- Several mods (Crest, Outpost 31, FNAF Moon, Wesley's Enemy Variants, Blood Witch, Lategame Upgrades, found 2026-12-04) load their own copy of the suit material, also called `DefaultPlayerSuit`, with a copy of the shader that lacks the glow variant. When more than one is loaded on the main menu, the menu preview paints without glow; in a lobby the rack's own suit material is always used (`Painter.TemplateFrom`).
 - The region map is baked from the v81 player model. If the game's suit texture layout changes, `regions.bin` must be rebuilt.
 
 ## Licence and credits

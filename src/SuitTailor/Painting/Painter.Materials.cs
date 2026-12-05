@@ -56,7 +56,7 @@ namespace SuitTailor
             if (emis != null && !templateIsGame && !glowMenuNoted)
             {
                 glowMenuNoted = true;
-                Plugin.Log.LogInfo("[ST] glow can't show on MoreCompany's menu model until the game's suit material has been loaded (it shows in a lobby)");
+                Plugin.Log.LogInfo("[ST] glow shows once you are in a lobby: the game's own suit material isn't known yet");
             }
             m.shaderKeywords = on ? glowKeywords : plainKeywords;
             m.SetTexture("_EmissiveColorMap", on ? emis : null);

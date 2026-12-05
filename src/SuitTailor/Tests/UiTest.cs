@@ -127,6 +127,7 @@ namespace SuitTailor
                 yield return new WaitForSecondsRealtime(4f);
                 yield return Shot($"SuitTailor-{name}-skeleton-glow.png");
             }
+            check($"{name}: unsaved edits survive switching to My suits and back to Presets", () => OwnMenu.Tab.KeepEditsForTest());
             OwnMenu.Show(false);
             yield return new WaitForSecondsRealtime(1f);
             check($"{name}: closing it brings the button back", () => !OwnMenu.Screen.activeInHierarchy && OwnMenu.Button.activeInHierarchy == (!inGame || QuickOpen()) ? null : $"screen {OwnMenu.Screen.activeInHierarchy}, button {OwnMenu.Button.activeInHierarchy}");

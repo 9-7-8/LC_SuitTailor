@@ -26,7 +26,22 @@ namespace SuitTailor
             RebuildList();
             scroll.verticalNormalizedPosition = 1f;
             if (Folder.Count > 0) Select(want);
-            else { sel = -1; draft = Library.Worn.Clone(); dirty = false; ShowEditor(); Status(presets ? "" : "No saved suits yet: make one with + New suit, or save a copy of a preset."); }
+            else { sel = srcSel = -1; srcPresets = presets; draft = Library.Worn.Clone(); dirty = false; ShowEditor(); Status(presets ? "" : "No saved suits yet: make one with + New suit, or save a copy of a preset."); }
+        }
+
+        /// <summary>The My suits / Presets buttons. With unsaved edits only the list changes: the edited suit stays in the
+        /// editor (and stays worn) until another suit is picked, so looking at the other folder doesn't throw edits away.</summary>
+        void SwitchFolder(bool showPresets)
+        {
+            if (!dirty || draft == null) { ShowFolder(showPresets); return; }
+            presets = showPresets;
+            Ui.SetOn(folderMine, !presets); Ui.SetOn(folderPresets, presets);
+            sel = presets == srcPresets && srcSel < Folder.Count ? srcSel : -1;
+            RebuildList();
+            scroll.verticalNormalizedPosition = 1f;
+            ScrollToSelected();
+            ShowEditor();
+            Status("Unsaved changes kept. Save to keep them; picking another suit drops them.");
         }
 
         void RebuildList()
@@ -73,7 +88,8 @@ namespace SuitTailor
         void Select(int i)
         {
             if (i < 0 || i >= Folder.Count) return;
-            sel = i;
+            sel = srcSel = i;
+            srcPresets = presets;
             draft = Folder[i].Clone();
             if (Library.LastPresets != presets || Library.LastName != draft.Name) { Library.LastPresets = presets; Library.LastName = draft.Name; lastChanged = true; }
             dirty = false;

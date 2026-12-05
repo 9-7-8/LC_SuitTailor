@@ -35,6 +35,8 @@ namespace SuitTailor
 
         bool presets;           // which folder is showing
         int sel = -1;           // selected row in that folder
+        bool srcPresets;        // where the draft came from: Presets or My suits, and its row there (-1: none)
+        int srcSel = -1;        //   (differs from presets/sel after switching folders with unsaved edits)
         Design draft;           // what's being edited
         bool dirty, quiet;
         int part;               // 0..5 = Design.Parts, 6 = visor
@@ -59,10 +61,13 @@ namespace SuitTailor
                 if (t != null) cosmeticsBits.Add(t.gameObject);
             }
             display = model != null ? model.GetComponentsInChildren<SkinnedMeshRenderer>(true).Where(r => r.name.StartsWith("LOD")).ToArray() : new SkinnedMeshRenderer[0];
-            // the game's own suit material if it's loaded (it can glow), else MoreCompany's menu copy
-            var gameSuit = Resources.FindObjectsOfTypeAll<Material>().FirstOrDefault(x => x != null && x.name == "DefaultPlayerSuit" && x.IsKeywordEnabled("_MASKMAP"));
-            if (gameSuit != null) Painter.SetTemplate(gameSuit, gameSuit: true);
-            else if (display.Length > 0) Painter.SetTemplate(display[0].sharedMaterial);
+            // the game's own suit material if it's loaded (it can glow), else MoreCompany's menu copy. Some mods load
+            // their own copies under the same name; with more than one we can't tell which is the game's, so painting
+            // waits for the lobby's rack suit to glow (see Painter.TemplateFrom).
+            var named = Resources.FindObjectsOfTypeAll<Material>().Where(x => x != null && x.name == "DefaultPlayerSuit" && x.IsKeywordEnabled("_MASKMAP")).ToList();
+            if (named.Count > 1) Plugin.Log.LogInfo($"[ST] {named.Count} materials are called DefaultPlayerSuit (other mods' copies); glow shows once you're in a lobby");
+            if (named.Count > 0) Painter.SetTemplate(named[0], named.Count == 1 ? Painter.TemplateFrom.NameGuessed : Painter.TemplateFrom.NameAmbiguous);
+            else if (display.Length > 0) Painter.SetTemplate(display[0].sharedMaterial, Painter.TemplateFrom.MenuModel);
             Build();
             ShowSuits(own);
             Painter.Request(Library.Worn, ShowOnModel);
@@ -87,6 +92,34 @@ namespace SuitTailor
 #if DEBUG
         /// <summary>Self-test only: show a design in the editor and on the model (not saved or worn).</summary>
         internal void ShowForTest(Design d) { draft = d; ShowEditor(); }
+
+        /// <summary>Self-test only: edit a preset without saving, look at My suits, come back: the edits must still be
+        /// there (her bug report, 2026-12-04). Leaves the saved designs and the last-picked suit as they were.</summary>
+        internal string KeepEditsForTest()
+        {
+            bool lastPresets = Library.LastPresets; string lastName = Library.LastName;
+            try
+            {
+                ShowFolder(true);
+                if (Folder.Count < 2) return "fewer than 2 presets";
+                Select(1);
+                var original = draft.LookKey();
+                draft.Parts[Design.Shirt].A = new Color32(1, 2, 3, 255);
+                Dirty();
+                var edited = draft.LookKey();
+                if (edited == original) return "the edit didn't change the design";
+                SwitchFolder(false);
+                if (draft.LookKey() != edited) return "edits lost on switching to My suits";
+                if (saveBtn.Label.text != "Save copy") return $"Save button says '{saveBtn.Label.text}' for an edited preset";
+                SwitchFolder(true);
+                if (draft.LookKey() != edited) return "edits lost on switching back to Presets";
+                if (sel != 1) return $"the preset's row isn't picked again (row {sel})";
+                Select(0);
+                if (draft.LookKey() == edited) return "picking another suit kept the edits";
+                return null;
+            }
+            finally { Library.LastPresets = lastPresets; Library.LastName = lastName; lastChanged = false; dirty = false; }
+        }
 #endif
 
         /// <summary>Own screen: it was opened (show the worn suit or the last picked one) or closed (wear and save).</summary>
