@@ -15,7 +15,7 @@ namespace SuitTailor
             saveBtn.Label.text = srcPresets || srcSel < 0 ? "Save copy" : dirty ? "Save*" : "Save";
             saveBtn.Label.fontSize = srcPresets || srcSel < 0 ? 12 : 14;
             deleteBtn.Button.interactable = !presets && sel >= 0;
-            deleteBtn.Label.color = deleteBtn.Button.interactable ? Ui.TextBright : new Color(1, 1, 1, 0.3f);
+            deleteBtn.Paint();   // dims to 40% when it can't be used
             for (int i = 0; i < 7; i++) Ui.SetOn(partTabs[i], i == part);
 
             bool visor = part == Visor, pantsLinked = part == Design.Pants && draft.PantsMatch;

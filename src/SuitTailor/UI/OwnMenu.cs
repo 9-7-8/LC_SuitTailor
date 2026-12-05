@@ -73,7 +73,7 @@ namespace SuitTailor
                 img.preserveAspect = true;
                 var btn = b.gameObject.AddComponent<UnityEngine.UI.Button>();
                 btn.targetGraphic = img;
-                var colors = btn.colors; colors.highlightedColor = new Color(1f, 0.85f, 0.75f, 1f); colors.pressedColor = new Color(0.8f, 0.6f, 0.5f, 1f); btn.colors = colors;
+                var colors = btn.colors; colors.highlightedColor = Ui.Orange; colors.pressedColor = Ui.Disabled; btn.colors = colors;
                 btn.onClick.AddListener(() => Show(true));
                 button = b.gameObject;
 
@@ -87,10 +87,11 @@ namespace SuitTailor
                 if (font != null && Ui.Font == null) Ui.Font = font;
                 // the model on the right, where MoreCompany shows its
                 var view = Ui.Rect("SuitTailorPreview", s, 290f, -20f, 360f, 470f);
-                Ui.Box(view, Ui.Field);
+                Ui.Box(view, Ui.PreviewBack);
+                Ui.Border(view);
                 var raw = Ui.Rect("Image", view, 0f, 0f, 356f, 466f).gameObject.AddComponent<RawImage>();
                 preview = PreviewModel.Create(raw, 356, 466);
-                Ui.Text(Ui.TL("Hint", view, 8, 444, 344, 20), "Drag to turn", 12, TextAlignmentOptions.Center, Ui.TextCol);
+                Ui.Text(Ui.TL("Hint", view, 8, 444, 344, 20), "Drag to turn", 12, TextAlignmentOptions.Center);
                 var close = Ui.Button(Ui.Rect("SuitTailorClose", s, 450f, 225f, 40f, 34f), "X", () => Show(false), 18);
                 tab = TailorTab.AttachOwn(s, preview?.Model);
                 screen.SetActive(false);

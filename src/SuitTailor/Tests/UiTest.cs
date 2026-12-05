@@ -90,6 +90,17 @@ namespace SuitTailor
                 return lit > 3 ? null : $"only {lit}% of the picture isn't background";
             });
             yield return Shot($"SuitTailor-{name}-open.png");
+            // the style book (lethal-company/STYLEBOOK.md): the game's 3270 terminal font in capitals, the one orange
+            check($"{name}: every text is in the game's terminal font, in capitals", () =>
+            {
+                var bad = OwnMenu.Screen.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true).FirstOrDefault(x => x.font == null || !x.font.name.StartsWith("3270") || x.fontStyle != TMPro.FontStyles.UpperCase);
+                return bad == null ? null : $"{bad.text}: {bad.font?.name}, {bad.fontStyle}";
+            });
+            check($"{name}: every text is the orange (black when selected, 40% when it can't be used)", () =>
+            {
+                var bad = OwnMenu.Screen.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true).FirstOrDefault(x => x.color != Ui.Orange && x.color != Color.black && x.color != Ui.Disabled);
+                return bad == null ? null : $"{bad.text}: {bad.color}";
+            });
             if (!inGame)
             {
                 // the Skeleton pattern: black suit, white bones on shirt, pants, gloves and boots
@@ -159,7 +170,7 @@ namespace SuitTailor
             tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
             tex.Apply();
             RenderTexture.active = was;
-            var bg = Ui.Field;
+            var bg = Ui.PreviewBack;
             var px = tex.GetPixels();
             int n = px.Count(c => Mathf.Abs(c.r - bg.r) + Mathf.Abs(c.g - bg.g) + Mathf.Abs(c.b - bg.b) > 0.08f);
             File.WriteAllBytes(Path.Combine(Paths.BepInExRootPath, "SuitTailor-preview-texture.png"), tex.EncodeToPNG());
