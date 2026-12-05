@@ -1,0 +1,19 @@
+ALL PASSED: 17 passed  (2026-12-05 12:34:49, Suit Tailor 0.3.2)
+NOTE  MoreCompany: False; screen 1920x1080
+PASS  menu: Suit Tailor's own button is showing
+PASS  menu: it's in the lower right, like MoreCompany's
+PASS  menu: clicking it opens the designer
+PASS  menu: the button hides while it's open
+PASS  menu: the preview shows the player model in the worn suit
+PASS  menu: every text is in the game's terminal font, in capitals
+PASS  menu: every text is the orange (black when selected, 40% when it can't be used)
+PASS  menu: the Skeleton pattern's bone mask loaded
+PASS  menu: the preview shows white bones on the black suit
+PASS  menu: glow on First: the share code keeps it
+PASS  menu: glow on First: the right colour glows
+PASS  menu: glow on Second: the share code keeps it
+PASS  menu: glow on Second: the right colour glows
+PASS  menu: glow on Both: the share code keeps it
+PASS  menu: glow on Both: the right colour glows
+PASS  menu: unsaved edits survive switching to My suits and back to Presets
+PASS  menu: closing it brings the button back
