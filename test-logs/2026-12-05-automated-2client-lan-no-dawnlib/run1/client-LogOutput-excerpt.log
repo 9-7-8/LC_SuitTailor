@@ -1,0 +1,171 @@
+[Message:   BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.5]
+[Info   :   BepInEx] 1 patcher plugin loaded
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 2 plugins to load
+[Info   :   BepInEx] Loading [Modpack Builder smoke test 1.0.0]
+[Info   :   BepInEx] Loading [Suit Tailor 0.3.2]
+[Info   :Suit Tailor] [ST] regions loaded: 491991 painted texels, body height 15.52
+[Info   :Suit Tailor] [ST] loaded 1 saved designs, 164 presets; wearing 'Blue Pink White 1'
+[Info   :Suit Tailor] [ST] texture 'heart' 128x128
+[Info   :Suit Tailor] [ST] texture 'star' 128x128
+[Info   :Suit Tailor] [ST] MoreCompany isn't installed: Suit Tailor uses its own menu button
+[Info   :Suit Tailor] Suit Tailor 0.3.2 loaded
+[Message:   BepInEx] Chainloader startup complete
+[Error  : Unity Log] TypeLoadException: Could not load type of field 'SuitTailor.DawnLibCompat+<>c:<>9__4_0' (1) due to: Could not load file or assembly 'com.github.teamxiaolan.dawnlib, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+Stack trace:
+System.RuntimeTypeHandle.CanCastTo (System.RuntimeType type, System.RuntimeType target) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.RuntimeType.IsAssignableFrom (System.Type c) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+UnityEngine.InputSystem.InputManager.RegisterCustomTypes (System.Type[] types) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.RegisterCustomTypes () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.InitializeData () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.Initialize (UnityEngine.InputSystem.LowLevel.IInputRuntime runtime, UnityEngine.InputSystem.InputSettings settings) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputSystem.InitializeInPlayer (UnityEngine.InputSystem.LowLevel.IInputRuntime runtime, UnityEngine.InputSystem.InputSettings settings) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputSystem..cctor () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+Rethrow as TypeInitializationException: The type initializer for 'UnityEngine.InputSystem.InputSystem' threw an exception.
+
+[Error  : Unity Log] TypeLoadException: Could not load type of field 'SuitTailor.DawnLibCompat+<>c:<>9__4_0' (1) due to: Could not load file or assembly 'com.github.teamxiaolan.dawnlib, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+Stack trace:
+System.RuntimeTypeHandle.CanCastTo (System.RuntimeType type, System.RuntimeType target) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.RuntimeType.IsAssignableFrom (System.Type c) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+UnityEngine.InputSystem.InputManager.RegisterCustomTypes (System.Type[] types) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.RegisterCustomTypes () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.InitializeData () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.Initialize (UnityEngine.InputSystem.LowLevel.IInputRuntime runtime, UnityEngine.InputSystem.InputSettings settings) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputSystem.InitializeInPlayer (UnityEngine.InputSystem.LowLevel.IInputRuntime runtime, UnityEngine.InputSystem.InputSettings settings) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputSystem..cctor () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+Rethrow as TypeInitializationException: The type initializer for 'UnityEngine.InputSystem.InputSystem' threw an exception.
+
+[Error  : Unity Log] TypeLoadException: Could not load type of field 'SuitTailor.DawnLibCompat+<>c:<>9__4_0' (1) due to: Could not load file or assembly 'com.github.teamxiaolan.dawnlib, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+Stack trace:
+System.RuntimeTypeHandle.CanCastTo (System.RuntimeType type, System.RuntimeType target) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.RuntimeType.IsAssignableFrom (System.Type c) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+UnityEngine.InputSystem.InputManager.RegisterCustomTypes (System.Type[] types) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.RegisterCustomTypes () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.InitializeData () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.Initialize (UnityEngine.InputSystem.LowLevel.IInputRuntime runtime, UnityEngine.InputSystem.InputSettings settings) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputSystem.InitializeInPlayer (UnityEngine.InputSystem.LowLevel.IInputRuntime runtime, UnityEngine.InputSystem.InputSettings settings) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputSystem..cctor () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+Rethrow as TypeInitializationException: The type initializer for 'UnityEngine.InputSystem.InputSystem' threw an exception.
+UnityEngine.InputSystem.Users.InputUser.GetUnpairedInputDevices (UnityEngine.InputSystem.InputControlList`1[UnityEngine.InputSystem.InputDevice]& list) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.Users.InputUser.GetUnpairedInputDevices () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.PlayerInput.AssignUserAndDevices () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.PlayerInput.OnEnable () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+
+[Error  : Unity Log] TypeLoadException: Could not load type of field 'SuitTailor.DawnLibCompat+<>c:<>9__4_0' (1) due to: Could not load file or assembly 'com.github.teamxiaolan.dawnlib, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+Stack trace:
+System.RuntimeTypeHandle.CanCastTo (System.RuntimeType type, System.RuntimeType target) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.RuntimeType.IsAssignableFrom (System.Type c) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+UnityEngine.InputSystem.InputManager.RegisterCustomTypes (System.Type[] types) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.RegisterCustomTypes () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.InitializeData () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.Initialize (UnityEngine.InputSystem.LowLevel.IInputRuntime runtime, UnityEngine.InputSystem.InputSettings settings) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputSystem.InitializeInPlayer (UnityEngine.InputSystem.LowLevel.IInputRuntime runtime, UnityEngine.InputSystem.InputSettings settings) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputSystem..cctor () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+Rethrow as TypeInitializationException: The type initializer for 'UnityEngine.InputSystem.InputSystem' threw an exception.
+UnityEngine.InputSystem.InputBindingResolver.AddActionMap (UnityEngine.InputSystem.InputActionMap actionMap) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputActionMap.ResolveBindings () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputActionMap.ResolveBindingsIfNecessary () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputAction.Enable () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.UI.InputSystemUIInputModule.EnableInputAction (UnityEngine.InputSystem.InputActionReference inputActionReference) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.UI.InputSystemUIInputModule.EnableAllActions () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.UI.InputSystemUIInputModule.OnEnable () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+
+[Error  : Unity Log] TypeLoadException: Could not load type of field 'SuitTailor.DawnLibCompat+<>c:<>9__4_0' (1) due to: Could not load file or assembly 'com.github.teamxiaolan.dawnlib, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+Stack trace:
+System.RuntimeTypeHandle.CanCastTo (System.RuntimeType type, System.RuntimeType target) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.RuntimeType.IsAssignableFrom (System.Type c) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+UnityEngine.InputSystem.InputManager.RegisterCustomTypes (System.Type[] types) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.RegisterCustomTypes () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.InitializeData () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.Initialize (UnityEngine.InputSystem.LowLevel.IInputRuntime runtime, UnityEngine.InputSystem.InputSettings settings) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputSystem.InitializeInPlayer (UnityEngine.InputSystem.LowLevel.IInputRuntime runtime, UnityEngine.InputSystem.InputSettings settings) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputSystem..cctor () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+Rethrow as TypeInitializationException: The type initializer for 'UnityEngine.InputSystem.InputSystem' threw an exception.
+UnityEngine.InputSystem.InputBindingResolver.AddActionMap (UnityEngine.InputSystem.InputActionMap actionMap) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputActionMap.ResolveBindings () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputActionMap.ResolveBindingsIfNecessary () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputActionMap.Enable () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputActionAsset.Enable () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+PlayerActions.Enable () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
+DisableMouseInMenu.OnEnable () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
+
+[Info   : Unity Log] Saving changed settings
+[Warning: Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+[Warning: Unity Log] Failed to apply requested ExclusiveFullScreen resolution (800x600)...will try again
+[Error  : Unity Log] TypeLoadException: Could not load type of field 'SuitTailor.DawnLibCompat+<>c:<>9__4_0' (1) due to: Could not load file or assembly 'com.github.teamxiaolan.dawnlib, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+Stack trace:
+System.RuntimeTypeHandle.CanCastTo (System.RuntimeType type, System.RuntimeType target) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+System.RuntimeType.IsAssignableFrom (System.Type c) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+UnityEngine.InputSystem.InputManager.RegisterCustomTypes (System.Type[] types) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.RegisterCustomTypes () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.InitializeData () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputManager.Initialize (UnityEngine.InputSystem.LowLevel.IInputRuntime runtime, UnityEngine.InputSystem.InputSettings settings) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputSystem.InitializeInPlayer (UnityEngine.InputSystem.LowLevel.IInputRuntime runtime, UnityEngine.InputSystem.InputSettings settings) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputSystem..cctor () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+Rethrow as TypeInitializationException: The type initializer for 'UnityEngine.InputSystem.InputSystem' threw an exception.
+UnityEngine.InputSystem.InputBindingResolver.AddActionMap (UnityEngine.InputSystem.InputActionMap actionMap) (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputActionMap.ResolveBindings () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputActionMap.ResolveBindingsIfNecessary () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+UnityEngine.InputSystem.InputActionMap.Enable () (at <7d67996a352a4f4fa0df2b7c9570fda6>:0)
+PlayerActions+MovementActions.Enable () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
+InitializeGame.OnEnable () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
+... (cut: full log was 97568 lines, 7425 TypeLoadExceptions like the ones above) ...
+[Info   :Suit Tailor] [ST] regions loaded: 491991 painted texels, body height 15.52
+[Info   :Suit Tailor] [ST] loaded 1 saved designs, 164 presets; wearing 'Blue Pink White 1'
+[Info   :Suit Tailor] [ST] texture 'heart' 128x128
+[Info   :Suit Tailor] [ST] texture 'star' 128x128
+[Info   :Suit Tailor] [ST] MoreCompany isn't installed: Suit Tailor uses its own menu button
+[Info   :Suit Tailor] [ST] template 'DefaultPlayerSuit' (NameGuessed) texture 'ScavengerPlayerModel' 2048x2048; reference brightness 0.46 0.46 0.05 0.24 0.13 0.27 0.40 0.02 0.02
+[Info   :Suit Tailor] [ST] suit designer added to Suit Tailor's own screen
+[Info   :Suit Tailor] [ST] own suit button and screen built (main menu); preview model: yes
+[Info   :Suit Tailor] [ST] suit keywords: _DISABLE_SSR_TRANSPARENT _DOUBLESIDED_ON _MASKMAP _NORMALMAP _NORMALMAP_TANGENT_SPACE; glowing suits use: _DISABLE_SSR_TRANSPARENT _EMISSIVE_COLOR_MAP _MASKMAP _NORMALMAP _NORMALMAP_TANGENT_SPACE
+[Info   :Suit Tailor] [ST] now painting onto 'DefaultPlayerSuit' (Rack; _DISABLE_SSR_TRANSPARENT _DOUBLESIDED_ON _MASKMAP _NORMALMAP _NORMALMAP_TANGENT_SPACE)
+[Info   :Suit Tailor] [ST] Tailored Suit registered as unlockable #34
+[Info   :Suit Tailor] [ST] suit designer added to Suit Tailor's own screen
+[Info   :Suit Tailor] [ST] wearing 'Blue Pink White 1' ST1-AwEAkcr48mq8ABwAAJHK-PJqvAAcAADyarzt7fUAHAAA7e318mq8ABwABu3t9fJqvAAcAADyarzt7fUAHADyarxzABFCbHVlIFBpbmsgV2hpdGUgMQ
+[Info   :Suit Tailor] [ST] own suit button and screen built (quick menu); preview model: yes
+[Info   :Suit Tailor] [ST] suit keywords: _DISABLE_SSR_TRANSPARENT _DOUBLESIDED_ON _MASKMAP _NORMALMAP _NORMALMAP_TANGENT_SPACE; glowing suits use: _DISABLE_SSR_TRANSPARENT _EMISSIVE_COLOR_MAP _MASKMAP _NORMALMAP _NORMALMAP_TANGENT_SPACE
+[Info   :Suit Tailor] [ST-TEST] NOTE saved suits here: 1; More Suits: False; TooManySuits: False
+[Info   :Suit Tailor] [ST-TEST] PASS  suits are painted onto the rack's own suit material (other mods' copies can't glow)
+[Info   :Suit Tailor] [ST-TEST] FAIL  shared slots registered after every other suit  (first -1, Tailored 34, list 35)
+[Info   :Suit Tailor] [ST-TEST] FAIL  the shared slots are never unlocked (not spawned or saved by the game)  (exception: Index was out of range. Must be non-negative and less than the size of the collection.
+[Info   :Suit Tailor] [ST-TEST] FAIL  every player's saved suits are on the rack (2)  (0 on the rack, 0 slots filled)
+[Info   :Suit Tailor] [ST-TEST] PASS  they come after every other suit
+[Info   :Suit Tailor] [ST-TEST] PASS  each rack suit shows its painted design
+[Info   :Suit Tailor] [ST-TEST] PASS  each rack suit is named after its design
+[Info   :Suit Tailor] [ST-TEST] PASS  rack: paging the rack shows the shared suits
+[Info   :Suit Tailor] [ST-TEST] FAIL  a newly saved suit shows up on the rack (3)  (0)
+[Info   :Suit Tailor] [ST-TEST] FAIL  it hangs last  (exception: Sequence contains no elements)
+[Info   :Suit Tailor] [ST-TEST] FAIL  it shows its painted design  (exception: Sequence contains no elements)
+[Info   :Suit Tailor] [ST-TEST] PASS  rack-after-save: paging the rack shows the shared suits
+[Info   :Suit Tailor] [ST-TEST] FAIL  a suit nobody shares or wears any more comes down  (0)
+[Info   :Suit Tailor] [ST-TEST] PASS  one still worn stays up
+[Info   :Suit Tailor] [ST-TEST] PASS  after a ship sync (someone joining), the host in the Tailored Suit is still painted
+[Info   :Suit Tailor] [ST-TEST] PASS  rainbow glow: the share code keeps it
+[Info   :Suit Tailor] [ST-TEST] PASS  rainbow glow: the shirt's glow texels cycle, none fixed
+[Info   :Suit Tailor] [ST-TEST] PASS  rainbow glow: the glow texture changes colour over time
+[Info   :Suit Tailor] [ST-TEST] PASS  rainbow glow: the suit keeps the game's own shader
+[Info   :Suit Tailor] [ST-TEST] NOTE DawnLib isn't installed
+[Info   :Suit Tailor] [ST-TEST] PASS  quick menu closed: no suit button
+[Info   :Suit Tailor] [ST-TEST] PASS  quick-menu: Suit Tailor's own button is showing
+[Info   :Suit Tailor] [ST-TEST] PASS  quick-menu: it's in the lower right, like MoreCompany's
+[Info   :Suit Tailor] [ST-TEST] PASS  quick-menu: clicking it opens the designer
+[Info   :Suit Tailor] [ST-TEST] PASS  quick-menu: the button hides while it's open
+[Info   :Suit Tailor] [ST-TEST] PASS  quick-menu: the preview shows the player model in the worn suit
+[Info   :Suit Tailor] [ST-TEST] PASS  quick-menu: every text is in the game's terminal font, in capitals
+[Info   :Suit Tailor] [ST-TEST] PASS  quick-menu: every text is the orange (black when selected, 40% when it can't be used)
+[Info   :Suit Tailor] [ST-TEST] PASS  quick-menu: unsaved edits survive switching to My suits and back to Presets
+[Info   :Suit Tailor] [ST] wearing 'Factory' ST1-AwEADxYmgksNABwAAA8WJoJLDQAcAACCSw1EQkgAHAAAREJIgksNABwABkRCSIJLDQAcAACCSw1EQkgAHACCSw1zAAdGYWN0b3J5
+[Info   :Suit Tailor] [ST-TEST] PASS  quick-menu: closing it brings the button back
+[Info   :Suit Tailor] [ST-TEST] PASS  closing the quick menu closes the designer and hides the button
+[Info   :Suit Tailor] [ST] suit designer added to Suit Tailor's own screen
+[Info   :Suit Tailor] [ST] own suit button and screen built (main menu); preview model: yes
