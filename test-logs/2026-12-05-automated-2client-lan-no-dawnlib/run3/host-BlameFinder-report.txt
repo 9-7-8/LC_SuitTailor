@@ -1,0 +1,48 @@
+Blame Finder 0.1.1 report
+Written 2026-12-05 12:29:59, 3 min 57 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 3.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  No mod named: 2 distinct errors, 2 times
+  In total: 2 errors (2 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 3 DLLs in 0.1 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+=== No mod named: 2 distinct errors, 2 times
+[1] IOException in HUDManager.SetSavedValues: 1 time, first seen in orbit at 12:26:28
+    Exception from Unity's log: IOException: Sharing violation on path C:\Users\USER\AppData\LocalLow\ZeekerssRBLX\Lethal Company\LCGeneralSaveData
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack:
+      ES3Internal.ES3Stream.CreateStream (ES3Settings settings, ES3Internal.ES3FileMode fileMode) (at <6489d44edad24128b4daa54472c14c07>:0)
+      ES3Reader.Create (ES3Settings settings) (at <6489d44edad24128b4daa54472c14c07>:0)
+      ES3.Load[T] (System.String key, T defaultValue, ES3Settings settings) (at <6489d44edad24128b4daa54472c14c07>:0)
+      ES3.Load[T] (System.String key, System.String filePath, T defaultValue) (at <6489d44edad24128b4daa54472c14c07>:0)
+      HUDManager.SetSavedValues (System.Int32 playerObjectId) (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
+      HUDManager+<waitUntilLocalPlayerControllerInitialized>d__249.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:0)
+[2] [Netcode-Server Sender=1] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectI…: 1 time, first seen while the ship was leaving 41 Experimentation at 12:29:27
+    Error from Unity's log: [Netcode-Server Sender=1] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectId:82] Destroy a spawned NetworkObject on a non-host client is not valid. Call Destroy or Despawn on the server/host instead.
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      Unity.Netcode.NetworkLog.LogErrorServerLocal (captured)
+      Unity.Netcode.ServerLogMessage.Handle (captured)
+      Unity.Netcode.NetworkMessageManager.ReceiveMessage (captured)
+      Unity.Netcode.NetworkMessageManager.HandleMessage (captured)
+      Unity.Netcode.NetworkMessageManager.ProcessIncomingMessageQueue (captured)
+      Unity.Netcode.NetworkManager.NetworkUpdate (captured)
+      Unity.Netcode.NetworkUpdateLoop.RunNetworkUpdateStage (captured)
+      Unity.Netcode.NetworkUpdateLoop+NetworkEarlyUpdate+<>c.<CreateLoopSystem>b__0_0 (captured)
+
+PLUGINS (3)
+  Blame Finder 0.1.1 (nine78.blamefinder) from BlameFinderTest
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Suit Tailor 0.3.2 (nine78.suittailor) from 9_7_8-SuitTailor 0.3.2

@@ -1,0 +1,21 @@
+ALL PASSED: 18 passed  (2026-12-05 12:27:25, Suit Tailor 0.3.2, host)
+NOTE  saved suits here: 1; More Suits: False; TooManySuits: False
+PASS  suits are painted onto the rack's own suit material (other mods' copies can't glow)
+PASS  without More Suits: no shared slots, only the Tailored Suit is added (last)
+PASS  after a ship sync (someone joining), the host in the Tailored Suit is still painted
+PASS  rainbow glow: the share code keeps it
+PASS  rainbow glow: the shirt's glow texels cycle, none fixed
+PASS  rainbow glow: the glow texture changes colour over time
+PASS  rainbow glow: the suit keeps the game's own shader
+NOTE  DawnLib isn't installed
+PASS  quick menu closed: no suit button
+PASS  quick-menu: Suit Tailor's own button is showing
+PASS  quick-menu: it's in the lower right, like MoreCompany's
+PASS  quick-menu: clicking it opens the designer
+PASS  quick-menu: the button hides while it's open
+PASS  quick-menu: the preview shows the player model in the worn suit
+PASS  quick-menu: every text is in the game's terminal font, in capitals
+PASS  quick-menu: every text is the orange (black when selected, 40% when it can't be used)
+PASS  quick-menu: unsaved edits survive switching to My suits and back to Presets
+PASS  quick-menu: closing it brings the button back
+PASS  closing the quick menu closes the designer and hides the button
