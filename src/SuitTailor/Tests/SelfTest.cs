@@ -63,6 +63,8 @@ namespace SuitTailor
             yield return new WaitForSecondsRealtime(8f);
             Note($"saved suits here: {Library.Mine.Count}; More Suits: {SharedSuits.Available}; TooManySuits: {BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("verity.toomanysuits") || BepInEx.Bootstrap.Chainloader.PluginInfos.Keys.Any(k => k.ToLowerInvariant().Contains("toomanysuits"))}");
 
+            Check("suits are painted onto the rack's own suit material (other mods' copies can't glow)", () =>
+                Painter.TemplateForTest == List.First(u => u.suitMaterial != null && u.alreadyUnlocked).suitMaterial && Painter.TemplateCanGlowForTest ? null : $"template '{Painter.TemplateForTest?.name}', can glow {Painter.TemplateCanGlowForTest}");
             Check("shared slots registered after every other suit", () =>
                 SharedSuits.FirstSlot > Suits.SuitIndex && SharedSuits.FirstSlot + SharedSuits.SlotCount == List.Count ? null : $"first {SharedSuits.FirstSlot}, Tailored {Suits.SuitIndex}, list {List.Count}");
             Check("the shared slots are never unlocked (not spawned or saved by the game)", () =>
@@ -128,6 +130,24 @@ namespace SuitTailor
             yield return new WaitForSecondsRealtime(8f);
             Check("a suit nobody shares or wears any more comes down", () => SharedRack.Length == expect ? null : $"{SharedRack.Length}");
             Check("one still worn stays up", () => first < 0 || SharedRack.Any(s => s.syncedSuitID.Value == first) ? null : "it was taken down");
+            // the host puts on the Tailored Suit; then a ship sync (what a player joining causes) must not undo the paint
+            if (IsHost)
+            {
+                var tailored = Rack.FirstOrDefault(s => s.syncedSuitID.Value == Suits.SuitIndex);
+                if (tailored != null) tailored.SwitchSuitToThis(GameNetworkManager.Instance.localPlayerController);
+                else Note("no Tailored Suit on the rack");
+            }
+            yield return new WaitForSecondsRealtime(4f);
+            if (IsHost) StartOfRound.Instance.SyncShipUnlockablesServerRpc();
+            yield return new WaitForSecondsRealtime(5f);
+            Check("after a ship sync (someone joining), the host in the Tailored Suit is still painted", () =>
+            {
+                var p = IsHost ? GameNetworkManager.Instance.localPlayerController
+                               : StartOfRound.Instance.allPlayerScripts.FirstOrDefault(x => x != null && x.isPlayerControlled && x != GameNetworkManager.Instance.localPlayerController);
+                if (p == null) return "no host player";
+                var m = p.thisPlayerModel.sharedMaterial;
+                return p.currentSuitID == Suits.SuitIndex && m != null && m.name == "SuitTailor suit" ? null : $"suit #{p.currentSuitID} (Tailored #{Suits.SuitIndex}), {m?.name}";
+            });
             if (!MoreCompanyUi.Present) yield return UiTest.QuickMenu(this);
             Write(true);
         }

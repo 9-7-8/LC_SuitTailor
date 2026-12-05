@@ -12,8 +12,8 @@ namespace SuitTailor
             if (draft == null) return;
             quiet = true;
             nameField.text = draft.Name;
-            saveBtn.Label.text = presets ? "Save copy" : dirty ? "Save*" : "Save";
-            saveBtn.Label.fontSize = presets ? 12 : 14;
+            saveBtn.Label.text = srcPresets || srcSel < 0 ? "Save copy" : dirty ? "Save*" : "Save";
+            saveBtn.Label.fontSize = srcPresets || srcSel < 0 ? 12 : 14;
             deleteBtn.Button.interactable = !presets && sel >= 0;
             deleteBtn.Label.color = deleteBtn.Button.interactable ? Ui.TextBright : new Color(1, 1, 1, 0.3f);
             for (int i = 0; i < 7; i++) Ui.SetOn(partTabs[i], i == part);
@@ -71,7 +71,7 @@ namespace SuitTailor
         void Dirty()
         {
             dirty = true;
-            if (!presets) saveBtn.Label.text = "Save*";
+            if (!srcPresets && srcSel >= 0) saveBtn.Label.text = "Save*";
             Painter.Preview(draft, ShowOnModel);
             WearSoon(1f);   // you wear your edits too, a moment after you stop changing things
         }

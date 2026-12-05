@@ -14,18 +14,34 @@ namespace SuitTailor
         static float[] refL = new float[Regions];
         static Material template;
         static bool templateIsGame;   // the game's own suit material (MoreCompany's menu copy can't glow: its shader lacks the variants)
+        static TemplateFrom templateFrom;
+
+        /// <summary>Where a template came from, least to most sure it's the game's own suit material. Several mods
+        /// (Crest, Outpost 31, FNAF Moon, Wesley's Enemy Variants, Blood Witch, Lategame Upgrades...) ship their own
+        /// copy called DefaultPlayerSuit in their asset bundles, with their own copy of the shader that lacks the glow
+        /// variant: painting onto one of those turns a glowing suit all white (her friends session, 2026-12-04).</summary>
+        public enum TemplateFrom
+        {
+            MenuModel,     // MoreCompany's or our preview model's material: can't glow
+            NameGuessed,   // the only loaded material called DefaultPlayerSuit: almost surely the game's
+            NameAmbiguous, // one of several called DefaultPlayerSuit (mods' copies): paints, but doesn't glow
+            Rack,          // the default suit on the ship's rack: the game's own, can glow
+        }
+
+        static bool CanGlow(TemplateFrom f) => f == TemplateFrom.Rack || f == TemplateFrom.NameGuessed;
+        static int Rank(TemplateFrom f) => f == TemplateFrom.Rack ? 3 : f == TemplateFrom.NameGuessed ? 2 : 1;
 
         public static bool Ready => basePx != null && template != null;
 
         /// <summary>Takes the vanilla suit material (from the ship's suit list, or MoreCompany's menu model) as the
         /// template for every painted suit. Reading the texture back has to happen on the main thread.</summary>
-        public static void SetTemplate(Material m, bool gameSuit = false)
+        public static void SetTemplate(Material m, TemplateFrom from)
         {
             if (m == null) return;
             if (Ready)
             {
-                // upgrade from MoreCompany's menu copy to the game's own suit material once it's available
-                if (gameSuit && !templateIsGame) UseGameTemplate(m);
+                // move to a surer template once there is one: in a lobby, always the rack's own suit material
+                if (Rank(from) > Rank(templateFrom) || (from == TemplateFrom.Rack && m != template)) UseGameTemplate(m, from);
                 return;
             }
             var tex = (m.HasProperty("_BaseColorMap") ? m.GetTexture("_BaseColorMap") : null) ?? m.mainTexture;
@@ -55,21 +71,24 @@ namespace SuitTailor
                 refL[r] = per[r].Count > 0 ? Math.Max(per[r][per[r].Count / 2], 0.02f) : 0.5f;
             }
             template = m;
-            templateIsGame = gameSuit;
-            Plugin.Log.LogInfo($"[ST] template '{m.name}' texture '{tex.name}' {tex.width}x{tex.height}; reference brightness " +
+            templateFrom = from;
+            templateIsGame = CanGlow(from);
+            Plugin.Log.LogInfo($"[ST] template '{m.name}' ({from}) texture '{tex.name}' {tex.width}x{tex.height}; reference brightness " +
                                string.Join(" ", refL.Skip(1).Select(x => x.ToString("0.00"))));
         }
 
-        /// <summary>Switches every painted suit over to the game's own suit material (drops the cache; suits repaint).</summary>
-        static void UseGameTemplate(Material m)
+        /// <summary>Switches every painted suit over to the game's own suit material (drops the cache; suits repaint).
+        /// The texture read back at first stays the painting base (every copy is the same vanilla suit).</summary>
+        static void UseGameTemplate(Material m, TemplateFrom from)
         {
             foreach (var e in cache.Values) if (e.Mat != null) DestroyMat(e.Mat);
             cache.Clear();
             DropPreview();
             template = m;
-            templateIsGame = true;
+            templateFrom = from;
+            templateIsGame = CanGlow(from);
             plainKeywords = glowKeywords = null;
-            Plugin.Log.LogInfo($"[ST] now painting onto the game's own suit material '{m.name}' ({string.Join(" ", m.shaderKeywords)})");
+            Plugin.Log.LogInfo($"[ST] now painting onto '{m.name}' ({from}; {string.Join(" ", m.shaderKeywords)})");
         }
     }
 }

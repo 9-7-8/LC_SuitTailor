@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Fixed: glow could turn the whole suit white in big modpacks. Some mods carry their own copy of the game's suit material, and Suit Tailor could pick one of those copies to paint on; it now always paints on the rack's own suit in a lobby.
+- Fixed: when a player joined, everyone in the Tailored Suit looked like the plain default suit again until they changed suits.
+- Fixed: unsaved changes to a suit were lost when you looked at My suits and went back to Presets (or the other way round). They now stay until you pick another suit.
+
 ## 0.3.2
 - Fixed: with DawnLib installed, saving logged "Unlockable: Tailored Suit doesn't have a DawnUnlockableInfo" and DawnLib couldn't keep the suit in the save. The Tailored Suit is now added before DawnLib takes stock of the suits.
 

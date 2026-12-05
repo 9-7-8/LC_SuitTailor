@@ -18,7 +18,7 @@ namespace SuitTailor
         void SaveDesign()
         {
             if (draft == null) return;
-            if (presets || sel < 0)
+            if (srcPresets || srcSel < 0)
             {
                 var copy = draft.Clone();
                 copy.Name = Library.FreeName(draft.Name);
@@ -27,12 +27,13 @@ namespace SuitTailor
                 return;
             }
             var name = string.IsNullOrWhiteSpace(draft.Name) ? "Unnamed suit" : draft.Name.Trim();
-            if (Library.Mine.Where((d, i) => i != sel).Any(d => d.Name == name)) name = Library.FreeName(name);
+            if (Library.Mine.Where((d, i) => i != srcSel).Any(d => d.Name == name)) name = Library.FreeName(name);
             draft.Name = name;
-            Library.Mine[sel] = draft.Clone();
+            Library.Mine[srcSel] = draft.Clone();
             Library.Save();
             dirty = false;
             if (CanWear) { wearAt = 0; WearNow(); }
+            if (!presets) Highlight();   // the row shows the new name
             ShowEditor();
             Status($"Saved '{name}'.");
         }

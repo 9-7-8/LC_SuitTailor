@@ -3,6 +3,12 @@
 2026-11-27: The user tried it in game (menu, designing, presets, wearing it on the ship) and says it works great; scrolling, arrow keys and the backpack band were fixed after her feedback.
 Still unconfirmed: the **multiplayer** section below (needs a friend with the mod).
 
+## Unreleased fixes after 0.3.2 (automated checks only; check by hand)
+1. **Glow in the big pack:** in the friends pack, a suit with a glowing part glows only on that part, not white all over (look in a lobby, ship lights off). Log: `now painting onto 'DefaultPlayerSuit' (Rack; ...)`.
+2. **Someone joins:** wear the Tailored Suit, then have a friend join: you keep your design on both screens.
+3. **Unsaved edits:** change a preset, open My suits, go back to Presets: the changes are still there. Picking another suit drops them.
+4. **Suit after routing (her report 2026-12-04, gone since):** wear the Tailored Suit, route to another moon and land: it stays.
+
 ## New in 0.3.0 (automated checks only; check by hand)
 1. **Without MoreCompany:** the suit button is in the lower right of the main menu, and of the quick menu while it's open. Clicking opens the designer; the model can be dragged to turn; X, or closing the quick menu, closes it and wears the edited suit.
 2. **With MoreCompany:** no extra button; the Suits tab is still in its cosmetics screen.
@@ -43,7 +49,7 @@ Still unconfirmed: the **multiplayer** section below (needs a friend with the mo
 ## Logs to send me
 `[ST]` lines in BepInEx/LogOutput.log.
 
-## Every test run (27)
+## Every test run (28)
 
 These are our own automated checks, plus hand play where the rows say so. "2 copies" means two copies of the game on one PC driven by a test plugin, not two people. Nobody has played it in multiplayer yet.
 
@@ -76,3 +82,4 @@ These are our own automated checks, plus hand play where the rows say so. "2 cop
 | 2026-12-03 | 0.3.0 (before release) | v81 | 2 copies (automated) | MoreCompany, More Suits, TooManySuits | Suit Tailor self-test: shared suits, Suits tab | 14 of 14 passed on each side |
 | 2026-12-03 | 0.3.1 (before release) | v81 | 1 (automated) | More Suits, TooManySuits (no MoreCompany) | Main-menu test with the Skeleton pattern, 2 runs | First: the white-pixel check was too strict for thin bones (picture looked right); after the fix 8 of 8 |
 | 2026-12-03 | 0.3.1 (before release) | v81 | 1 (automated) | More Suits, TooManySuits (no MoreCompany) | Main-menu test with which-colour-glows checks, 2 runs (second after widening the Glow label) | 14 of 14 both times |
+| 2026-12-04 | 0.3.2 + unreleased fixes (Debug) | v81 | 2 (automated, LAN) | More Suits, TooManySuits (no MoreCompany) | Self-test with the new checks: rack material as paint template, still painted after a ship sync, unsaved edits kept across My suits / Presets ([logs](test-logs/2026-12-04-automated-2client-lan-5n-fixes/summary.md)) | 25 of 25 on host and client |

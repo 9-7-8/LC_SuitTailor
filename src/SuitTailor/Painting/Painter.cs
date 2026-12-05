@@ -28,6 +28,8 @@ namespace SuitTailor
         /// <summary>Self-test only: paint now on this thread and return the glow pixels (EmisSize square, or null).</summary>
         internal static Color32[] GlowForTest(Design d) => Paint(d).Emis;
         internal const int EmisSizeForTest = EmisSize;
+        internal static Material TemplateForTest => template;
+        internal static bool TemplateCanGlowForTest => templateIsGame;
 #endif
 
         class Entry { public Material Mat; public Task<Painted> Work; public List<Action<Material>> Waiting = new List<Action<Material>>(); public float Used; }

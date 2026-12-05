@@ -43,6 +43,18 @@ namespace SuitTailor
         static void Postfix() => Suits.RefreshRack();
     }
 
+    /// <summary>When someone joins, the host re-sends everyone's suit, and at the end the game sets each player's model
+    /// straight to that suit's plain material (not through SwitchSuitForPlayer), so everyone in the Tailored Suit
+    /// looked like the default suit again on every screen. Paint them again afterwards.</summary>
+    [HarmonyPatch(typeof(StartOfRound), nameof(StartOfRound.SyncShipUnlockablesClientRpc))]
+    internal static class SyncSuitsPatch
+    {
+        static void Postfix()
+        {
+            try { Suits.ApplyAll(); } catch (Exception e) { Plugin.Log.LogError($"[ST] {e}"); }
+        }
+    }
+
     [HarmonyPatch(typeof(PlayerControllerB), nameof(PlayerControllerB.SpawnDeadBody))]
     internal static class DeadBodyPatch
     {
