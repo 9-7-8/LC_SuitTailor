@@ -18,6 +18,7 @@ namespace SuitTailor
 
             panel = Ui.Rect("SuitTailorPanel", screen, -140, -20, 600, 480);
             Ui.Box(panel, Ui.Panel);
+            Ui.Border(panel);
 
             // left: folders and the list
             folderMine = Ui.Button(Ui.TL("Mine", panel, 10, 10, 82, 30), "My suits", () => SwitchFolder(false), 14);
@@ -39,7 +40,7 @@ namespace SuitTailor
             deleteBtn = Ui.Button(Ui.TL("Delete", panel, X + 318, 10, 80, 30), "Delete", DeleteDesign, 14);
             Ui.Button(Ui.TL("Copy", panel, X, 46, 196, 30), "Copy code", CopyCode, 14);
             Ui.Button(Ui.TL("Paste", panel, X + 202, 46, 196, 30), "Paste code", PasteCode, 14);
-            status = Ui.Text(Ui.TL("Status", panel, X, 80, 398, 22), "", 13, TextAlignmentOptions.Left, Ui.TextCol);
+            status = Ui.Text(Ui.TL("Status", panel, X, 80, 398, 22), "", 13, TextAlignmentOptions.Left);
 
             // parts
             for (int i = 0; i < 7; i++)
@@ -60,11 +61,11 @@ namespace SuitTailor
             slotB = Ui.Button(Ui.TL("B", slotRow, 136, 0, 130, 30), "Colour 2", () => { slot = 1; ShowEditor(); }, 13);
             swatchB = Ui.Box(Ui.TL("SwB", slotB.Button.transform, 100, 5, 24, 20), Color.white);
             slotA.Label.alignment = slotB.Label.alignment = TextAlignmentOptions.Left;
-            partNote = Ui.Text(Ui.TL("Note", panel, X, 182, 398, 30), "", 13, TextAlignmentOptions.Left, Ui.TextCol);
+            partNote = Ui.Text(Ui.TL("Note", panel, X, 182, 398, 30), "", 13, TextAlignmentOptions.Left);
 
             // option row: pants match toggle, stripe size or visor tint
             matchBtn = Ui.Button(Ui.TL("Match", panel, X, 220, 220, 28), "", ToggleMatch, 13);
-            optionLabel = Ui.Text(Ui.TL("OptLabel", panel, X, 220, 150, 28), "", 13, TextAlignmentOptions.Left, Ui.TextCol);
+            optionLabel = Ui.Text(Ui.TL("OptLabel", panel, X, 220, 150, 28), "", 13, TextAlignmentOptions.Left);
             optionSliderRt = Ui.TL("OptSlider", panel, X + 156, 220, 242, 28);
             optionSlider = Ui.Slider(optionSliderRt, 0, 1, false, OptionChanged);
 
@@ -72,7 +73,7 @@ namespace SuitTailor
             picker.Changed += c => { if (!quiet) SetColour(c); };
 
             // glow, under the hex box and Random
-            glowLabel = Ui.Text(Ui.TL("GlowLabel", panel, X + 246, 412, 92, 20), "Glow", 13, TextAlignmentOptions.Left, Ui.TextCol);
+            glowLabel = Ui.Text(Ui.TL("GlowLabel", panel, X + 246, 412, 92, 20), "Glow", 13, TextAlignmentOptions.Left);
             glowWhich = Ui.Button(Ui.TL("GlowWhich", panel, X + 338, 409, 60, 22), "Both", CycleGlowOn, 11);   // which colour glows
             glowSlider = Ui.Slider(Ui.TL("Glow", panel, X + 246, 434, 152, 22), 0, 1, false, GlowChanged);
         }

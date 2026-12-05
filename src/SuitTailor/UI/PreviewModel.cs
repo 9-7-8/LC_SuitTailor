@@ -72,7 +72,7 @@ namespace SuitTailor
             camGo.transform.LookAt(mid);
             var hdCam = camGo.GetComponent<HDAdditionalCameraData>() ?? camGo.AddComponent<HDAdditionalCameraData>();
             hdCam.clearColorMode = HDAdditionalCameraData.ClearColorMode.Color;
-            hdCam.backgroundColorHDR = Ui.Field;
+            hdCam.backgroundColorHDR = Ui.PreviewBack;
             hdCam.volumeLayerMask = 0;   // no fog or exposure from the level
             rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32) { name = "SuitTailorPreview", antiAliasing = 1 };
             cam.targetTexture = rt;

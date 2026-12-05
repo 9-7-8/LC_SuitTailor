@@ -55,7 +55,7 @@ namespace SuitTailor
                 var d = Folder[i];
                 var rt = Ui.Rect("Row" + i, listContent, 0, 0, 146, 26);
                 rt.gameObject.AddComponent<LayoutElement>().preferredHeight = 26;
-                var b = Ui.Button(rt, RowText(d, wornKey), () => Select(k), 13);
+                var b = Ui.Button(rt, RowText(d, wornKey), () => Select(k), 13, framed: false);
                 b.Label.alignment = TextAlignmentOptions.Left;
                 Ui.SetOn(b, i == sel);
                 rows.Add(b);
