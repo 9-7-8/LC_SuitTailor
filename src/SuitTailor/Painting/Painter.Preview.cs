@@ -42,6 +42,7 @@ namespace SuitTailor
             Upload(previewTex, res.Albedo, Size, false);
             if (res.Emis != null) { Upload(previewEmis, res.Emis, EmisSize, false); SetGlow(previewMat, previewEmis); }
             else SetGlow(previewMat, null);
+            StartCycling(previewEmis, res.Emis, res.Emis != null ? res.Rainbow : null);
             try { previewDone?.Invoke(previewMat); } catch (Exception ex) { Plugin.Log.LogError($"[ST] {ex}"); }
         }
 

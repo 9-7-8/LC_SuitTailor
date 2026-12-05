@@ -79,17 +79,21 @@ namespace SuitTailor
         /// <summary>The "which colour glows" button: only for parts with two colours, once they glow.</summary>
         void UpdateGlowWhich(bool visor, bool pantsLinked, Part p, bool two)
         {
-            bool show = !visor && !pantsLinked && p != null && two && p.Glow > 0;
+            bool show = !visor && !pantsLinked && p != null && p.Glow > 0;
             glowWhich.Button.gameObject.SetActive(show);
             if (!show) return;
-            glowWhich.Label.text = p.GlowOn == GlowOn.First ? slotA.Label.text : p.GlowOn == GlowOn.Second ? slotB.Label.text : "Both";
+            // one-colour patterns glow all over whatever the choice was, unless it's Rainbow
+            glowWhich.Label.text = p.GlowOn == GlowOn.Rainbow ? "Rainbow" : !two ? "Colour"
+                                 : p.GlowOn == GlowOn.First ? slotA.Label.text : p.GlowOn == GlowOn.Second ? slotB.Label.text : "Both";
         }
 
         void CycleGlowOn()
         {
             var p = CurrentPart;
             if (p == null || draft == null) return;
-            p.GlowOn = (GlowOn)(((int)p.GlowOn + 1) % 3);
+            bool two = p.Pattern != Pattern.Solid && p.Pattern != Pattern.Rainbow;
+            // two colours: both / colour 1 / colour 2 / rainbow; one colour: its colour / rainbow
+            p.GlowOn = two ? (GlowOn)(((int)p.GlowOn + 1) % 4) : p.GlowOn == GlowOn.Rainbow ? GlowOn.Both : GlowOn.Rainbow;
             ShowEditor();
             Dirty();
         }

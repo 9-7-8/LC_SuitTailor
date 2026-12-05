@@ -12,6 +12,9 @@ namespace SuitTailor
             var outPx = (Color32[])basePx.Clone();
             bool glow = d.AnyGlow;
             var glowPx = glow ? new Color32[basePx.Length] : null;
+            // rainbow glow (animated): per glow texel, how strong (summed over the texels it covers) and where on the rainbow
+            int ef = Size / EmisSize;
+            float[] rbGain = null; float[] rbPhase = null;
             float height = RegionMap.UpMax - RegionMap.UpMin;
             var bp = d.Parts[Design.Backpack];
             // region -> part: 1 shirt, 2 pants, 3 straps, 4 helmet, 5 tanks, 7 tank bands, 8 air filters (straps), 9 gloves and boots
@@ -69,7 +72,15 @@ namespace SuitTailor
                 Color32 c = p.Pattern == Pattern.Rainbow ? Rainbow((u - RegionMap.UpMin + s - RegionMap.SideMin) / height * 2f)
                           : a1 >= 1f ? p.A : a1 <= 0f ? p.B : Lerp(p.B, p.A, a1);
                 outPx[i] = new Color32(B(c.r * shade), B(c.g * shade), B(c.b * shade), 255);
-                if (glow && p.Glow > 0)
+                if (glow && p.Glow > 0 && p.GlowOn == GlowOn.Rainbow)
+                {
+                    if (rbGain == null) { rbGain = new float[EmisSize * EmisSize]; rbPhase = new float[EmisSize * EmisSize]; }
+                    int e = (i / Size / ef) * EmisSize + (i % Size) / ef;
+                    rbGain[e] += p.Glow;
+                    float ph = (u - RegionMap.UpMin + s - RegionMap.SideMin) / height * 2f;
+                    rbPhase[e] = ph - (float)Math.Floor(ph);   // the same flow as the Rainbow pattern
+                }
+                else if (glow && p.Glow > 0)
                 {
                     // only colour 1, only colour 2, or both glow (one-colour patterns: always)
                     float g = p.Pattern == Pattern.Solid || p.Pattern == Pattern.Rainbow || p.GlowOn == GlowOn.Both ? 1f
@@ -77,7 +88,28 @@ namespace SuitTailor
                     if (g > 0f) glowPx[i] = Scale(c, p.Glow * g);
                 }
             }
-            return new Painted { Albedo = outPx, Emis = glow ? Shrink(glowPx) : null };
+            var res = new Painted { Albedo = outPx, Emis = glow ? Shrink(glowPx) : null };
+            if (rbGain != null) res.Rainbow = RainbowTexels(rbGain, rbPhase, ef * ef);
+            return res;
+        }
+
+        /// <summary>The glow texels that cycle, in texture order (bottom-up, as uploaded), with their strength and phase.</summary>
+        static RainbowGlow RainbowTexels(float[] gain, float[] phase, int perTexel)
+        {
+            int n = 0;
+            for (int e = 0; e < gain.Length; e++) if (gain[e] > 0) n++;
+            var r = new RainbowGlow { Index = new int[n], Phase = new byte[n], Gain = new byte[n] };
+            int k = 0;
+            for (int e = 0; e < gain.Length; e++)
+            {
+                if (gain[e] <= 0) continue;
+                int y = e / EmisSize, x = e % EmisSize;
+                r.Index[k] = (EmisSize - 1 - y) * EmisSize + x;
+                r.Phase[k] = (byte)(phase[e] * 255.99f);
+                r.Gain[k] = PixelMath.B(Math.Min(1f, gain[e] / perTexel) * 255f);
+                k++;
+            }
+            return r;
         }
 
         /// <summary>Size x Size -> EmisSize x EmisSize, averaging blocks.</summary>

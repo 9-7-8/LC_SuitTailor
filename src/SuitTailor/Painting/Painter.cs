@@ -16,18 +16,19 @@ namespace SuitTailor
     internal static partial class Painter
     {
         const int Size = RegionMap.Size;
-        const int MaxCached = 16;     // each painted suit is ~5 MB with mipmaps (+1.4 MB if it glows)
+        const int MaxCached = 16;     // each painted suit is ~5 MB with mipmaps (+1.4 MB if it glows, +2.4 MB more for a rainbow glow)
         const int EmisSize = 512;     // glow doesn't need full resolution
         const float GlowStrength = 1f;
         const int Regions = RegionMap.Count;
 
         /// <summary>A painted suit: its colours, and what glows (null if nothing does).</summary>
-        class Painted { public Color32[] Albedo, Emis; }
+        class Painted { public Color32[] Albedo, Emis; public RainbowGlow Rainbow; }
 
 #if DEBUG
         /// <summary>Self-test only: paint now on this thread and return the glow pixels (EmisSize square, or null).</summary>
         internal static Color32[] GlowForTest(Design d) => Paint(d).Emis;
         internal const int EmisSizeForTest = EmisSize;
+        internal static int RainbowTexelsForTest(Design d) => Paint(d).Rainbow?.Index.Length ?? 0;
         internal static Material TemplateForTest => template;
         internal static bool TemplateCanGlowForTest => templateIsGame;
 #endif
@@ -57,6 +58,7 @@ namespace SuitTailor
         public static void Pump()
         {
             PumpPreview();
+            PumpRainbow();
             if (cache.Count == 0) return;
             foreach (var kv in cache.ToList())
             {
@@ -76,7 +78,8 @@ namespace SuitTailor
                 if (res.Emis != null)
                 {
                     var emis = NewTex(EmisSize, tex.name + "_glow");
-                    Upload(emis, res.Emis, EmisSize, true);
+                    Upload(emis, res.Emis, EmisSize, res.Rainbow == null);   // a rainbow glow stays readable: it's recoloured
+                    StartCycling(emis, res.Emis, res.Rainbow);
                     SetGlow(m, emis);
                 }
                 else SetGlow(m, null);

@@ -79,6 +79,7 @@ namespace SuitTailor
                 list.Add(it);
             }
             Plugin.Log.LogInfo($"[ST] {SlotCount} shared suit slots registered as unlockables #{FirstSlot}-#{FirstSlot + SlotCount - 1}");
+            DawnLibCompat.RegisterSlots(items);
         }
 
         /// <summary>A new lobby: empty slots, and the messages hooked up again (called from Net.Init).</summary>

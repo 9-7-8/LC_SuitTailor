@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Rainbow glow**: the button next to Glow has a new last choice, *Rainbow*: the part glows in a rainbow that flows up the suit, while the suit keeps its normal look and shading. Friends on Suit Tailor 0.3.2 or older see that part glow in its own colours instead.
+- With DawnLib installed, the log no longer fills with 64 "Shared suit N has no shop selection node" warnings: the shared-suit slots are registered with DawnLib, and stay out of the store.
 - Fixed: glow could turn the whole suit white in big modpacks. Some mods carry their own copy of the game's suit material, and Suit Tailor could pick one of those copies to paint on; it now always paints on the rack's own suit in a lobby.
 - Fixed: when a player joined, everyone in the Tailored Suit looked like the plain default suit again until they changed suits.
 - Fixed: unsaved changes to a suit were lost when you looked at My suits and went back to Presets (or the other way round). They now stay until you pick another suit.

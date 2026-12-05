@@ -16,6 +16,8 @@
     <LethalConfigDll Condition="'$(LethalConfigDll)' == ''">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MB-PreV81\BepInEx\plugins\AinaVT-LethalConfig\LethalConfig\LethalConfig.dll</LethalConfigDll>
     <!-- if that profile is gone (the laptop), the copy in the 2026.11.27.01 pack: only read from, never written to -->
     <LethalConfigDll Condition="!Exists('$(LethalConfigDll)')">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\2026.11.27.01\BepInEx\plugins\AinaVT-LethalConfig\LethalConfig\LethalConfig.dll</LethalConfigDll>
+    <!-- DawnLib (soft dependency, not shipped): read from the 2026.11.27.01 pack, never written to -->
+    <DawnLibDir Condition="'$(DawnLibDir)' == ''">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\2026.11.27.01\BepInEx\plugins\TeamXiaolan-DawnLib\DawnLib</DawnLibDir>
     <!-- HomeBase-dev is a real modpack: it's only read from, for BepInEx and the mods this builds against. Builds only go to TestProfile. -->
     <Profile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\HomeBase-dev</Profile>
     <TestProfile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\CE-SelfTest-Mods</TestProfile>
@@ -40,6 +42,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Reference Include="DawnLib"><HintPath>$(DawnLibDir)\com.github.teamxiaolan.dawnlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DawnLib.Interfaces"><HintPath>$(DawnLibDir)\com.github.teamxiaolan.dawnlib.interfaces.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="LethalConfig"><HintPath>$(LethalConfigDll)</HintPath><Private>false</Private></Reference>
     <Reference Include="BepInEx"><HintPath>$(Profile)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(Profile)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>

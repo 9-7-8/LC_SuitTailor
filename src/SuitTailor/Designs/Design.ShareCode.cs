@@ -28,7 +28,7 @@ namespace SuitTailor
             ms.WriteByte((byte)(PantsMatch ? 1 : 0));
             foreach (var p in Parts)
             {
-                ms.WriteByte((byte)((byte)p.Pattern | ((byte)p.GlowOn << 6)));   // top bits: which colour glows (0.3.2)
+                ms.WriteByte((byte)((byte)p.Pattern | ((byte)p.GlowOn << 6)));   // top bits: which colour glows (0.3.1), 3 = rainbow glow (0.3.3)
                 ms.WriteByte(p.A.r); ms.WriteByte(p.A.g); ms.WriteByte(p.A.b);
                 ms.WriteByte(p.B.r); ms.WriteByte(p.B.g); ms.WriteByte(p.B.b);
                 ms.WriteByte(Byte01(p.Glow));
@@ -73,7 +73,7 @@ namespace SuitTailor
                         A = new Color32(b[i++], b[i++], b[i++], 255),
                         B = new Color32(b[i++], b[i++], b[i++], 255),
                         Count = count,
-                        GlowOn = (raw >> 6) <= 2 ? (GlowOn)(raw >> 6) : GlowOn.Both
+                        GlowOn = (GlowOn)(raw >> 6)   // 0..3, all known
                     };
                     if (glow) part.Glow = b[i++] / 255f;
                     if (ver >= 3)

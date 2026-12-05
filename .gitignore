@@ -4,3 +4,4 @@ obj/
 .vs/
 __pycache__/
 release/*.zip
+SPEC-raw.md
