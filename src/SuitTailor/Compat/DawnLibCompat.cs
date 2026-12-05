@@ -36,7 +36,7 @@ namespace SuitTailor
             {
                 var it = slots[i];
                 if (UnlockableItemExtensions.GetDawnInfo(it) != null) continue;
-                DawnLib.DefineUnlockable(NamespacedKey<DawnUnlockableItemInfo>.From("suit_tailor", $"shared_suit_{i + 1}"), it, b => b.SetCost(0));
+                DawnLib.DefineUnlockable(NamespacedKey<DawnUnlockableItemInfo>.From("suit_tailor", $"shared_suit_{i + 1}"), it, new Action<UnlockableInfoBuilder>(Free));
                 // DawnLib gives an unlockable that isn't unlocked a shop entry. The game would then put the slot in the
                 // ship-decor rotation; the slots are never for sale, so it's taken off again (DawnLib keeps its copy
                 // of it, which nothing in its store uses for these: its "ship upgrades" list only shows alwaysInStock).
@@ -45,5 +45,11 @@ namespace SuitTailor
             }
             return n;
         }
+
+        /// <summary>A named method made into a delegate with `new`, never a lambda or a bare method group: those are cached
+        /// in a static field of a hidden class, typed with DawnLib's builder. Without DawnLib that field's type can't load,
+        /// and Unity's input system, which looks at every type in every mod, then failed to start (2026-12-05 run).</summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static void Free(UnlockableInfoBuilder b) => b.SetCost(0);
     }
 }
