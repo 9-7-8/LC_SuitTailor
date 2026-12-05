@@ -49,6 +49,9 @@ namespace SuitTailor
         static UnlockableSuit[] Rack => FindObjectsOfType<UnlockableSuit>().Where(s => s.NetworkObject != null && s.NetworkObject.IsSpawned).ToArray();
         static UnlockableSuit[] SharedRack => Rack.Where(s => SharedSuits.IsSlot(s.syncedSuitID.Value)).OrderBy(s => s.syncedSuitID.Value).ToArray();
 
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        static bool DawnRegistered(UnlockableItem it) => Dawn.UnlockableItemExtensions.GetDawnInfo(it)?.Key?.Namespace == "suit_tailor";
+
         IEnumerator Start()
         {
             // both players in the ship
@@ -148,6 +151,40 @@ namespace SuitTailor
                 var m = p.thisPlayerModel.sharedMaterial;
                 return p.currentSuitID == Suits.SuitIndex && m != null && m.name == "SuitTailor suit" ? null : $"suit #{p.currentSuitID} (Tailored #{Suits.SuitIndex}), {m?.name}";
             });
+            // rainbow glow (0.3.3): kept in share codes, painted as cycling glow, the texture really changes over time
+            var rd = Design.Default(); rd.Name = "Rainbow test";
+            rd.Parts[Design.Shirt].Glow = 1f; rd.Parts[Design.Shirt].GlowOn = GlowOn.Rainbow;
+            Check("rainbow glow: the share code keeps it", () => Design.TryParse(rd.ToCode(), out var back) && back.Parts[Design.Shirt].GlowOn == GlowOn.Rainbow ? null : "lost");
+            Check("rainbow glow: the shirt's glow texels cycle, none fixed", () =>
+            {
+                int n = Painter.RainbowTexelsForTest(rd);
+                var still = Painter.GlowForTest(rd);
+                int lit = still == null ? 0 : still.Count(c => c.r + c.g + c.b > 0);
+                return n > 10000 && lit == 0 ? null : $"{n} cycling, {lit} fixed";
+            });
+            Material rm = null;
+            Painter.Request(rd, m => rm = m);
+            yield return new WaitForSecondsRealtime(3f);
+            Color32[] glow0 = null;
+            if (rm != null && rm.GetTexture("_EmissiveColorMap") is Texture2D et && et.isReadable) glow0 = et.GetPixels32();
+            yield return new WaitForSecondsRealtime(0.7f);
+            Check("rainbow glow: the glow texture changes colour over time", () =>
+            {
+                if (rm == null) return "not painted";
+                var et2 = rm.GetTexture("_EmissiveColorMap") as Texture2D;
+                if (et2 == null || glow0 == null) return "no readable glow texture";
+                var now = et2.GetPixels32();
+                int diff = 0; for (int k = 0; k < now.Length; k++) if (now[k].r != glow0[k].r || now[k].g != glow0[k].g || now[k].b != glow0[k].b) diff++;
+                return diff > 1000 ? null : $"{diff} texels changed";
+            });
+            Check("rainbow glow: the suit keeps the game's own shader", () => rm != null && rm.shader == Painter.TemplateForTest.shader ? null : rm?.shader?.name);
+            if (DawnLibCompat.Present)
+                Check("DawnLib: the shared suit slots are registered (no warning) and not for sale", () =>
+                {
+                    var bad = Enumerable.Range(SharedSuits.FirstSlot, SharedSuits.SlotCount).Where(i => !DawnRegistered(List[i]) || List[i].shopSelectionNode != null).ToList();
+                    return bad.Count == 0 ? null : $"{bad.Count} not";
+                });
+            else Note("DawnLib isn't installed");
             if (!MoreCompanyUi.Present) yield return UiTest.QuickMenu(this);
             Write(true);
         }

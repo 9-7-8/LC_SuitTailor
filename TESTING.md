@@ -8,6 +8,8 @@ Still unconfirmed: the **multiplayer** section below (needs a friend with the mo
 2. **Someone joins:** wear the Tailored Suit, then have a friend join: you keep your design on both screens.
 3. **Unsaved edits:** change a preset, open My suits, go back to Presets: the changes are still there. Picking another suit drops them.
 4. **Suit after routing (her report 2026-12-04, gone since):** wear the Tailored Suit, route to another moon and land: it stays.
+5. **Rainbow glow:** set Glow on the shirt, press the button next to it until it says *Rainbow*: in a lobby with the lights off, the shirt glows in moving rainbow colours; the rest of the suit looks as before. A friend on 0.3.2 sees the shirt glow in its own colour.
+6. **DawnLib:** with DawnLib installed, no "Shared suit N has no shop selection node" lines in the log, and no "Shared suit" in the terminal store.
 
 ## New in 0.3.0 (automated checks only; check by hand)
 1. **Without MoreCompany:** the suit button is in the lower right of the main menu, and of the quick menu while it's open. Clicking opens the designer; the model can be dragged to turn; X, or closing the quick menu, closes it and wears the edited suit.
