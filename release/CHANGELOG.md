@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
+- **New look for the designer**, matching the game's own terminal: its font in capitals, one orange, black panels with thin frames, and the picked or hovered choice in orange with black text.
 - **Rainbow glow**: the button next to Glow has a new last choice, *Rainbow*: the part glows in a rainbow that flows up the suit, while the suit keeps its normal look and shading. Friends on Suit Tailor 0.3.2 or older see that part glow in its own colours instead.
 - With DawnLib installed, the log no longer fills with 64 "Shared suit N has no shop selection node" warnings: the shared-suit slots are registered with DawnLib, and stay out of the store.
 - Fixed: glow could turn the whole suit white in big modpacks. Some mods carry their own copy of the game's suit material, and Suit Tailor could pick one of those copies to paint on; it now always paints on the rack's own suit in a lobby.
 - Fixed: when a player joined, everyone in the Tailored Suit looked like the plain default suit again until they changed suits.
 - Fixed: a Masked copying a player in the Tailored Suit could show the wrong suit: when a Masked takes a player the game sets its suit before saying whose it is, so it could stay in the plain default design, and a slower paint job could finish last and win. A Masked now wears exactly the paint the player it copies is wearing, follows that player's design when it changes, and keeps the plain suit when it copies nobody.
+- Fixed: clicking the Tailored Suit sometimes did nothing until you had put on another suit first. The game ignores a click on the suit you already wear, and after someone joined you could still be "wearing" the Tailored Suit while looking like the plain suit. Clicking the Tailored Suit, or a shared suit, now always puts it on and paints it again for everyone.
+- Fixed: a Masked wearing one of the crew's shared suits now shows that suit's paint even if it was still being painted when the Masked appeared. A Masked copying an empty player slot is no longer painted as whoever had that slot before.
 - Fixed: unsaved changes to a suit were lost when you looked at My suits and went back to Presets (or the other way round). They now stay until you pick another suit.
 
 ## 0.3.2

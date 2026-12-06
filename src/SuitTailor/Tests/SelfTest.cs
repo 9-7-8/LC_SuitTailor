@@ -158,6 +158,7 @@ namespace SuitTailor
                 var m = p.thisPlayerModel.sharedMaterial;
                 return p.currentSuitID == Suits.SuitIndex && m != null && m.name == "SuitTailor suit" ? null : $"suit #{p.currentSuitID} (Tailored #{Suits.SuitIndex}), {m?.name}";
             });
+            yield return WearAgainTest();
             yield return MaskedTest();
             // rainbow glow (0.3.3): kept in share codes, painted as cycling glow, the texture really changes over time
             var rd = Design.Default(); rd.Name = "Rainbow test";
@@ -249,7 +250,66 @@ namespace SuitTailor
                     Destroy(m.gameObject);
                 }
             }
-            Destroy(hold);
+            // her friends session (2026-12-06): many Masked looked like the other player. With the other player's design
+            // the last one painted, Masked copying the host (in each order, and one wearing the host's suit with nobody to
+            // copy yet) must still wear the host's paint, never the other player's.
+            var host = players.FirstOrDefault(p => p.actualClientId == NetworkManager.ServerClientId);
+            var other = players.FirstOrDefault(p => p != host);
+            if (!IsHost)
+            {
+                var d2 = Design.Default(); d2.Name = "Masked test 2";
+                d2.Parts[Design.Shirt].A = new Color32(250, 220, 30, 255); d2.Parts[Design.Helmet].A = new Color32(250, 220, 30, 255);
+                Library.WearForTest(d2);
+                Suits.ApplyAll();
+            }
+            yield return new WaitForSecondsRealtime(5f);
+            if (host != null && other != null)
+            {
+                Check("Masked: the other player's new design arrived last and differs from the host's", () =>
+                    other.thisPlayerModel.sharedMaterial?.name == "SuitTailor suit" && other.thisPlayerModel.sharedMaterial != host.thisPlayerModel.sharedMaterial ? null
+                    : $"other {other.thisPlayerModel.sharedMaterial?.name}, same as host {other.thisPlayerModel.sharedMaterial == host.thisPlayerModel.sharedMaterial}");
+                hold = new GameObject("ST-MaskedTest2"); hold.SetActive(false);
+                foreach (var order in new[] { "game (host side)", "game (client side) and Mirage", "suit with nobody yet" })
+                {
+                    var m = Instantiate(prefab.gameObject, hold.transform).GetComponent<MaskedPlayerEnemy>();
+                    if (order.StartsWith("game (host")) { m.SetSuit(host.currentSuitID); yield return new WaitForSecondsRealtime(0.5f); m.mimickingPlayer = host; Suits.PaintMasked(m); }
+                    else if (order.StartsWith("game (client")) { m.mimickingPlayer = host; m.SetSuit(host.currentSuitID); Suits.PaintMasked(m); }
+                    else m.SetSuit(host.currentSuitID);
+                    yield return new WaitForSecondsRealtime(3f);
+                    bool none = order.StartsWith("suit with");
+                    Check($"Masked copying the host ({order}) wears {(none ? "the plain suit, not the other player's paint" : "the host's paint, not the other player's")}", () =>
+                    {
+                        var want = host.thisPlayerModel.sharedMaterial;
+                        var bad = new[] { m.rendererLOD0, m.rendererLOD1, m.rendererLOD2 }.Where(r => r != null && (none ? r.sharedMaterial == null || r.sharedMaterial.name == "SuitTailor suit" : r.sharedMaterial != want)).Select(r => r.sharedMaterial == other.thisPlayerModel.sharedMaterial ? "THE OTHER PLAYER'S" : r.sharedMaterial?.name ?? "none").ToList();
+                        return bad.Count == 0 ? null : $"wears {string.Join("/", bad)}";
+                    });
+                    Destroy(m.gameObject);
+                }
+                Destroy(hold);
+            }
+            else Check("Masked: found the host and the other player", () => "no");
+        }
+
+        /// <summary>Her friends session (2026-12-05): clicking the Tailored Suit did nothing until another suit was put on
+        /// first, because the game skips the suit you already wear and a join had reset the paint. The host "wears" the
+        /// Tailored Suit in the plain look (both sides reset it), then clicks it: it must be worn and painted on both sides.</summary>
+        IEnumerator WearAgainTest()
+        {
+            var tailored = Rack.FirstOrDefault(s => s.syncedSuitID.Value == Suits.SuitIndex);
+            var host = StartOfRound.Instance.allPlayerScripts.FirstOrDefault(p => p != null && p.isPlayerControlled && p.actualClientId == NetworkManager.ServerClientId);
+            if (tailored == null || host == null) { Check("wear again: Tailored Suit and host found", () => "no"); yield break; }
+            var plain = List[Suits.SuitIndex].suitMaterial;
+            foreach (var r in new[] { host.thisPlayerModel, host.thisPlayerModelLOD1, host.thisPlayerModelLOD2, host.thisPlayerModelArms }) if (r != null) r.sharedMaterial = plain;
+            Check("wear again: the host wears the Tailored Suit in the plain look (the 0.3.2 state)", () =>
+                host.currentSuitID == Suits.SuitIndex && host.thisPlayerModel.sharedMaterial == plain ? null : $"suit #{host.currentSuitID}, {host.thisPlayerModel.sharedMaterial?.name}");
+            yield return new WaitForSecondsRealtime(3f);
+            if (IsHost) tailored.SwitchSuitToThis(host);
+            yield return new WaitForSecondsRealtime(4f);
+            Check($"wear again: clicking the Tailored Suit already worn puts it on painted ({(IsHost ? "host's own view" : "seen from the client")})", () =>
+            {
+                var m = host.thisPlayerModel.sharedMaterial;
+                return host.currentSuitID == Suits.SuitIndex && m != null && m.name == "SuitTailor suit" && host.thisPlayerModelArms.sharedMaterial == m ? null : $"suit #{host.currentSuitID}, {m?.name}";
+            });
         }
 
         /// <summary>Pages the rack to the shared suits the way a player would (TooManySuits' arrow, if it's installed),

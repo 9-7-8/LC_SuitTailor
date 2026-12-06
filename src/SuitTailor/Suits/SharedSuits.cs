@@ -283,6 +283,7 @@ namespace SuitTailor
                 var trigger = rack.GetComponent<InteractTrigger>();
                 if (trigger != null) trigger.hoverTip = "Change: " + name;
             }
+            Suits.RepaintMasksInSuit(id, m);
             var sor = StartOfRound.Instance;
             if (sor == null) return;
             foreach (var p in sor.allPlayerScripts)

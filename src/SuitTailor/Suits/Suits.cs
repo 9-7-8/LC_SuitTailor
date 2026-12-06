@@ -35,6 +35,8 @@ namespace SuitTailor
         {
             if (p == null) return null;
             if (p == GameNetworkManager.Instance?.localPlayerController) return Library.Worn;
+            // an empty player slot keeps the client id of whoever had it last (or 0, the host's): never paint it as them
+            if (!p.isPlayerControlled && !p.isPlayerDead) return null;
             return Net.DesignOf(p.actualClientId) ?? Design.Default();
         }
 
@@ -119,6 +121,19 @@ namespace SuitTailor
             if (p.currentSuitID == SuitIndex && own != null && own.name == "SuitTailor suit") { Wear(own); return; }
             var d = DesignFor(p);
             if (d != null) Painter.Request(d, Wear);
+        }
+
+        /// <summary>A shared suit slot's paint arrived or changed: Masked wearing that slot (copying whoever wears it) follow.
+        /// The game gave them the slot's material at SetSuit time, which may still have been the plain one.</summary>
+        public static void RepaintMasksInSuit(int suitId, Material m)
+        {
+            if (m == null) return;
+            foreach (var kv in masks.Where(k => k.Key != null && k.Value.Suit == suitId).ToList())
+            {
+                kv.Value.Job = ++jobs;
+                foreach (var r in new[] { kv.Key.rendererLOD0, kv.Key.rendererLOD1, kv.Key.rendererLOD2 })
+                    if (r != null) r.sharedMaterial = m;
+            }
         }
 
         /// <summary>A player's design arrived or changed: Masked copying them follow.</summary>

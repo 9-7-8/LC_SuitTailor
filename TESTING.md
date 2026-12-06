@@ -3,7 +3,7 @@
 2026-11-27: The user tried it in game (menu, designing, presets, wearing it on the ship) and says it works great; scrolling, arrow keys and the backpack band were fixed after her feedback.
 Still unconfirmed: the **multiplayer** section below (needs a friend with the mod).
 
-## Unreleased fixes after 0.3.2 (automated checks only; check by hand)
+## New in 0.4.0 (automated checks only; check by hand)
 1. **Glow in the big pack:** in the friends pack, a suit with a glowing part glows only on that part, not white all over (look in a lobby, ship lights off). Log: `now painting onto 'DefaultPlayerSuit' (Rack; ...)`.
 2. **Someone joins:** wear the Tailored Suit, then have a friend join: you keep your design on both screens.
 3. **Unsaved edits:** change a preset, open My suits, go back to Presets: the changes are still there. Picking another suit drops them.
@@ -11,6 +11,7 @@ Still unconfirmed: the **multiplayer** section below (needs a friend with the mo
 5. **Rainbow glow:** set Glow on the shirt, press the button next to it until it says *Rainbow*: in a lobby with the lights off, the shirt glows in moving rainbow colours; the rest of the suit looks as before. A friend on 0.3.2 sees the shirt glow in its own colour.
 6. **DawnLib:** with DawnLib installed, no "Shared suit N has no shop selection node" lines in the log, and no "Shared suit" in the terminal store.
 7. **Masked (friends session 2026-12-05: every Masked looked like one player):** both players in the Tailored Suit in different designs, with Mirage: a Masked copying you wears your design, one copying the other player wears theirs, on both screens. Same with a player killed by a Masked (the one that rises wears that player's design).
+8. **Wear again (her report 2026-12-06):** after a friend joins, click the Tailored Suit on the rack: it is put on in your design straight away, no other suit needed first.
 
 ## New in 0.3.0 (automated checks only; check by hand)
 1. **Without MoreCompany:** the suit button is in the lower right of the main menu, and of the quick menu while it's open. Clicking opens the designer; the model can be dragged to turn; X, or closing the quick menu, closes it and wears the edited suit.
@@ -52,7 +53,7 @@ Still unconfirmed: the **multiplayer** section below (needs a friend with the mo
 ## Logs to send me
 `[ST]` lines in BepInEx/LogOutput.log.
 
-## Every test run (30)
+## Every test run (33)
 
 These are our own automated checks, plus hand play where the rows say so. "2 copies" means two copies of the game on one PC driven by a test plugin, not two people. Nobody has played it in multiplayer yet.
 
@@ -89,3 +90,5 @@ These are our own automated checks, plus hand play where the rows say so. "2 cop
 | 2026-12-04 | 0.3.2 + unreleased rainbow glow and DawnLib (Debug) | v81 | 2 (automated, LAN) | More Suits, TooManySuits, DawnLib (no MoreCompany) | Self-test with rainbow glow and DawnLib checks ([logs](test-logs/2026-12-04-automated-2client-lan-rainbow-dawnlib/summary.md)) | 30 of 30 on host and client; no DawnLib shared-suit warnings |
 | 2026-12-05 | 0.3.2 + unreleased opaque panel (Debug) | v81 | 1 (automated) | none (no MoreCompany) | Main-menu test (`--st-ui`) after making the designer panel opaque black (the menu logo showed through it) ([logs](test-logs/2026-12-05-ui-test-opaque-panel/)) | 17 of 17; Blame Finder: 1 game error (IngamePlayerSettings at start-up, no mod code) |
 | 2026-12-06 | master + Masked fix (unreleased) | v81 | 2 copies (LAN) | More Suits, TooManySuits, DawnLib (no MoreCompany, no Mirage) | Self-test with new Masked checks: a Masked copy takes each player in the game's order and in Mirage's order (test-logs/2026-12-06-automated-2client-lan-masked) | 37 of 37 on each side; smoke test 0 differences |
+| 2026-12-06 | 0.4.0 (before release; Debug, still named 0.3.2) | v81 | 2 copies (LAN) | Core essentials (MoreCompany, Modpack Harmonizer 0.1.11 and the rest), More Suits, TooManySuits, DawnLib (no Mirage) | Self-test with new checks: clicking the Tailored Suit already worn (plain look) puts it on painted on both sides; Masked copying the host after the other player's design was painted last wear the host's paint ([logs](test-logs/2026-12-06-automated-2client-lan-0.4.0/summary.md)) | 32 of 32 on each side; smoke test 0 differences; Blame Finder: no mod errors |
+| 2026-12-06 | 0.4.0 (before release; Debug) | v81 | 1 (automated) | Same without MoreCompany | Main-menu test (`--st-ui`) ([logs](test-logs/2026-12-06-ui-test-0.4.0/)) | 17 of 17; Blame Finder: 1 game error at start-up, no mod code |

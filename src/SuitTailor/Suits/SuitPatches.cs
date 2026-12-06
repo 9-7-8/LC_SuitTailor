@@ -36,6 +36,27 @@ namespace SuitTailor
         }
     }
 
+    /// <summary>The game ignores a click on the suit you already wear (SwitchSuitToThis checks currentSuitID). In 0.3.2 a
+    /// player joining reset everyone in the Tailored Suit to the plain look while they still "wore" it, so clicking it
+    /// did nothing until another suit was put on first (her friends session, 2026-12-05). Clicking one of our suits now
+    /// always puts it on again: painted here, and sent to everyone so they repaint too.</summary>
+    [HarmonyPatch(typeof(UnlockableSuit), nameof(UnlockableSuit.SwitchSuitToThis))]
+    internal static class WearAgainPatch
+    {
+        static void Prefix(UnlockableSuit __instance, PlayerControllerB playerWhoTriggered)
+        {
+            try
+            {
+                var p = playerWhoTriggered != null ? playerWhoTriggered : GameNetworkManager.Instance?.localPlayerController;
+                int id = __instance.suitID;
+                if (p == null || id < 0 || p.currentSuitID != id || (id != Suits.SuitIndex && !SharedSuits.IsSlot(id))) return;
+                UnlockableSuit.SwitchSuitForPlayer(p, id, false);   // SwitchSuitPatch paints the Tailored Suit; a slot's material is already painted
+                __instance.SwitchSuitServerRpc((int)p.playerClientId);
+            }
+            catch (Exception e) { Plugin.Log.LogError($"[ST] {e}"); }
+        }
+    }
+
     /// <summary>Suits are (re)hung on the rack after they spawn or someone buys one: repaint ours.</summary>
     [HarmonyPatch(typeof(StartOfRound), nameof(StartOfRound.PositionSuitsOnRack))]
     internal static class RackSuitPatch
