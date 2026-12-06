@@ -82,6 +82,15 @@ namespace SuitTailor
             WornChanged?.Invoke();
         }
 
+#if DEBUG
+        /// <summary>Self-test only: wear a design without saving it (both test copies share the real designs.json).</summary>
+        internal static void WearForTest(Design d)
+        {
+            Worn = d.Clone();
+            WornChanged?.Invoke();
+        }
+
+#endif
         /// <summary>A name not already used in "my suits".</summary>
         public static string FreeName(string want)
         {

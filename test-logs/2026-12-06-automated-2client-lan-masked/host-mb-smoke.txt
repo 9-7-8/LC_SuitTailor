@@ -1,0 +1,84 @@
+DONE
+3 exceptions, 1 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   13.7 s  OK   reached the main menu (LAN mode)
+   13.7 s  OK   Steam is off (LAN mode)
+   33.8 s  OK   hosting a LAN lobby on 127.0.0.1, in the ship
+   59.9 s  OK   the client joined (players connected: 2)
+  110.4 s  OK   landed on 41 Experimentation (interior built: True)
+  150.4 s  OK   found a scrap item to collect: Easter egg
+  155.5 s  OK   picked up Easter egg
+  162.5 s  OK   dropped Easter egg in the ship (in ship: True)
+  222.2 s  OK   pulled the lever: ship took off, back in orbit
+  237.2 s  OK   both players alive in orbit (host's view)
+  240.2 s  OK   the client left
+
+--- facts ---
+FACT game_version = 81
+FACT orbit.unspawned_nested_network_objects = 
+FACT orbit_start.moon = 41 Experimentation
+FACT orbit_start.seed = 94441145
+FACT orbit_start.players = 2
+FACT orbit_start.scrap_on_moon = 0
+FACT orbit_start.scrap_on_moon_value = 0
+FACT orbit_start.scrap_in_ship = 0
+FACT orbit_start.items_total = 2
+FACT orbit_start.item_names = clipboard x1, Sticky note x1
+FACT orbit_start.enemies = 0
+FACT orbit_start.credits = 60
+FACT landed.moon = 41 Experimentation
+FACT landed.seed = 6519844
+FACT landed.players = 2
+FACT landed.scrap_on_moon = 13
+FACT landed.scrap_on_moon_value = 608
+FACT landed.scrap_in_ship = 0
+FACT landed.items_total = 18
+FACT landed.item_names = Apparatus x1, clipboard x1, Dust pan x1, Easter egg x1, Egg beater x1, Flask x2, Hive x1, Jar of pickles x1, Key x3, Large axle x2, Plastic fish x1, Sticky note x1, V-type engine x2
+FACT landed.enemies = 3
+FACT landed.credits = 60
+FACT collect.item = Easter egg
+FACT collect.value = 30
+FACT collect.held_by_host = True
+FACT collect.in_ship = True
+FACT before_leaving.moon = 41 Experimentation
+FACT before_leaving.seed = 6519844
+FACT before_leaving.players = 2
+FACT before_leaving.scrap_on_moon = 13
+FACT before_leaving.scrap_on_moon_value = 583
+FACT before_leaving.scrap_in_ship = 1
+FACT before_leaving.items_total = 19
+FACT before_leaving.item_names = Apparatus x1, Body x1, clipboard x1, Dust pan x1, Easter egg x1, Egg beater x1, Flask x2, Hive x1, Jar of pickles x1, Key x3, Large axle x2, Plastic fish x1, Sticky note x1, V-type engine x2
+FACT before_leaving.enemies = 3
+FACT before_leaving.credits = 60
+FACT orbit_end.moon = 41 Experimentation
+FACT orbit_end.seed = 6519844
+FACT orbit_end.players = 2
+FACT orbit_end.scrap_on_moon = 0
+FACT orbit_end.scrap_on_moon_value = 0
+FACT orbit_end.scrap_in_ship = 0
+FACT orbit_end.items_total = 2
+FACT orbit_end.item_names = clipboard x1, Sticky note x1
+FACT orbit_end.enemies = 0
+FACT orbit_end.credits = 60
+
+--- errors and exceptions ---
+[main menu] Exception: NullReferenceException: Object reference not set to an instance of an object
+    IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
+    UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:0)
+[collecting] Exception: NullReferenceException: Object reference not set to an instance of an object
+    UnityEngine.Rendering.HighDefinition.HDShadowManager.PrepareGPUShadowDatas (UnityEngine.Rendering.CullingResults cullResults, UnityEngine.Rendering.HighDefinition.HDCamera camera) (at <8b7437061aa547908b049cf960814f65>:0)
+    UnityEngine.Rendering.HighDefinition.HDRenderPipeline.PrepareLightsForGPU (UnityEngine.Rendering.CommandBuffer cmd, UnityEngine.Rendering.HighDefinition.HDCamera hdCamera, UnityEngine.Rendering.CullingResults cullResults, UnityEngine.Rendering.HighDefinition.HDProbeCullingResults hdProbeCullingResults, UnityEngine.Rendering.HighDefinition.DebugDisplaySettings debugDisplaySettings, UnityEngine.Rendering.HighDefinition.AOVRequestData aovRequest) (at <8b7437061aa547908b049cf960814f65>:0)
+    UnityEngine.Rendering.HighDefinition.HDRenderPipeline.ExecuteRenderRequest (UnityEngine.Rendering.HighDefinition.HDRenderPipeline+RenderRequest renderRequest, UnityEngine.Rendering.ScriptableRenderContext renderContext, UnityEngine.Rendering.CommandBuffer cmd, UnityEngine.Rendering.HighDefinition.AOVRequestData aovRequest) (at <8b7437061aa547908b049cf960814f65>:0)
+    UnityEngine.Rendering.HighDefinition.HDRenderPipeline.Render (UnityEngine.Rendering.ScriptableRenderContext renderContext, System.Collections.Generic.List`1[T] cameras) (at <8b7437061aa547908b049cf960814f65>:0)
+    UnityEngine.Rendering.RenderPipeline.InternalRender (UnityEngine.Rendering.ScriptableRenderContext context, System.Collections.Generic.List`1[T] cameras) (at <c39a522eee05469b8171a6cfeb646c59>:0)
+    UnityEngine.Rendering.RenderPipelineManager.DoRenderLoop_Internal (UnityEngine.Rendering.RenderPipelineAsset pipe, System.IntPtr loopPtr, UnityEngine.Object renderRequest) (at <c39a522eee05469b8171a6cfeb646c59>:0)
+[collecting] Exception: NullReferenceException: Object reference not set to an instance of an object
+    UnityEngine.Rendering.HighDefinition.HDShadowManager.PrepareGPUShadowDatas (UnityEngine.Rendering.CullingResults cullResults, UnityEngine.Rendering.HighDefinition.HDCamera camera) (at <8b7437061aa547908b049cf960814f65>:0)
+    UnityEngine.Rendering.HighDefinition.HDRenderPipeline.PrepareLightsForGPU (UnityEngine.Rendering.CommandBuffer cmd, UnityEngine.Rendering.HighDefinition.HDCamera hdCamera, UnityEngine.Rendering.CullingResults cullResults, UnityEngine.Rendering.HighDefinition.HDProbeCullingResults hdProbeCullingResults, UnityEngine.Rendering.HighDefinition.DebugDisplaySettings debugDisplaySettings, UnityEngine.Rendering.HighDefinition.AOVRequestData aovRequest) (at <8b7437061aa547908b049cf960814f65>:0)
+    UnityEngine.Rendering.HighDefinition.HDRenderPipeline.ExecuteRenderRequest (UnityEngine.Rendering.HighDefinition.HDRenderPipeline+RenderRequest renderRequest, UnityEngine.Rendering.ScriptableRenderContext renderContext, UnityEngine.Rendering.CommandBuffer cmd, UnityEngine.Rendering.HighDefinition.AOVRequestData aovRequest) (at <8b7437061aa547908b049cf960814f65>:0)
+    UnityEngine.Rendering.HighDefinition.HDRenderPipeline.Render (UnityEngine.Rendering.ScriptableRenderContext renderContext, System.Collections.Generic.List`1[T] cameras) (at <8b7437061aa547908b049cf960814f65>:0)
+    UnityEngine.Rendering.RenderPipeline.InternalRender (UnityEngine.Rendering.ScriptableRenderContext context, System.Collections.Generic.List`1[T] cameras) (at <c39a522eee05469b8171a6cfeb646c59>:0)
+    UnityEngine.Rendering.RenderPipelineManager.DoRenderLoop_Internal (UnityEngine.Rendering.RenderPipelineAsset pipe, System.IntPtr loopPtr, UnityEngine.Object renderRequest) (at <c39a522eee05469b8171a6cfeb646c59>:0)
+[ship leaving] Error: [Netcode-Server Sender=1] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectId:125] Destroy a spawned NetworkObject on a non-host client is not valid. Call Destroy or Despawn on the server/host instead.
+    

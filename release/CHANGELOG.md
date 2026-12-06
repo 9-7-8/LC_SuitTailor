@@ -5,6 +5,7 @@
 - With DawnLib installed, the log no longer fills with 64 "Shared suit N has no shop selection node" warnings: the shared-suit slots are registered with DawnLib, and stay out of the store.
 - Fixed: glow could turn the whole suit white in big modpacks. Some mods carry their own copy of the game's suit material, and Suit Tailor could pick one of those copies to paint on; it now always paints on the rack's own suit in a lobby.
 - Fixed: when a player joined, everyone in the Tailored Suit looked like the plain default suit again until they changed suits.
+- Fixed: a Masked copying a player in the Tailored Suit could show the wrong suit: when a Masked takes a player the game sets its suit before saying whose it is, so it could stay in the plain default design, and a slower paint job could finish last and win. A Masked now wears exactly the paint the player it copies is wearing, follows that player's design when it changes, and keeps the plain suit when it copies nobody.
 - Fixed: unsaved changes to a suit were lost when you looked at My suits and went back to Presets (or the other way round). They now stay until you pick another suit.
 
 ## 0.3.2

@@ -1,0 +1,59 @@
+Blame Finder 0.1.1 report
+Written 2026-12-06 07:22:56, 3 min 59 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 9.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  No mod named: 3 distinct errors, 4 times
+  In total: 4 errors (3 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 10 DLLs in 0.2 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+=== No mod named: 3 distinct errors, 4 times
+[1] NullReferenceException: 2 times, first seen on the moon (41 Experimentation) at 07:21:28
+    Exception from Unity's log: NullReferenceException: Object reference not set to an instance of an object
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack:
+      UnityEngine.Rendering.HighDefinition.HDShadowManager.PrepareGPUShadowDatas (UnityEngine.Rendering.CullingResults cullResults, UnityEngine.Rendering.HighDefinition.HDCamera camera) (at <8b7437061aa547908b049cf960814f65>:0)
+      UnityEngine.Rendering.HighDefinition.HDRenderPipeline.PrepareLightsForGPU (UnityEngine.Rendering.CommandBuffer cmd, UnityEngine.Rendering.HighDefinition.HDCamera hdCamera, UnityEngine.Rendering.CullingResults cullResults, UnityEngine.Rendering.HighDefinition.HDProbeCullingResults hdProbeCullingResults, UnityEngine.Rendering.HighDefinition.DebugDisplaySettings debugDisplaySettings, UnityEngine.Rendering.HighDefinition.AOVRequestData aovRequest) (at <8b7437061aa547908b049cf960814f65>:0)
+      UnityEngine.Rendering.HighDefinition.HDRenderPipeline.ExecuteRenderRequest (UnityEngine.Rendering.HighDefinition.HDRenderPipeline+RenderRequest renderRequest, UnityEngine.Rendering.ScriptableRenderContext renderContext, UnityEngine.Rendering.CommandBuffer cmd, UnityEngine.Rendering.HighDefinition.AOVRequestData aovRequest) (at <8b7437061aa547908b049cf960814f65>:0)
+      UnityEngine.Rendering.HighDefinition.HDRenderPipeline.Render (UnityEngine.Rendering.ScriptableRenderContext renderContext, System.Collections.Generic.List`1[T] cameras) (at <8b7437061aa547908b049cf960814f65>:0)
+      UnityEngine.Rendering.RenderPipeline.InternalRender (UnityEngine.Rendering.ScriptableRenderContext context, System.Collections.Generic.List`1[T] cameras) (at <c39a522eee05469b8171a6cfeb646c59>:0)
+      UnityEngine.Rendering.RenderPipelineManager.DoRenderLoop_Internal (UnityEngine.Rendering.RenderPipelineAsset pipe, System.IntPtr loopPtr, UnityEngine.Object renderRequest) (at <c39a522eee05469b8171a6cfeb646c59>:0)
+[2] NullReferenceException in IngamePlayerSettings.waitToLoadSettings (coroutine): 1 time, first seen starting up at 07:18:59
+    Exception from Unity's log: NullReferenceException: Object reference not set to an instance of an object
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack:
+      IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:0)
+[3] [Netcode-Server Sender=1] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectI…: 1 time, first seen while the ship was leaving 41 Experimentation at 07:22:22
+    Error from Unity's log: [Netcode-Server Sender=1] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectId:125] Destroy a spawned NetworkObject on a non-host client is not valid. Call Destroy or Despawn on the server/host instead.
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      Unity.Netcode.NetworkLog.LogErrorServerLocal (captured)
+      Unity.Netcode.ServerLogMessage.Handle (captured)
+      Unity.Netcode.NetworkMessageManager.ReceiveMessage (captured)
+      Unity.Netcode.NetworkMessageManager.HandleMessage (captured)
+      Unity.Netcode.NetworkMessageManager.ProcessIncomingMessageQueue (captured)
+      Unity.Netcode.NetworkManager.NetworkUpdate (captured)
+      Unity.Netcode.NetworkUpdateLoop.RunNetworkUpdateStage (captured)
+      Unity.Netcode.NetworkUpdateLoop+NetworkEarlyUpdate+<>c.<CreateLoopSystem>b__0_0 (captured)
+
+PLUGINS (9)
+  Blame Finder 0.1.1 (nine78.blamefinder) from BlameFinderTest
+  DawnLib 0.9.27 (com.github.teamxiaolan.dawnlib) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.Compatibility 0.9.27 (com.github.teamxiaolan.dawnlib.compatibility) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.DuskMod 0.9.27 (com.github.teamxiaolan.dawnlib.dusk) from TeamXiaolan-DawnLib 0.9.27
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  More Suits 1.5.4 (x753.More_Suits) from x753-More_Suits 1.5.4
+  PathfindingLib 2.4.2 (Zaggy1024.PathfindingLib) from Zaggy1024-PathfindingLib 2.4.2
+  Suit Tailor 0.3.2 (nine78.suittailor) from 9_7_8-SuitTailor 0.3.2
+  TooManySuits 2.0.4 (TooManySuits) from Verity-TooManySuits 2.0.4

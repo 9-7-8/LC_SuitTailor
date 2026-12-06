@@ -10,6 +10,7 @@ Still unconfirmed: the **multiplayer** section below (needs a friend with the mo
 4. **Suit after routing (her report 2026-12-04, gone since):** wear the Tailored Suit, route to another moon and land: it stays.
 5. **Rainbow glow:** set Glow on the shirt, press the button next to it until it says *Rainbow*: in a lobby with the lights off, the shirt glows in moving rainbow colours; the rest of the suit looks as before. A friend on 0.3.2 sees the shirt glow in its own colour.
 6. **DawnLib:** with DawnLib installed, no "Shared suit N has no shop selection node" lines in the log, and no "Shared suit" in the terminal store.
+7. **Masked (friends session 2026-12-05: every Masked looked like one player):** both players in the Tailored Suit in different designs, with Mirage: a Masked copying you wears your design, one copying the other player wears theirs, on both screens. Same with a player killed by a Masked (the one that rises wears that player's design).
 
 ## New in 0.3.0 (automated checks only; check by hand)
 1. **Without MoreCompany:** the suit button is in the lower right of the main menu, and of the quick menu while it's open. Clicking opens the designer; the model can be dragged to turn; X, or closing the quick menu, closes it and wears the edited suit.
@@ -51,7 +52,7 @@ Still unconfirmed: the **multiplayer** section below (needs a friend with the mo
 ## Logs to send me
 `[ST]` lines in BepInEx/LogOutput.log.
 
-## Every test run (29)
+## Every test run (30)
 
 These are our own automated checks, plus hand play where the rows say so. "2 copies" means two copies of the game on one PC driven by a test plugin, not two people. Nobody has played it in multiplayer yet.
 
@@ -87,3 +88,4 @@ These are our own automated checks, plus hand play where the rows say so. "2 cop
 | 2026-12-04 | 0.3.2 + unreleased fixes (Debug) | v81 | 2 (automated, LAN) | More Suits, TooManySuits (no MoreCompany) | Self-test with the new checks: rack material as paint template, still painted after a ship sync, unsaved edits kept across My suits / Presets ([logs](test-logs/2026-12-04-automated-2client-lan-5n-fixes/summary.md)) | 25 of 25 on host and client |
 | 2026-12-04 | 0.3.2 + unreleased rainbow glow and DawnLib (Debug) | v81 | 2 (automated, LAN) | More Suits, TooManySuits, DawnLib (no MoreCompany) | Self-test with rainbow glow and DawnLib checks ([logs](test-logs/2026-12-04-automated-2client-lan-rainbow-dawnlib/summary.md)) | 30 of 30 on host and client; no DawnLib shared-suit warnings |
 | 2026-12-05 | 0.3.2 + unreleased opaque panel (Debug) | v81 | 1 (automated) | none (no MoreCompany) | Main-menu test (`--st-ui`) after making the designer panel opaque black (the menu logo showed through it) ([logs](test-logs/2026-12-05-ui-test-opaque-panel/)) | 17 of 17; Blame Finder: 1 game error (IngamePlayerSettings at start-up, no mod code) |
+| 2026-12-06 | master + Masked fix (unreleased) | v81 | 2 copies (LAN) | More Suits, TooManySuits, DawnLib (no MoreCompany, no Mirage) | Self-test with new Masked checks: a Masked copy takes each player in the game's order and in Mirage's order (test-logs/2026-12-06-automated-2client-lan-masked) | 37 of 37 on each side; smoke test 0 differences |
