@@ -49,6 +49,7 @@ namespace SuitTailor
                 foreach (var r in new[] { p.thisPlayerModel, p.thisPlayerModelLOD1, p.thisPlayerModelLOD2, p.thisPlayerModelArms })
                     if (r != null) r.sharedMaterial = m;
                 if (p.deadBody != null) PaintBody(p.deadBody, m);
+                RepaintMasksOf(p);
             });
         }
 
@@ -77,16 +78,57 @@ namespace SuitTailor
                 if (r.sharedMaterial != null && (r.sharedMaterial == item?.suitMaterial || r.sharedMaterial.name.StartsWith("SuitTailor"))) r.sharedMaterial = m;
         }
 
-        public static void PaintMasked(MaskedPlayerEnemy masked)
+        // Masked in the Tailored Suit: which suit each was last given, and which player's paint that was meant for. A
+        // paint job finishing late only counts if it is still the latest one for that Masked.
+        class MaskedLook { public int Suit; public PlayerControllerB For; public int Job; }
+        static readonly System.Collections.Generic.Dictionary<MaskedPlayerEnemy, MaskedLook> masks = new System.Collections.Generic.Dictionary<MaskedPlayerEnemy, MaskedLook>();
+        static int jobs;
+
+        /// <summary>The game's SetSuit was called on a Masked (MaskedSuitPatch).</summary>
+        public static void MaskedSuitSet(MaskedPlayerEnemy masked, int suitId)
         {
             if (masked == null) return;
-            var d = DesignFor(masked.mimickingPlayer) ?? Design.Default();
-            Painter.Request(d, m =>
+            foreach (var k in masks.Keys.Where(k => k == null).ToList()) masks.Remove(k);
+            if (!masks.TryGetValue(masked, out var look)) masks[masked] = look = new MaskedLook();
+            look.Suit = suitId;
+            look.For = null;
+            look.Job = ++jobs;   // anything still being painted for an earlier suit is dropped
+            PaintMasked(masked);
+        }
+
+        /// <summary>Paints a Masked in the Tailored Suit the way the player it copies looks right now. The game's own
+        /// order matters here: when a Masked takes a player, the game calls SetSuit before it sets mimickingPlayer, so
+        /// this runs again once the player is known (SetEnemyOutside, MaskedOutsidePatch) and whenever that player's
+        /// design arrives or changes (Net). Without a player there's nothing to copy: it keeps the plain suit the game
+        /// gave it.</summary>
+        public static void PaintMasked(MaskedPlayerEnemy masked)
+        {
+            if (masked == null || SuitIndex < 0 || !masks.TryGetValue(masked, out var look) || look.Suit != SuitIndex) return;
+            var p = masked.mimickingPlayer;
+            if (p == null || p == look.For) return;
+            look.For = p;
+            int job = look.Job = ++jobs;
+            void Wear(Material m)
             {
-                if (masked == null) return;
+                if (masked == null || m == null || look.Job != job || masked.mimickingPlayer != p) return;
                 foreach (var r in new[] { masked.rendererLOD0, masked.rendererLOD1, masked.rendererLOD2 })
                     if (r != null) r.sharedMaterial = m;
-            });
+            }
+            // the player in the same suit already wears their painted suit: that's exactly what to copy
+            var own = p.thisPlayerModel != null ? p.thisPlayerModel.sharedMaterial : null;
+            if (p.currentSuitID == SuitIndex && own != null && own.name == "SuitTailor suit") { Wear(own); return; }
+            var d = DesignFor(p);
+            if (d != null) Painter.Request(d, Wear);
+        }
+
+        /// <summary>A player's design arrived or changed: Masked copying them follow.</summary>
+        public static void RepaintMasksOf(PlayerControllerB p)
+        {
+            foreach (var kv in masks.Where(k => k.Key != null && k.Key.mimickingPlayer == p).ToList())
+            {
+                kv.Value.For = null;
+                PaintMasked(kv.Key);
+            }
         }
     }
 }

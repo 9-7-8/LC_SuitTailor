@@ -69,7 +69,18 @@ namespace SuitTailor
     {
         static void Postfix(MaskedPlayerEnemy __instance, int suitId)
         {
-            if (suitId == Suits.SuitIndex) Suits.PaintMasked(__instance);
+            try { Suits.MaskedSuitSet(__instance, suitId); } catch (Exception e) { Plugin.Log.LogError($"[ST] {e}"); }
+        }
+    }
+
+    /// <summary>When a Masked takes a player, the game calls SetSuit first and sets mimickingPlayer after, then calls
+    /// SetEnemyOutside (Mirage does the same): paint it again now that the player is known.</summary>
+    [HarmonyPatch(typeof(MaskedPlayerEnemy), nameof(MaskedPlayerEnemy.SetEnemyOutside))]
+    internal static class MaskedOutsidePatch
+    {
+        static void Postfix(MaskedPlayerEnemy __instance)
+        {
+            try { Suits.PaintMasked(__instance); } catch (Exception e) { Plugin.Log.LogError($"[ST] {e}"); }
         }
     }
 }

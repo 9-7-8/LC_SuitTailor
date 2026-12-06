@@ -158,6 +158,7 @@ namespace SuitTailor
                 var m = p.thisPlayerModel.sharedMaterial;
                 return p.currentSuitID == Suits.SuitIndex && m != null && m.name == "SuitTailor suit" ? null : $"suit #{p.currentSuitID} (Tailored #{Suits.SuitIndex}), {m?.name}";
             });
+            yield return MaskedTest();
             // rainbow glow (0.3.3): kept in share codes, painted as cycling glow, the texture really changes over time
             var rd = Design.Default(); rd.Name = "Rainbow test";
             rd.Parts[Design.Shirt].Glow = 1f; rd.Parts[Design.Shirt].GlowOn = GlowOn.Rainbow;
@@ -194,6 +195,61 @@ namespace SuitTailor
             else Note("DawnLib isn't installed");
             if (!MoreCompanyUi.Present) yield return UiTest.QuickMenu(this);
             Write(true);
+        }
+
+        /// <summary>Masked copying a player in the Tailored Suit wear that player's own paint (her friends session,
+        /// 2026-12-05: every Masked looked like one player). Both players put on the Tailored Suit in different designs;
+        /// then, on each side, a Masked body (the network prefab, copied under an inactive parent: never spawned) takes
+        /// each player in the game's order (SetSuit, then mimickingPlayer, then SetEnemyOutside) and in Mirage's order
+        /// (mimickingPlayer, then SetSuit).</summary>
+        IEnumerator MaskedTest()
+        {
+            var local = GameNetworkManager.Instance.localPlayerController;
+            var tailored = Rack.FirstOrDefault(s => s.syncedSuitID.Value == Suits.SuitIndex);
+            if (!IsHost)
+            {
+                if (tailored != null) tailored.SwitchSuitToThis(local);
+                var d = Design.Default(); d.Name = "Masked test";
+                d.Parts[Design.Shirt].A = new Color32(40, 200, 250, 255); d.Parts[Design.Pants].A = new Color32(40, 200, 250, 255);
+                Library.WearForTest(d);
+                Suits.ApplyAll();
+            }
+            yield return new WaitForSecondsRealtime(6f);
+            var players = StartOfRound.Instance.allPlayerScripts.Where(p => p != null && p.isPlayerControlled).ToList();
+            Check("Masked: both players wear the Tailored Suit in different paint", () =>
+                players.Count == 2 && players.All(p => p.currentSuitID == Suits.SuitIndex && p.thisPlayerModel.sharedMaterial?.name == "SuitTailor suit")
+                && players[0].thisPlayerModel.sharedMaterial != players[1].thisPlayerModel.sharedMaterial ? null
+                : string.Join(", ", players.Select(p => $"#{p.playerClientId} suit {p.currentSuitID} {p.thisPlayerModel.sharedMaterial?.name}")));
+            MaskedPlayerEnemy prefab = null;
+            foreach (var np in NetworkManager.Singleton.NetworkConfig.Prefabs.Prefabs)
+                if (np?.Prefab != null && (prefab = np.Prefab.GetComponent<MaskedPlayerEnemy>()) != null) break;
+            if (prefab == null) { Check("Masked: found the Masked prefab", () => "no"); yield break; }
+            var hold = new GameObject("ST-MaskedTest"); hold.SetActive(false);
+            foreach (var p in players)
+            {
+                foreach (var mirageOrder in new[] { false, true })
+                {
+                    var m = Instantiate(prefab.gameObject, hold.transform).GetComponent<MaskedPlayerEnemy>();
+                    if (mirageOrder) { m.mimickingPlayer = p; m.SetSuit(p.currentSuitID); }
+                    else
+                    {
+                        m.SetSuit(p.currentSuitID);                       // the game: suit first...
+                        yield return new WaitForSecondsRealtime(0.5f);
+                        m.mimickingPlayer = p;                            // ...then the player, then SetEnemyOutside
+                        Suits.PaintMasked(m);                             // = MaskedOutsidePatch (SetEnemyOutside can't run on an unspawned copy)
+                    }
+                    yield return new WaitForSecondsRealtime(3f);          // anything still painting has finished
+                    var who = p == local ? "you" : "the other player";
+                    Check($"Masked ({(mirageOrder ? "Mirage's" : "the game's")} order) copying {who} wears that player's own paint", () =>
+                    {
+                        var want = p.thisPlayerModel.sharedMaterial;
+                        var bad = new[] { m.rendererLOD0, m.rendererLOD1, m.rendererLOD2 }.Where(r => r != null && r.sharedMaterial != want).Select(r => r.sharedMaterial?.name ?? "none").ToList();
+                        return bad.Count == 0 ? null : $"wears {string.Join("/", bad)}, player wears {want?.name}";
+                    });
+                    Destroy(m.gameObject);
+                }
+            }
+            Destroy(hold);
         }
 
         /// <summary>Pages the rack to the shared suits the way a player would (TooManySuits' arrow, if it's installed),
