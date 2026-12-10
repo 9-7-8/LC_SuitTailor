@@ -1,0 +1,45 @@
+ALL PASSED: 43 passed  (2026-12-09 22:18:30, Suit Tailor 0.4.1, host)
+NOTE  saved suits here: 1; More Suits: True; TooManySuits: True
+PASS  suits are painted onto the rack's own suit material (other mods' copies can't glow)
+PASS  shared slots registered after every other suit
+PASS  the shared slots are never unlocked (not spawned or saved by the game)
+PASS  every player's saved suits are on the rack (2)
+PASS  they come after every other suit
+PASS  each rack suit shows its painted design
+PASS  each rack suit is named after its design
+PASS  rack: paging the rack shows the shared suits
+PASS  host: the client is drawn in the shared suit they put on
+PASS  a newly saved suit shows up on the rack (3)
+PASS  it hangs last
+PASS  it shows its painted design
+PASS  rack-after-save: paging the rack shows the shared suits
+PASS  a suit nobody shares or wears any more comes down
+PASS  one still worn stays up
+PASS  after a ship sync (someone joining), the host in the Tailored Suit is still painted
+PASS  wear again: the host wears the Tailored Suit in the plain look (the 0.3.2 state)
+PASS  wear again: clicking the Tailored Suit already worn puts it on painted (host's own view)
+PASS  Masked: both players wear the Tailored Suit in different paint
+PASS  Masked (the game's order) copying you wears that player's own paint
+PASS  Masked (Mirage's order) copying you wears that player's own paint
+PASS  Masked (the game's order) copying the other player wears that player's own paint
+PASS  Masked (Mirage's order) copying the other player wears that player's own paint
+PASS  Masked: the other player's new design arrived last and differs from the host's
+PASS  Masked copying the host (game (host side)) wears the host's paint, not the other player's
+PASS  Masked copying the host (game (client side) and Mirage) wears the host's paint, not the other player's
+PASS  Masked copying the host (suit with nobody yet) wears the plain suit, not the other player's paint
+PASS  rainbow glow: the share code keeps it
+PASS  rainbow glow: the shirt's glow texels cycle, none fixed
+PASS  rainbow glow: the glow texture changes colour over time
+PASS  rainbow glow: the suit keeps the game's own shader
+PASS  DawnLib: the shared suit slots are registered (no warning) and not for sale
+PASS  quick menu closed: no suit button
+PASS  quick-menu: Suit Tailor's own button is showing
+PASS  quick-menu: it's in the lower right, like MoreCompany's
+PASS  quick-menu: clicking it opens the designer
+PASS  quick-menu: the button hides while it's open
+PASS  quick-menu: the preview shows the player model in the worn suit
+PASS  quick-menu: every text is in the game's terminal font, in capitals
+PASS  quick-menu: every text is the orange (black when selected, 40% when it can't be used)
+PASS  quick-menu: unsaved edits survive switching to My suits and back to Presets
+PASS  quick-menu: closing it brings the button back
+PASS  closing the quick menu closes the designer and hides the button

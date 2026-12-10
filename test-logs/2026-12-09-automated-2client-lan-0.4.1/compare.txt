@@ -1,0 +1,70 @@
+info      before_leaving.credits: host 60 | client 60
+info      before_leaving.doors: host 13 doors, 3 locked, 0 open | client 13 doors, 3 locked, 0 open
+info      before_leaving.enemies: host 5 | client 5
+info      before_leaving.facility_power: host True | client True
+SAME      before_leaving.item_names: host Apparatus x1, Big bolt x4, Body x1, Bottles x2, clipboard x1, Dust pan x1, Hive x2, Key x5, Metal sheet x2, Ring x1, Sticky note x1, V-type engine x1 | client Apparatus x1, Big bolt x4, Body x1, Bottles x2, clipboard x1, Dust pan x1, Hive x2, Key x5, Metal sheet x2, Ring x1, Sticky note x1, V-type engine x1
+SAME      before_leaving.items_total: host 22 | client 22
+SAME      before_leaving.moon: host 41 Experimentation | client 41 Experimentation
+SAME      before_leaving.players: host 2 | client 2
+SAME      before_leaving.quota: host 130 (fulfilled 0, days left 3) | client 130 (fulfilled 0, days left 3)
+SAME      before_leaving.scrap_in_ship: host 1 | client 1
+SAME      before_leaving.scrap_on_moon: host 14 | client 14
+SAME      before_leaving.scrap_on_moon_value: host 571 | client 571
+SAME      before_leaving.seed: host 74560094 | client 74560094
+info      before_leaving.ship: host landed True, in orbit False, leaving False | client landed True, in orbit False, leaving False
+SAME      before_leaving.weather: host None | client None
+info      client_dead.spectating: host - | client host
+info      client_menu.network_prefabs: host - | client 288 (config hash now 2294774595573659371, cached none)
+info      collect.held_by_host: host True | client -
+info      collect.in_ship: host True | client -
+info      collect.item: host Big bolt | client -
+info      collect.scrap_in_ship_seen_by_client: host - | client Big bolt
+info      collect.value: host 20 | client -
+info      game_version: host 81 | client 81
+info      host_orbit.network_prefabs: host 288 (config hash now 2294774595573659371, cached none) | client -
+info      landed.credits: host 60 | client 60
+info      landed.doors: host 13 doors, 3 locked, 0 open | client 13 doors, 3 locked, 0 open
+info      landed.enemies: host 3 | client 3
+info      landed.facility_power: host True | client True
+SAME      landed.item_names: host Apparatus x1, Big bolt x4, Bottles x2, clipboard x1, Dust pan x1, Hive x2, Key x5, Metal sheet x2, Ring x1, Sticky note x1, V-type engine x1 | client Apparatus x1, Big bolt x4, Bottles x2, clipboard x1, Dust pan x1, Hive x2, Key x5, Metal sheet x2, Ring x1, Sticky note x1, V-type engine x1
+SAME      landed.items_total: host 21 | client 21
+SAME      landed.moon: host 41 Experimentation | client 41 Experimentation
+SAME      landed.players: host 2 | client 2
+SAME      landed.quota: host 130 (fulfilled 0, days left 3) | client 130 (fulfilled 0, days left 3)
+SAME      landed.scrap_in_ship: host 0 | client 0
+SAME      landed.scrap_on_moon: host 14 | client 14
+SAME      landed.scrap_on_moon_value: host 586 | client 586
+SAME      landed.seed: host 74560094 | client 74560094
+info      landed.ship: host landed True, in orbit False, leaving False | client landed True, in orbit False, leaving False
+SAME      landed.weather: host None | client None
+info      orbit.unspawned_nested_network_objects: host  | client -
+info      orbit_end.credits: host 60 | client 60
+info      orbit_end.doors: host 0 doors, 0 locked, 0 open | client 0 doors, 0 locked, 0 open
+info      orbit_end.enemies: host 0 | client 0
+info      orbit_end.facility_power: host (no breaker) | client (no breaker)
+SAME      orbit_end.item_names: host Big bolt x1, clipboard x1, Sticky note x1 | client Big bolt x1, clipboard x1, Sticky note x1
+SAME      orbit_end.items_total: host 3 | client 3
+SAME      orbit_end.moon: host 41 Experimentation | client 41 Experimentation
+SAME      orbit_end.players: host 2 | client 2
+SAME      orbit_end.quota: host 130 (fulfilled 0, days left 2) | client 130 (fulfilled 0, days left 2)
+SAME      orbit_end.scrap_in_ship: host 1 | client 1
+SAME      orbit_end.scrap_on_moon: host 0 | client 0
+SAME      orbit_end.scrap_on_moon_value: host 0 | client 0
+SAME      orbit_end.seed: host 74560094 | client 74560094
+info      orbit_end.ship: host landed False, in orbit True, leaving False | client landed False, in orbit True, leaving False
+SAME      orbit_end.weather: host None | client None
+info      orbit_start.credits: host 60 | client 60
+info      orbit_start.doors: host 0 doors, 0 locked, 0 open | client 0 doors, 0 locked, 0 open
+info      orbit_start.enemies: host 0 | client 0
+info      orbit_start.facility_power: host (no breaker) | client (no breaker)
+SAME      orbit_start.item_names: host clipboard x1, Sticky note x1 | client clipboard x1, Sticky note x1
+SAME      orbit_start.items_total: host 2 | client 2
+SAME      orbit_start.moon: host 41 Experimentation | client 41 Experimentation
+SAME      orbit_start.players: host 2 | client 2
+SAME      orbit_start.quota: host 130 (fulfilled 0, days left 3) | client 130 (fulfilled 0, days left 3)
+SAME      orbit_start.scrap_in_ship: host 0 | client 0
+SAME      orbit_start.scrap_on_moon: host 0 | client 0
+SAME      orbit_start.scrap_on_moon_value: host 0 | client 0
+SAME      orbit_start.seed: host 1292801 | client 1292801
+info      orbit_start.ship: host landed False, in orbit True, leaving False | client landed False, in orbit True, leaving False
+SAME      orbit_start.weather: host None | client None

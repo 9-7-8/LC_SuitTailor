@@ -121,6 +121,8 @@ Call from the main thread.
 
 ## Patched game methods
 
+Since 0.4.1 the quick menu's own button (no MoreCompany) is not patched in: a small component on the button's canvas watches `QuickMenuManager.isMenuOpen` each frame and shows or hides the button (and closes the designer) when it changes.
+
 14 Harmony patches on 13 methods in 0.4.0 (the 0.2.1 list was generated on 2026-12-02 from the release DLL in `release/SuitTailor-0.2.1.zip` with a Mono.Cecil inventory of every Harmony attribute, manual `Harmony.Patch` call and MonoMod hook, then checked against the source; the 0.3.0 and later rows were added from the source and checked against every `HarmonyPatch` attribute in it on 2026-12-06). There are no transpilers, no prefixes that skip the original and no MonoMod hooks; the MoreCompany patch is applied by hand (`Harmony.Patch`) and only when MoreCompany is installed.
 
 | Type::Method | Patch kind | Can skip original? | Why |
@@ -137,9 +139,6 @@ Call from the main thread.
 | `MoreCompany.Cosmetics.CosmeticRegistry::SpawnCosmeticGUI` | Postfix (`MoreCompanyUi.AfterSpawnGui`, manual, only with MoreCompany) | No | MoreCompany method, not the game's: adds the Suits tab to its cosmetics screen. |
 | `MenuManager::Start` | Postfix (`OwnMenuMainMenuPatch`) | No | Without MoreCompany: builds the main menu's button and screen (not in the init scene). |
 | `QuickMenuManager::Start` | Postfix (`OwnMenuQuickMenuPatch`) | No | Without MoreCompany: builds the in-game button and screen on the HUD canvas. |
-| `QuickMenuManager::OpenQuickMenu` | Postfix (`OwnMenuOpenPatch`) | No | Shows the button with the quick menu. |
-| `QuickMenuManager::CloseQuickMenu` | Postfix (`OwnMenuClosePatch`) | No | Hides the button (and closes the designer) with the quick menu. |
-| `QuickMenuManager::CloseQuickMenu` | Postfix (`OwnMenuClosePatch`) | No | Hides the button and closes the screen (wearing the edited suit). |
 
 Other game state it touches without patching: `StartOfRound.unlockablesList`, `UnlockableSuit.suitRenderer` / `syncedSuitID`, the player's `thisPlayerModel*` renderers, `DeadBodyInfo` renderers, `MaskedPlayerEnemy.rendererLOD0-2`, `NetworkManager.CustomMessagingManager` and its client connect/disconnect callbacks.
 

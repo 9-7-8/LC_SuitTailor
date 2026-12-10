@@ -1,0 +1,91 @@
+DONE
+1 exceptions, 1 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   14.4 s  OK   reached the main menu (LAN mode)
+   14.4 s  OK   Steam is off (LAN mode)
+   35.6 s  OK   hosting a LAN lobby on 127.0.0.1, in the ship
+   64.7 s  OK   the client joined (players connected: 2)
+  109.0 s  OK   landed on 41 Experimentation (interior built: True)
+  149.1 s  OK   found a scrap item to collect: Big bolt
+  154.1 s  OK   picked up Big bolt
+  161.1 s  OK   dropped Big bolt in the ship (in ship: True)
+  221.2 s  OK   pulled the lever: ship took off, back in orbit
+  236.2 s  OK   both players alive in orbit (host's view)
+  238.2 s  OK   the client left
+
+--- facts ---
+FACT game_version = 81
+FACT orbit.unspawned_nested_network_objects = 
+FACT host_orbit.network_prefabs = 288 (config hash now 2294774595573659371, cached none)
+FACT orbit_start.moon = 41 Experimentation
+FACT orbit_start.seed = 1292801
+FACT orbit_start.players = 2
+FACT orbit_start.scrap_on_moon = 0
+FACT orbit_start.scrap_on_moon_value = 0
+FACT orbit_start.scrap_in_ship = 0
+FACT orbit_start.items_total = 2
+FACT orbit_start.item_names = clipboard x1, Sticky note x1
+FACT orbit_start.enemies = 0
+FACT orbit_start.credits = 60
+FACT orbit_start.weather = None
+FACT orbit_start.quota = 130 (fulfilled 0, days left 3)
+FACT orbit_start.ship = landed False, in orbit True, leaving False
+FACT orbit_start.doors = 0 doors, 0 locked, 0 open
+FACT orbit_start.facility_power = (no breaker)
+FACT landed.moon = 41 Experimentation
+FACT landed.seed = 74560094
+FACT landed.players = 2
+FACT landed.scrap_on_moon = 14
+FACT landed.scrap_on_moon_value = 586
+FACT landed.scrap_in_ship = 0
+FACT landed.items_total = 21
+FACT landed.item_names = Apparatus x1, Big bolt x4, Bottles x2, clipboard x1, Dust pan x1, Hive x2, Key x5, Metal sheet x2, Ring x1, Sticky note x1, V-type engine x1
+FACT landed.enemies = 3
+FACT landed.credits = 60
+FACT landed.weather = None
+FACT landed.quota = 130 (fulfilled 0, days left 3)
+FACT landed.ship = landed True, in orbit False, leaving False
+FACT landed.doors = 13 doors, 3 locked, 0 open
+FACT landed.facility_power = True
+FACT collect.item = Big bolt
+FACT collect.value = 20
+FACT collect.held_by_host = True
+FACT collect.in_ship = True
+FACT before_leaving.moon = 41 Experimentation
+FACT before_leaving.seed = 74560094
+FACT before_leaving.players = 2
+FACT before_leaving.scrap_on_moon = 14
+FACT before_leaving.scrap_on_moon_value = 571
+FACT before_leaving.scrap_in_ship = 1
+FACT before_leaving.items_total = 22
+FACT before_leaving.item_names = Apparatus x1, Big bolt x4, Body x1, Bottles x2, clipboard x1, Dust pan x1, Hive x2, Key x5, Metal sheet x2, Ring x1, Sticky note x1, V-type engine x1
+FACT before_leaving.enemies = 5
+FACT before_leaving.credits = 60
+FACT before_leaving.weather = None
+FACT before_leaving.quota = 130 (fulfilled 0, days left 3)
+FACT before_leaving.ship = landed True, in orbit False, leaving False
+FACT before_leaving.doors = 13 doors, 3 locked, 0 open
+FACT before_leaving.facility_power = True
+FACT orbit_end.moon = 41 Experimentation
+FACT orbit_end.seed = 74560094
+FACT orbit_end.players = 2
+FACT orbit_end.scrap_on_moon = 0
+FACT orbit_end.scrap_on_moon_value = 0
+FACT orbit_end.scrap_in_ship = 1
+FACT orbit_end.items_total = 3
+FACT orbit_end.item_names = Big bolt x1, clipboard x1, Sticky note x1
+FACT orbit_end.enemies = 0
+FACT orbit_end.credits = 60
+FACT orbit_end.weather = None
+FACT orbit_end.quota = 130 (fulfilled 0, days left 2)
+FACT orbit_end.ship = landed False, in orbit True, leaving False
+FACT orbit_end.doors = 0 doors, 0 locked, 0 open
+FACT orbit_end.facility_power = (no breaker)
+
+--- errors and exceptions ---
+[main menu] Exception: NullReferenceException: Object reference not set to an instance of an object
+    IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0065)
+    UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+[ship leaving] Error: [Netcode-Server Sender=1] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectId:217] Destroy a spawned NetworkObject on a non-host client is not valid. Call Destroy or Despawn on the server/host instead.
+    
