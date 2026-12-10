@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.1
+- Smaller: without MoreCompany, Suit Tailor's own button follows the pause menu opening and closing by watching it, instead of patching the game's open and close methods (2 game patches fewer). No change in what you see.
+
 ## 0.4.0
 - **New look for the designer**, matching the game's own terminal: its font in capitals, one orange, black panels with thin frames, and the picked or hovered choice in orange with black text.
 - **Rainbow glow**: the button next to Glow has a new last choice, *Rainbow*: the part glows in a rainbow that flows up the suit, while the suit keeps its normal look and shading. Friends on Suit Tailor 0.3.2 or older see that part glow in its own colours instead.

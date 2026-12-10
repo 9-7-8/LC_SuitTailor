@@ -50,6 +50,21 @@ namespace SuitTailor
             if (hud == null) { Plugin.Log.LogWarning("[ST] the game's HUD canvas wasn't found; no suit button in the quick menu"); return; }
             Build(hud.transform, 0.9f, true);
             button.SetActive(false);
+            if (globalScale != null) globalScale.gameObject.AddComponent<QuickMenuWatcher>();
+        }
+
+        /// <summary>Follows the quick menu opening and closing (its isMenuOpen), instead of patching
+        /// QuickMenuManager.OpenQuickMenu and CloseQuickMenu. Lives on our own HUD object, so it goes with the lobby.</summary>
+        internal class QuickMenuWatcher : MonoBehaviour
+        {
+            bool wasOpen;
+            void Update()
+            {
+                bool open = QuickMenuManager_IsOpen();
+                if (open == wasOpen) return;
+                wasOpen = open;
+                QuickMenuToggled(open);
+            }
         }
 
         static void Build(Transform parent, float scale, bool game)
@@ -158,17 +173,5 @@ namespace SuitTailor
             if (MoreCompanyUi.Present) return;
             OwnMenu.BuildForQuickMenu();
         }
-    }
-
-    [HarmonyPatch(typeof(QuickMenuManager), nameof(QuickMenuManager.OpenQuickMenu))]
-    internal static class OwnMenuOpenPatch
-    {
-        static void Postfix() => OwnMenu.QuickMenuToggled(true);
-    }
-
-    [HarmonyPatch(typeof(QuickMenuManager), nameof(QuickMenuManager.CloseQuickMenu))]
-    internal static class OwnMenuClosePatch
-    {
-        static void Postfix() => OwnMenu.QuickMenuToggled(false);
     }
 }
