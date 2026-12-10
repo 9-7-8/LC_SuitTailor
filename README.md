@@ -25,7 +25,7 @@ A Lethal Company (v81) BepInEx mod for designing your own suit: a **Suits** tab 
 - **The Tailored Suit** on the ship's rack. Whoever wears it is drawn in their own worn design; everyone with the mod sees everyone's design, including on dead bodies and on Masked copying a player. In a lobby, picking or editing a suit wears it straight away. The main menu's Suits tab only makes and edits suits.
 - **Shared suits on the rack** (0.3.0): every saved design (not presets) of every player in the lobby hangs on the ship's rack after all other suits, painted and named after the design, so anyone can wear it. Saving one puts it up; deleting it or leaving takes it down, unless someone is wearing it. Setting `Shared suits / SavedSuitsOnRack` (default on).
 - **Works without MoreCompany** (0.3.0): a button in the lower right of the main menu and of the quick menu (where MoreCompany puts its cosmetics button, same size and place, our own picture) opens Suit Tailor's own screen straight into the designer, with a 3D preview you drag to turn.
-- **An API for other mods** (`SuitTailor.Api`, used by Crew Expendable): get designs as share codes, paint one onto a renderer.
+- **An API for other mods** (`SuitTailor.Api`, used by Crew Expendable): get designs as share codes, paint one onto a renderer; since 0.5.0, add a tab next to Suits (`AddTab`, used by [Armor Tailor](https://github.com/9-7-8/LC_ArmorTailor)). Armor Tailor also reuses the designer's internal parts through `InternalsVisibleTo("ArmorTailor")`.
 
 Players without the mod see the Tailored Suit as the plain orange suit.
 
@@ -115,7 +115,10 @@ The host keeps the table and drops a player's entry when they disconnect. Codes 
 public const string SuitName;                          // "Tailored Suit"
 public static string[] GetDesigns(bool includeSaved);  // preset share codes, plus this PC's saved suits if includeSaved
 public static bool Paint(Renderer renderer, string code); // paints soon after; false if the code can't be read or the game's suit hasn't loaded
+public static void AddTab(string label, Func<RectTransform, Transform, Action<bool>> build); // 0.5.0: a tab next to Suits; call from Awake
 ```
+
+`AddTab`: each time a tailor screen is built (MoreCompany's cosmetics screen, or Suit Tailor's own screen, which then gets tabs too), `build` receives an empty 600 x 480 panel where the designer sits and the preview model's root (or null), and returns what to call when the tab is shown (true) or hidden (false).
 
 Call from the main thread.
 

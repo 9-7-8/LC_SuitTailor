@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0
+- Add-on tabs: other mods can add a tab next to Suits in the tailor screen (`SuitTailor.Api.AddTab`). Armor Tailor uses it for an Armor tab that recolours Company Armor's armor. Without an add-on nothing changes.
+
 ## 0.4.1
 - Smaller: without MoreCompany, Suit Tailor's own button follows the pause menu opening and closing by watching it, instead of patching the game's open and close methods (2 game patches fewer). No change in what you see.
 

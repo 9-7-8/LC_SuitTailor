@@ -65,5 +65,16 @@ namespace SuitTailor
             foreach (var (prop, glowValue) in new[] { ("_DoubleSidedEnable", 0f), ("_CullMode", 2f), ("_CullModeForward", 2f) })
                 if (m.HasProperty(prop)) m.SetFloat(prop, on ? glowValue : template.GetFloat(prop));
         }
+
+        // ---------------- for Armor Tailor (InternalsVisibleTo, 0.5.0) ----------------
+        /// <summary>The game's own suit material, which can glow; null until one is known (glow shows once in a lobby).</summary>
+        internal static Material GlowTemplate => Ready && templateIsGame ? template : null;
+        /// <summary>The template's keywords with the glow map on and double-sided off (see SetGlow for why).</summary>
+        internal static string[] GlowKeywords =>
+            template == null ? new string[0] : template.shaderKeywords.Where(k => k != "_DOUBLESIDED_ON").Concat(new[] { "_EMISSIVE_COLOR_MAP" }).Distinct().OrderBy(k => k).ToArray();
+        /// <summary>Glow textures are this many texels square.</summary>
+        internal const int GlowSize = EmisSize;
+        /// <summary>Starts a rainbow glow cycling on a glow texture (GlowSize square, uploaded readable; painted top-down).</summary>
+        internal static void CycleGlow(Texture2D tex, Color32[] paintedTopDown, RainbowGlow rb) => StartCycling(tex, paintedTopDown, rb);
     }
 }

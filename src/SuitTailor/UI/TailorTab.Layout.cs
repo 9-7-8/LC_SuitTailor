@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,10 +11,24 @@ namespace SuitTailor
         void Build()
         {
             // inside the visible area: the main menu shows this screen at twice the size, cropping its edges
-            if (!own)
+            // tabs: Cosmetics (MoreCompany's screen only), Suits, then any add-on tabs (Api.AddTab). The own screen has
+            // no tabs unless an add-on added one.
+            float tx = -20;
+            if (!own) { tabCos = Ui.Button(Ui.Rect("SuitTailorTabCosmetics", screen, tx, 245, 125, 32), "Cosmetics", () => ShowTab(-1), 16); tx += 132; }
+            if (!own || Extra.Count > 0) { tabSuits = Ui.Button(Ui.Rect("SuitTailorTabSuits", screen, tx, 245, 125, 32), "Suits", () => ShowTab(0), 16); tx += 132; }
+            foreach (var (label, build) in Extra)
             {
-                tabCos = Ui.Button(Ui.Rect("SuitTailorTabCosmetics", screen, -20, 245, 125, 32), "Cosmetics", () => ShowSuits(false), 16);
-                tabSuits = Ui.Button(Ui.Rect("SuitTailorTabSuits", screen, 112, 245, 125, 32), "Suits", () => ShowSuits(true), 16);
+                int k = extras.Count + 1;
+                var btn = Ui.Button(Ui.Rect("SuitTailorTab" + label, screen, tx, 245, 125, 32), label, () => ShowTab(k), 16);
+                tx += 132;
+                var xp = Ui.Rect("SuitTailorExtra" + label, screen, -140, -20, 600, 480);
+                Ui.Box(xp, Ui.Panel);
+                Ui.Border(xp);
+                Action<bool> shown = null;
+                try { shown = build(xp, display.Length > 0 ? display[0].transform.parent : null); }
+                catch (Exception e) { Plugin.Log.LogError($"[ST] the {label} tab (another mod's) couldn't be built: {e}"); }
+                xp.gameObject.SetActive(false);
+                extras.Add((btn, xp, shown));
             }
 
             panel = Ui.Rect("SuitTailorPanel", screen, -140, -20, 600, 480);

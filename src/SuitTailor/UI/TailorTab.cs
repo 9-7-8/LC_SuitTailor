@@ -125,11 +125,28 @@ namespace SuitTailor
         /// <summary>Own screen: it was opened (show the worn suit or the last picked one) or closed (wear and save).</summary>
         public void Opened(bool open) => ShowSuits(open);
 
-        void ShowSuits(bool on)
+        /// <summary>Tabs added by other mods (Api.AddTab), in the order they were added.</summary>
+        internal static readonly List<(string label, Func<RectTransform, Transform, Action<bool>> build)> Extra = new List<(string, Func<RectTransform, Transform, Action<bool>>)>();
+        /// <summary>This screen's add-on tabs: button, panel, and what to call when it's shown or hidden.</summary>
+        readonly List<(UiButton btn, RectTransform panel, Action<bool> shown)> extras = new List<(UiButton, RectTransform, Action<bool>)>();
+        int showing = -2;       // -1 = MoreCompany's cosmetics (or the own screen closed), 0 = suits, 1.. = add-on tabs
+        int lastTab;            // own screen: the tab to reopen on
+        bool cosHidden;
+
+        void ShowSuits(bool on) => ShowTab(on ? (own ? lastTab : 0) : -1);
+
+        void ShowTab(int t)
         {
-            if (on)
+            if (t > extras.Count) t = 0;
+            showing = t;
+            if (t >= 0) lastTab = t;
+            if (t >= 0 && !cosHidden)
             {
+                cosHidden = true;
                 foreach (var go in cosmeticsBits) { wasActive[go] = go.activeSelf; go.SetActive(false); }
+            }
+            if (t == 0)
+            {
                 panel.gameObject.SetActive(true);
                 if (draft == null)
                 {
@@ -144,12 +161,27 @@ namespace SuitTailor
             else
             {
                 WearNow();
-                foreach (var go in cosmeticsBits) if (wasActive.TryGetValue(go, out var a)) go.SetActive(a);
                 panel.gameObject.SetActive(false);
                 // keep showing the suit last picked in the Suits tab; before that, the one being worn
                 if (draft != null) Painter.Preview(draft, ShowOnModel); else Painter.Request(Library.Worn, ShowOnModel);
             }
-            if (!own) { Ui.SetOn(tabCos, !on); Ui.SetOn(tabSuits, on); }
+            for (int k = 0; k < extras.Count; k++)
+            {
+                bool vis = t == k + 1;
+                if (extras[k].panel.gameObject.activeSelf == vis) continue;
+                extras[k].panel.gameObject.SetActive(vis);
+                try { extras[k].shown?.Invoke(vis); }
+                catch (Exception e) { Plugin.Log.LogError($"[ST] the {Extra[k].label} tab (another mod's) failed: {e}"); }
+                Ui.SetOn(extras[k].btn, vis);
+            }
+            if (t < 0 && cosHidden)
+            {
+                cosHidden = false;
+                foreach (var go in cosmeticsBits) if (wasActive.TryGetValue(go, out var a)) go.SetActive(a);
+            }
+            if (tabCos != null) Ui.SetOn(tabCos, t < 0);
+            if (tabSuits != null) Ui.SetOn(tabSuits, t == 0);
+            for (int k = 0; k < extras.Count; k++) Ui.SetOn(extras[k].btn, t == k + 1);
         }
 
         void ShowOnModel(Material m)

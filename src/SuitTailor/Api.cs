@@ -16,6 +16,17 @@ namespace SuitTailor
         public static string[] GetDesigns(bool includeSaved) =>
             Library.Presets.Concat(includeSaved ? Library.Mine : Enumerable.Empty<Design>()).Where(d => d != null).Select(d => d.ToCode()).ToArray();
 
+        /// <summary>Adds a tab next to Suits in the tailor screen (MoreCompany's cosmetics screen, or Suit Tailor's own
+        /// screen), for add-ons such as Armor Tailor. Call it from your plugin's Awake. Each time a tailor screen is built,
+        /// "build" gets an empty panel (600 x 480, where the suit designer sits) and the preview model's root (null if
+        /// there's none), and returns what to call when the tab is shown (true) or hidden (false). Since 0.5.0.</summary>
+        public static void AddTab(string label, System.Func<RectTransform, Transform, System.Action<bool>> build)
+        {
+            if (string.IsNullOrEmpty(label) || build == null) return;
+            TailorTab.Extra.Add((label, build));
+            Plugin.Log.LogInfo($"[ST] another mod added the {label} tab");
+        }
+
         /// <summary>Paints a design onto a renderer (soon after, if it hasn't been painted yet). Returns false if the code
         /// can't be read or the game's suit hasn't loaded yet. The painted suit is kept while the renderer uses it.</summary>
         public static bool Paint(Renderer renderer, string code)
