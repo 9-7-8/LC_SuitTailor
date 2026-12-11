@@ -350,11 +350,15 @@ namespace SuitTailor
         {
             var src = Rack.FirstOrDefault(s => s.suitRenderer != null)?.suitRenderer;
             if (src == null) { Note("glow look: no rack suit to copy"); yield break; }
-            var copy = Instantiate(src.gameObject);
-            foreach (var c in copy.GetComponents<Component>()) if (!(c is Transform) && !(c is Renderer) && !(c is MeshFilter)) Destroy(c);
-            var spot = new Vector3(0f, -900f, 0f);
-            copy.transform.position = spot;
-            var r = copy.GetComponent<Renderer>();
+            // A plain mesh at a dark spot, alone (run 2026-12-11: a copied SkinnedMeshRenderer kept the rack suit's bones, so it
+            // drew at the rack in the lit ship, behind other suits, and the ship's white wall counted as "white glow").
+            var copy = new GameObject("ST-GlowTest");
+            copy.transform.position = new Vector3(0f, -900f, 0f);
+            var mesh = new Mesh();
+            if (src is SkinnedMeshRenderer smr) smr.BakeMesh(mesh); else mesh = src.GetComponent<MeshFilter>()?.sharedMesh;
+            if (mesh == null) { Note("glow look: no mesh to copy"); Destroy(copy); yield break; }
+            copy.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var r = copy.AddComponent<MeshRenderer>();
             var dark = Design.Default(); dark.Name = "Glow test dark";
             var green = Design.Default(); green.Name = "Glow test green";
             green.Parts[Design.Shirt].A = new Color(0.1f, 0.9f, 0.2f); green.Parts[Design.Shirt].Glow = 1f; green.Parts[Design.Shirt].GlowOn = GlowOn.Both;
@@ -369,12 +373,14 @@ namespace SuitTailor
             r.sharedMaterial = mg; yield return null;
             var pg = ShootPixels("SuitTailor-glow-green-shirt.png", from, c0);
             Destroy(copy);
-            int Lit(Color32[] px) => px.Count(p => p.r + p.g + p.b > 90);
-            int litD = Lit(pd), litG = Lit(pg);
-            int greenish = pg.Count(p => p.g > 60 && p.g > p.r * 1.4f && p.g > p.b * 1.4f);
-            int white = pg.Count(p => p.r > 200 && p.g > 200 && p.b > 200);
-            Note($"glow look: lit pixels dark {litD}, green shirt {litG} (green {greenish}, white {white})");
-            Check("glow look: the glowing shirt shows green in the dark", () => greenish > 300 && greenish > litD ? null : $"{greenish} green pixels, {litD} lit with no glow");
+            // Only the pixels the glowing shirt changed count (anything else in view is the same in both pictures).
+            var changed = Enumerable.Range(0, Math.Min(pd.Length, pg.Length))
+                .Where(i => Math.Abs(pd[i].r - pg[i].r) + Math.Abs(pd[i].g - pg[i].g) + Math.Abs(pd[i].b - pg[i].b) > 30).Select(i => pg[i]).ToList();
+            int litD = pd.Count(p => p.r + p.g + p.b > 90);
+            int greenish = changed.Count(p => p.g > 60 && p.g > p.r * 1.4f && p.g > p.b * 1.4f);
+            int white = changed.Count(p => p.r > 200 && p.g > 200 && p.b > 200);
+            Note($"glow look: lit pixels with no glow {litD}; changed by the glowing shirt {changed.Count} (green {greenish}, white {white})");
+            Check("glow look: the glowing shirt shows green in the dark", () => greenish > 300 ? null : $"{greenish} green pixels of {changed.Count} changed, {litD} lit with no glow");
             Check("glow look: the glowing suit isn't pure white", () => white * 4 < Math.Max(greenish, 1) ? null : $"{white} white pixels vs {greenish} green");
         }
 

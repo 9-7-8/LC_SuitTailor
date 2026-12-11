@@ -1,0 +1,21 @@
+{
+ "guard": "%USERPROFILE%\\AppData\\Local\\Temp\\lc-save-guard\\47608-20261211-102336",
+ "profile": "MP-STGlow",
+ "host_dir": "%USERPROFILE%\\AppData\\Roaming\\Thunderstore Mod Manager\\DataFolder\\LethalCompany\\profiles\\MP-STGlow",
+ "client_dir": "%USERPROFILE%\\AppData\\Roaming\\Thunderstore Mod Manager\\DataFolder\\LethalCompany\\profiles\\MP-STGlow-Client",
+ "results": {
+  "host": "%USERPROFILE%\\AppData\\Roaming\\Thunderstore Mod Manager\\DataFolder\\LethalCompany\\profiles\\MP-STGlow\\BepInEx\\mb-smoke.txt",
+  "client": "%USERPROFILE%\\AppData\\Roaming\\Thunderstore Mod Manager\\DataFolder\\LethalCompany\\profiles\\MP-STGlow-Client\\BepInEx\\mb-smoke.txt"
+ },
+ "extra": [
+  "--st-selftest"
+ ],
+ "late": false,
+ "pids": {
+  "host": 47592,
+  "client": 12844
+ },
+ "t0": 1797013417.2048292,
+ "host_end": null,
+ "frozen": {}
+}
