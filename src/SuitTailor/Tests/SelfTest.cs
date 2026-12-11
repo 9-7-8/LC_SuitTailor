@@ -187,6 +187,7 @@ namespace SuitTailor
                 return diff > 1000 ? null : $"{diff} texels changed";
             });
             Check("rainbow glow: the suit keeps the game's own shader", () => rm != null && rm.shader == Painter.TemplateForTest.shader ? null : rm?.shader?.name);
+            yield return GlowLookTest();
             if (DawnLibCompat.Present)
                 Check("DawnLib: the shared suit slots are registered (no warning) and not for sale", () =>
                 {
@@ -340,6 +341,50 @@ namespace SuitTailor
                 }
             }
             catch (Exception e) { Note("picture failed: " + e.Message); }
+        }
+
+        /// <summary>5ig (2026-12-11, "making sure the suit tailor glow works and isn't pure white"): a copy of a rack suit,
+        /// far below the map where no light reaches, painted twice: nothing glowing, then only a green shirt glowing.
+        /// In the dark only glow shows, so the glowing picture must have green-lit pixels and few white ones.</summary>
+        IEnumerator GlowLookTest()
+        {
+            var src = Rack.FirstOrDefault(s => s.suitRenderer != null)?.suitRenderer;
+            if (src == null) { Note("glow look: no rack suit to copy"); yield break; }
+            var copy = Instantiate(src.gameObject);
+            foreach (var c in copy.GetComponents<Component>()) if (!(c is Transform) && !(c is Renderer) && !(c is MeshFilter)) Destroy(c);
+            var spot = new Vector3(0f, -900f, 0f);
+            copy.transform.position = spot;
+            var r = copy.GetComponent<Renderer>();
+            var dark = Design.Default(); dark.Name = "Glow test dark";
+            var green = Design.Default(); green.Name = "Glow test green";
+            green.Parts[Design.Shirt].A = new Color(0.1f, 0.9f, 0.2f); green.Parts[Design.Shirt].Glow = 1f; green.Parts[Design.Shirt].GlowOn = GlowOn.Both;
+            Material md = null, mg = null;
+            Painter.Request(dark, m => md = m); Painter.Request(green, m => mg = m);
+            yield return new WaitForSecondsRealtime(3f);
+            if (md == null || mg == null) { Check("glow look: both test suits painted", () => "not painted"); Destroy(copy); yield break; }
+            yield return null;
+            var c0 = r.bounds.center; var from = c0 + Vector3.forward * 1.6f;
+            r.sharedMaterial = md; yield return null;
+            var pd = ShootPixels("SuitTailor-glow-dark.png", from, c0);
+            r.sharedMaterial = mg; yield return null;
+            var pg = ShootPixels("SuitTailor-glow-green-shirt.png", from, c0);
+            Destroy(copy);
+            int Lit(Color32[] px) => px.Count(p => p.r + p.g + p.b > 90);
+            int litD = Lit(pd), litG = Lit(pg);
+            int greenish = pg.Count(p => p.g > 60 && p.g > p.r * 1.4f && p.g > p.b * 1.4f);
+            int white = pg.Count(p => p.r > 200 && p.g > 200 && p.b > 200);
+            Note($"glow look: lit pixels dark {litD}, green shirt {litG} (green {greenish}, white {white})");
+            Check("glow look: the glowing shirt shows green in the dark", () => greenish > 300 && greenish > litD ? null : $"{greenish} green pixels, {litD} lit with no glow");
+            Check("glow look: the glowing suit isn't pure white", () => white * 4 < Math.Max(greenish, 1) ? null : $"{white} white pixels vs {greenish} green");
+        }
+
+        static Color32[] ShootPixels(string file, Vector3 from, Vector3 at)
+        {
+            Shoot(file, from, at);
+            var t = new Texture2D(2, 2);
+            t.LoadImage(File.ReadAllBytes(Path.Combine(Paths.BepInExRootPath, file)));
+            var px = t.GetPixels32(); Destroy(t);
+            return px;
         }
 
         static void Shoot(string file, Vector3 from, Vector3 at)
