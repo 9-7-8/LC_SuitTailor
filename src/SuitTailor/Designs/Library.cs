@@ -11,11 +11,14 @@ namespace SuitTailor
     /// reinstalls of the mod.</summary>
     internal static class Library
     {
-        class SaveFile { public List<string> designs = new List<string>(); public string worn; public bool lastPresets; public string lastName; }
+        class SaveFile { public List<string> designs = new List<string>(); public string worn; public bool lastPresets; public string lastName; public string lastShared; }
 
         /// <summary>The suit last picked in the Suits tab (folder and name), so the tab reopens on it.</summary>
         public static bool LastPresets;
         public static string LastName;
+
+        /// <summary>The share code of the shared suit last put on, or null if the last suit was another kind.</summary>
+        public static string LastShared { get; private set; }
 
         public static readonly List<Design> Mine = new List<Design>();
         public static readonly List<Design> Presets = new List<Design>();
@@ -51,6 +54,7 @@ namespace SuitTailor
                     foreach (var c in f.designs) if (Design.TryParse(c, out var d)) Mine.Add(d);
                     if (Design.TryParse(f.worn, out var w)) Worn = w;
                     LastPresets = f.lastPresets; LastName = f.lastName;
+                    LastShared = f.lastShared;
                 }
             }
             catch (Exception e) { Plugin.Log.LogError($"Couldn't read {FilePath}: {e.Message}"); }
@@ -63,7 +67,7 @@ namespace SuitTailor
             try
             {
                 Directory.CreateDirectory(Dir);
-                var f = new SaveFile { worn = Worn?.ToCode(), lastPresets = LastPresets, lastName = LastName };
+                var f = new SaveFile { worn = Worn?.ToCode(), lastPresets = LastPresets, lastName = LastName, lastShared = LastShared };
                 foreach (var d in Mine) f.designs.Add(d.ToCode());
                 var tmp = FilePath + ".tmp";
                 File.WriteAllText(tmp, JsonConvert.SerializeObject(f, Formatting.Indented));
@@ -80,6 +84,16 @@ namespace SuitTailor
             Save();
             Plugin.Log.LogInfo($"[ST] wearing '{Worn.Name}' {Worn.ToCode()}");
             WornChanged?.Invoke();
+        }
+
+        public static void RememberShared(string code)
+        {
+            if (LastShared == code) return;
+            LastShared = code;
+#if DEBUG
+            if (SharedSuits.ExtraForTest != null) return;   // self-test: both copies share the real designs.json
+#endif
+            Save();
         }
 
 #if DEBUG

@@ -48,6 +48,22 @@ namespace SuitTailor
         public static Design DesignOf(int suitId) => slots.TryGetValue(suitId, out var s) ? s.Design : null;
         public static int Filled => slots.Count;
 
+        /// <summary>The share code of the design in a slot, or null.</summary>
+        public static string CodeOf(int suitId) => slots.TryGetValue(suitId, out var s) ? s.Code : null;
+
+        /// <summary>The slot a design hangs in (this player's own copy first), or -1.</summary>
+        public static int SlotOf(string code, ulong preferOwner)
+        {
+            int found = -1;
+            foreach (var kv in slots)
+            {
+                if (kv.Value.Code != code) continue;
+                if (kv.Value.Owner == preferOwner) return kv.Key;
+                if (found < 0 || kv.Key < found) found = kv.Key;
+            }
+            return found;
+        }
+
         /// <summary>The painted materials the slots use: the painter must keep these even if no renderer shows them.</summary>
         public static IEnumerable<Material> Materials => slots.Keys.Select(id => items[id - FirstSlot].suitMaterial).Where(m => m != null);
 
@@ -87,6 +103,7 @@ namespace SuitTailor
         {
             foreach (var id in slots.Keys.ToList()) Fill(id, null);
             offered.Clear(); spawned.Clear(); lastSent = null; warnedFull = false;
+            WearAgainOnJoin.Begin();
             var cm = NM?.CustomMessagingManager;
             if (cm == null || FirstSlot < 0) return;
             cm.UnregisterNamedMessageHandler(MSaved);

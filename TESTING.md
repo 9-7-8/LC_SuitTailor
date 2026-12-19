@@ -3,6 +3,12 @@
 2026-11-27: The user tried it in game (menu, designing, presets, wearing it on the ship) and says it works great; scrolling, arrow keys and the backpack band were fixed after her feedback.
 Still unconfirmed: the **multiplayer** section below (needs a friend with the mod).
 
+## New in 0.5.1 (builds; not run in the game yet)
+1. **Shared suit after rejoining, two clients, Suit Saver installed:** the guest saves a suit and puts on its rack copy, leaves and joins again. Within a few seconds they wear it on both screens, and the guest's log says `put your last shared suit back on`. Then the same after the host rehosts.
+2. **Other suits win:** with a shared suit remembered, the guest puts on a normal suit, leaves and rejoins: they wear the normal suit and the log has no such line.
+3. **Owner not there:** the guest's last suit was someone else's shared suit and that player isn't in the lobby: the guest stays in the default suit, and the log says so after 2 minutes.
+4. **Without Suit Saver:** nothing changes on joining.
+
 ## New in 0.4.0 (automated checks only; check by hand)
 1. **Glow in the big pack:** in the friends pack, a suit with a glowing part glows only on that part, not white all over (look in a lobby, ship lights off). Log: `now painting onto 'DefaultPlayerSuit' (Rack; ...)`.
 2. **Someone joins:** wear the Tailored Suit, then have a friend join: you keep your design on both screens.

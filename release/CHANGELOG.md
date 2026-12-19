@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.1
+- Fixed: with Suit Saver installed, a player whose last suit was one of the crew's shared suits came back in the default suit after joining. Suit Saver looks for the suit before the host has hung it on the rack; Suit Tailor now puts it back on once it's there. Put a shared suit on once with this version so it's remembered.
+
 ## 0.5.0
 - Add-on tabs: other mods can add a tab next to Suits in the tailor screen (`SuitTailor.Api.AddTab`). Armor Tailor uses it for an Armor tab that recolours Company Armor's armor. Without an add-on nothing changes.
 
