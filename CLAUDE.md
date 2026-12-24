@@ -19,6 +19,7 @@ A Lethal Company mod by the user: a suit designer in a Suits tab of MoreCompany'
 | `src/SuitTailor/Tests/` | Debug-only self-tests: `--st-selftest` (2 clients via modpack-builder lan.py), `--st-ui` (`sh tools/ui_test.sh MP-<profile>`) |
 | `src/SuitTailor/Api.cs` | For other mods (Crew Expendable uses it): designs as share codes, and painting one onto a renderer. Don't rename anything in it |
 | `src/SuitTailor/Network/Net.cs` | Named messages: everyone's worn design, host relays |
+| `src/SuitTailor/Network/TexShare.cs` | Custom textures sent to the lobby (0.6.0): ids from pixels (never file names), chunked via the host, memory + disk cache; `Painter.TextureArrived` repaints in place |
 | `src/SuitTailor/UI/` | The UI inside MoreCompany's screen: `TailorTab` partials (Layout, List, Editor, PatternDropdown, Actions), `OwnMenu` + `PreviewModel` (own button/screen without MoreCompany; MoreCompany-typed code only in `Compat/MoreCompanyUi.cs`), `Ui`/`UiButton` helpers, `ColorPicker`, `Widgets/` |
 | `tools/bake_regions.py` | Builds `Resources/regions.bin` from the game's player model |
 | `tools/make_presets.py` | 164 presets from Company R&D's `palettes.json` (panels → suit, metal → helmet, trim → straps, visor = trim translucent, backpack = metal + trim) |

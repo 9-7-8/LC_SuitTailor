@@ -6,7 +6,7 @@ A Lethal Company (v81) BepInEx mod for designing your own suit: a **Suits** tab 
 - **Thunderstore:** [9_7_8-SuitTailor](https://thunderstore.io/c/lethal-company/p/9_7_8/SuitTailor/) (0.1.0 and 0.2.0 on 2026-11-27, 0.2.1 on 2026-11-28)
 - **Changelog:** [release/CHANGELOG.md](release/CHANGELOG.md)
 - **Licence:** GPL-3.0 ([LICENSE](LICENSE))
-- **Plugin GUID:** `nine78.suittailor`, version 0.4.0. Soft dependencies: MoreCompany (`me.swipez.melonloader.morecompany`; with it the designer is a tab in its screen, without it Suit Tailor builds its own), More Suits (`x753.More_Suits`, load order only), LethalConfig (`ainavt.lc.lethalconfig`). Only BepInEx is required.
+- **Plugin GUID:** `nine78.suittailor`, version 0.6.0. Soft dependencies: MoreCompany (`me.swipez.melonloader.morecompany`; with it the designer is a tab in its screen, without it Suit Tailor builds its own), More Suits (`x753.More_Suits`, load order only), LethalConfig (`ainavt.lc.lethalconfig`). Only BepInEx is required.
 
 ![The Suits tab in MoreCompany's cosmetics screen](docs/screenshots/cosmetics-tab.jpg)
 
@@ -16,7 +16,7 @@ A Lethal Company (v81) BepInEx mod for designing your own suit: a **Suits** tab 
 - **Colours** from a colour square and hue bar, a hex box, or *Random*.
 - **Patterns per part**, picked from a dropdown: solid, vertical, horizontal, diagonal-left and diagonal-right stripes, checkerboard, *Texture* and (0.3.1) *Skeleton* on the shirt, pants and gloves and boots; the backpack also has *Tanks + bands* (tanks one colour, the bands round them another). A *Rainbow* pattern exists only in presets (the editor shows it but can't pick it). Each part has its own size slider (stripes or tiles per body height, default 28).
 - **Skeleton pattern** (0.3.1): bones in colour 1 (*Bones*) on colour 2 (*Suit*): ribs, spine and arm bones on the shirt, pelvis and leg bones on the pants, hand bones on the gloves. The mask (`Resources/skeleton.bin`, `Painting/SkeletonMask.cs`) is one byte per texel, laid out like `regions.bin`; `tools/make_skeleton.py` makes it from More Suits' MIT-licensed `Skeleton.png` (x753), keeping only near-white texels on those three parts. Share codes store it as pattern 9; 0.3.0 and older read it as solid colour 1.
-- **Custom textures:** black-and-white PNGs in a textures folder (a button opens it) tile on any part. White takes colour 1, black colour 2, greys blend, transparent counts as black. A heart and a star are written there as examples the first time. A player who lacks a texture sees that part in colour 1.
+- **Custom textures:** black-and-white PNGs in a textures folder (a button opens it) tile on any part. White takes colour 1, black colour 2, greys blend, transparent counts as black. A heart and a star are written there as examples the first time. Since 0.6.0 everyone in the lobby sees them: each texture a worn or shared design uses is sent to the other players (see *Texture sharing* below). A player who opts out, or is on an older version, sees that part in colour 1.
 - **Glow:** any part, and the visor, can glow in its own colours (an emission texture on the game's suit material). On a two-colour pattern a button picks which colour glows: both, colour 1 or colour 2 (`Part.GlowOn`, 0.3.1; stored in the top two bits of the part's pattern byte in share codes, so old codes read as *both*; 0.3.0 and older read a one-colour glow part as solid colour 1). Painting weighs each texel's share of colour 1 (`a1` in `Painter.Paint.cs`) and scales the glow by it, or by 1 - a1.
 - **Rainbow glow** (0.4.0): the same button's last choice, *Rainbow*, makes the whole part glow in a rainbow that flows up the suit. `GlowOn.Rainbow` is the value 3 in those two bits, which 0.3.1-0.3.2 read as *both*, so players on those versions see the part glow in its own colours; no new share-code version. Painting records each rainbow glow texel's strength and place on the rainbow (`Painter.Paint.cs`, `RainbowTexels`), and `Painter.Rainbow.cs` recolours those texels of the glow texture 15 times a second (one trip round the colours every 4 s). Only the glow texture changes: the suit keeps the game's own shader, normal map and shading. One readable glow texture per painted design (about 2.4 MB more than a fixed glow), shared by everyone wearing it.
 - **Saved designs** in `%USERPROFILE%/AppData/LocalLow/ZeekerssRBLX/Lethal Company/SuitTailor/designs.json` (Unity's `Application.persistentDataPath`), so they survive new saves, other mod profiles and reinstalls. The Suits tab reopens on the suit picked last.
@@ -44,6 +44,11 @@ One entry, `nine78.suittailor.cfg` (`Config/Settings.cs`), shown in LethalConfig
 | Section / key | Default | What it does |
 |---|---|---|
 | `Shared suits` / `SavedSuitsOnRack` | `true` | Hang every player's saved suits on the rack. The host's setting decides what goes up; each player's own setting decides whether they offer their suits. |
+| `Texture sharing` / `ShareMyTextures` | `true` | Send the custom textures your suits use to the other players. Off: they see those parts in colour 1. |
+| `Texture sharing` / `ReceiveTextures` | `true` | Download and show other players' textures. Off: nothing is downloaded for you (a host still passes textures on). |
+| `Texture sharing` / `MaxTextureSide` | `256` (16-1024) | Your textures are scaled down to fit this many pixels a side before they're sent; bigger ones that arrive are scaled down to it. |
+| `Texture sharing` / `MaxTextureKB` | `128` (8-1024) | Largest texture sent or accepted, compressed. Bigger: not sent, or refused on arrival. |
+| `Texture sharing` / `DiskCache` | `true` | Keep received textures in `SuitTailor/texture-cache` (at most 200 files), so they aren't downloaded again. |
 
 Designs themselves are chosen in the designer and saved in `designs.json`.
 
@@ -68,6 +73,7 @@ Designs themselves are chosen in the designer and saved in `designs.json`.
 | `src/SuitTailor/Suits/Suits.cs` | `Suits` | Registers the Tailored Suit unlockable and applies designs to players, the rack suit, dead bodies and Masked. |
 | `src/SuitTailor/Suits/SuitPatches.cs` | `RegisterSuitPatch`, `SwitchSuitPatch`, `RackSuitPatch`, `DeadBodyPatch`, `MaskedSuitPatch`, `MaskedOutsidePatch` | The game patches (below), one class per patched method. |
 | `src/SuitTailor/Network/Net.cs` | `Net` | Shares everyone's worn design over Netcode named messages (below). |
+| `src/SuitTailor/Network/TexShare.cs` | `TexShare` | Sends custom textures to the other players (0.6.0): ids from the pixels, chunked transfer through the host, memory and disk cache (below). |
 | `src/SuitTailor/UI/TailorTab.cs` (+ `.Layout.cs`, `.List.cs`, `.Editor.cs`, `.PatternDropdown.cs`, `.Actions.cs`) | `TailorTab` | The Suits tab built into MoreCompany's `CosmeticsScreen`: Cosmetics/Suits tab buttons (`TailorTab.cs`), building the panel (`Layout`), folder list and wearing what's picked (`List`), part editor (`Editor`), pattern dropdown (`PatternDropdown`), new/save/delete/copy/paste (`Actions`). Previews on MoreCompany's display model. |
 | `src/SuitTailor/Compat/MoreCompanyUi.cs` | `MoreCompanyUi` | The only code that names MoreCompany's types (NoInlining, run only when it's installed). Patches `CosmeticRegistry.SpawnCosmeticGUI` by hand and adds the Suits tab. |
 | `src/SuitTailor/UI/OwnMenu.cs` | `OwnMenu` + 4 patch classes | Without MoreCompany: the lower-right button and Suit Tailor's own screen, on the main menu (own overlay canvas, x2 scale like MoreCompany's) and in the quick menu (`Systems/UI/Canvas`, x0.9, shown only while the quick menu is open). |
@@ -100,7 +106,19 @@ Two Netcode named messages, both `ReliableFragmentedSequenced`, payload a string
 - `SuitTailor.Saved` (client → host): that player's saved share codes, one per line (only when the list changed).
 - `SuitTailor.Slots` (host → clients): the shared-suit table, `slot=owner|code` lines; sent on every change and to a player who joins.
 
-The host keeps the table and drops a player's entry when they disconnect. Codes longer than 200 characters or that don't parse are ignored. No `NetworkObject`, no RPCs and no prefab registration, so nothing changes the network prefab list. A player without the mod never sends a code and is drawn in the default design by those who have it; they see the Tailored Suit as the plain orange suit. Each machine paints locally from the codes; no textures are sent.
+The host keeps the table and drops a player's entry when they disconnect. Codes longer than 320 characters (200 before 0.6.0) or that don't parse are ignored. No `NetworkObject`, no RPCs and no prefab registration, so nothing changes the network prefab list. A player without the mod never sends a code and is drawn in the default design by those who have it; they see the Tailored Suit as the plain orange suit. Each machine paints locally from the codes; only custom textures are sent (below).
+
+### Texture sharing (0.6.0)
+
+Custom textures are files on one player's PC, so before 0.6.0 a texture showed only for players with a PNG of the same name. Now:
+
+- **Ids, not names.** Every code sent to others (`Design.NetCode()`: worn design, saved suits for the rack, `Api.GetDesigns`) names each custom texture by an id made from its pixels: `~` + the first 12 bytes of a SHA-256 of its size and grey levels, base64url (17 characters). The file name, its folder and anything else in the PNG (metadata chunks) are never sent. The built-in heart and star, if unchanged, keep their names, so older versions still show them. *Copy code* still uses names.
+- **What's sent:** the texture's grey levels (the same 0-255 values painting uses), scaled down with a box filter to fit `MaxTextureSide`, deflated. Refused if larger than `MaxTextureKB` compressed; the receiver also refuses anything over 1024 px a side or `MaxTextureKB`, checks that the inflated pixels give the id, and scales what's bigger than its own `MaxTextureSide` down for painting.
+- **Messages** (`TexShare.cs`): `SuitTailor.TexWant` (an id) and `SuitTailor.TexPart` (id, width, height, total size, offset, then up to 4 KB of data), `ReliableFragmentedSequenced`, at most 4 chunks a frame. Clients only talk to the host: a client that paints a design with an id it doesn't have asks the host; the host sends it if it has it, otherwise asks the players whose worn or saved designs use it (`TexShare.Hint`; everyone, if nobody is known), then passes it to everyone who asked. Unanswered asks are repeated after 20 s, up to 3 times; a sender leaving mid-transfer makes the host ask someone else.
+- **Cache:** received textures are kept in memory by id (at most 128), so the same one is never sent to the same player twice, and in `SuitTailor/texture-cache/<hash>.stx` if `DiskCache` is on (at most 200 files, oldest dropped; checked against the id when read).
+- **Late joiners** get the codes in the join-time tables and ask for the textures like anyone else; the host keeps every texture it has passed on, so it can send it even after its owner left.
+- **Repainting:** `Painter.Request` notes which ids a design was painted without and asks for them. When one arrives (`TexShare.Arrived` → `Painter.TextureArrived`) the design is painted again and the new pixels go into the **same material**, so everything showing it updates at once: the player model, dead bodies, Masked, the rack's shared suits, and renderers other mods painted through `Api.Paint` (Crew Expendable's bodies). Armor Tailor 0.1.1 does the same for armor looks.
+- Players on 0.5.1 or older see a shared texture's part in colour 1, as before.
 
 ### Integrations
 
@@ -227,7 +245,7 @@ These are our own automated checks, plus hand play where the rows say so, with o
 - The Tailored Suit's place in the unlockables list must match between host and clients. It is appended after the other suits, so everyone needs the same suit mods (as with any suit mod).
 - One Tailored Suit on the rack; the rack copy always shows the local player's design.
 - Up to 64 shared suits at once (extras wait for a free slot). Everyone needs Suit Tailor 0.3.0 for the slots to line up; players without it see the shared suits as orange suits.
-- Players without the mod see the plain orange suit; textures a player doesn't have show as that part's colour 1.
+- Players without the mod see the plain orange suit. A custom texture shows in colour 1 until it has arrived, and stays so for players on 0.5.1 or older or with `ReceiveTextures` off.
 - Painting takes a moment on a worker thread; a player can show the previous material briefly.
 - With MoreCompany, the main menu's preview uses MoreCompany's display model, which can't glow; glow shows in a lobby.
 - Several mods (Crest, Outpost 31, FNAF Moon, Wesley's Enemy Variants, Blood Witch, Lategame Upgrades, found 2026-12-04) load their own copy of the suit material, also called `DefaultPlayerSuit`, with a copy of the shader that lacks the glow variant. When more than one is loaded on the main menu, the menu preview paints without glow; in a lobby the rack's own suit material is always used (`Painter.TemplateFrom`).

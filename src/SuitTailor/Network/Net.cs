@@ -17,6 +17,7 @@ namespace SuitTailor
         static NetworkManager NM => NetworkManager.Singleton;
         static bool IsHost => NM != null && NM.IsServer;
         static bool hooked;
+        internal const int MaxCode = 320;   // 0.5.1 and older take at most 200
 
         public static void Init()
         {
@@ -29,6 +30,7 @@ namespace SuitTailor
             {
                 if (!IsHost) return;
                 r.ReadValueSafe(out string code);
+                TexShare.Hint(code, sender);
                 Set(sender, code);
                 Broadcast($"{sender}={code}");
             });
@@ -46,7 +48,8 @@ namespace SuitTailor
             NM.OnClientConnectedCallback += OnConnected;
             NM.OnClientDisconnectCallback -= OnDisconnected;
             NM.OnClientDisconnectCallback += OnDisconnected;
-            if (!hooked) { Library.WornChanged += SendMine; hooked = true; }
+            if (!hooked) { Library.WornChanged += SendMine; Textures.Changed += SendAgain; hooked = true; }
+            TexShare.Init();
             SendMine();
             SharedSuits.Init();
         }
@@ -62,6 +65,7 @@ namespace SuitTailor
         static void OnDisconnected(ulong client)
         {
             if (IsHost) { table.Remove(client); parsed.Remove(client); }
+            TexShare.Left(client);
             SharedSuits.Left(client);
         }
 
@@ -69,7 +73,7 @@ namespace SuitTailor
         public static void SendMine()
         {
             if (NM == null || !NM.IsListening || Library.Worn == null) return;
-            var code = Library.Worn.ToCode();
+            var code = Library.Worn.NetCode();
             if (IsHost)
             {
                 Set(NM.LocalClientId, code);
@@ -77,6 +81,13 @@ namespace SuitTailor
             }
             else
                 Send(MMine, NetworkManager.ServerClientId, code);
+        }
+
+        /// <summary>Your textures (or how they're shared) changed: send your worn and saved designs again.</summary>
+        public static void SendAgain()
+        {
+            SendMine();
+            SharedSuits.OfferMine();
         }
 
         static void Broadcast(string entries)
@@ -88,7 +99,7 @@ namespace SuitTailor
 
         static void Set(ulong client, string code)
         {
-            if (code == null || code.Length > 200 || !Design.TryParse(code, out var d)) return;
+            if (code == null || code.Length > MaxCode || !Design.TryParse(code, out var d)) return;
             table[client] = code;
             parsed[client] = d;
             var sor = StartOfRound.Instance;

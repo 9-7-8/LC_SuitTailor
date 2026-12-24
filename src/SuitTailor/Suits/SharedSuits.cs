@@ -22,7 +22,7 @@ namespace SuitTailor
         public const int SlotCount = 64;
         const string MoreSuitsGuid = "x753.More_Suits";
         const string MSaved = "SuitTailor.Saved", MSlots = "SuitTailor.Slots";
-        const int MaxCode = 200;
+        const int MaxCode = Net.MaxCode;
 
         public static bool Available => Chainloader.PluginInfos.ContainsKey(MoreSuitsGuid);
         public static int FirstSlot { get; private set; } = -1;
@@ -112,6 +112,7 @@ namespace SuitTailor
             {
                 if (!IsHost) return;
                 r.ReadValueSafe(out string s);
+                foreach (var code in (s ?? "").Split('\n')) TexShare.Hint(code, sender);
                 Offer(sender, s);
             });
             cm.RegisterNamedMessageHandler(MSlots, (sender, r) =>
@@ -129,7 +130,7 @@ namespace SuitTailor
         public static void OfferMine(bool force = false)
         {
             if (FirstSlot < 0 || NM == null || !NM.IsListening) return;
-            var codes = Settings.SavedSuitsOnRack.Value ? Library.Mine.Select(d => d.ToCode()).Where(c => c.Length <= MaxCode).Distinct().ToList() : new List<string>();
+            var codes = Settings.SavedSuitsOnRack.Value ? Library.Mine.Select(d => d.NetCode()).Where(c => c.Length <= MaxCode).Distinct().ToList() : new List<string>();
 #if DEBUG
             if (ExtraForTest != null) codes.AddRange(ExtraForTest);
 #endif

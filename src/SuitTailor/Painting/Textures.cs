@@ -11,7 +11,7 @@ namespace SuitTailor
     /// saved designs (…/LocalLow/ZeekerssRBLX/Lethal Company/SuitTailor/textures) and starts with a heart and a star.</summary>
     internal static class Textures
     {
-        internal class Tex { public string Name; public int W, H; public byte[] Grey; public DateTime Stamp; }
+        internal class Tex { public string Name; public int W, H; public byte[] Grey; public DateTime Stamp; public bool Stock; }
 
         const int MaxSide = 1024;
         static readonly Dictionary<string, Tex> loaded = new Dictionary<string, Tex>(StringComparer.OrdinalIgnoreCase);
@@ -22,8 +22,16 @@ namespace SuitTailor
         /// <summary>Names (without .png) of the textures in the folder, sorted.</summary>
         public static List<string> Names { get { lock (loaded) return loaded.Keys.OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList(); } }
 
-        /// <summary>The texture, or null if this player doesn't have it (the part is then drawn in colour 1).</summary>
-        public static Tex Get(string name) { lock (loaded) return name != null && loaded.TryGetValue(name, out var t) ? t : null; }
+        /// <summary>The folder's textures changed (one added, edited or removed). Main thread.</summary>
+        public static event Action Changed;
+
+        /// <summary>The texture, or null if this player doesn't have it (the part is then drawn in colour 1). A name that is
+        /// a shared texture's id ("~…", see TexShare) is looked up among the textures shared in the lobby. Any thread.</summary>
+        public static Tex Get(string name)
+        {
+            if (TexShare.IsId(name)) return TexShare.Resolve(name);
+            lock (loaded) return name != null && loaded.TryGetValue(name, out var t) ? t : null;
+        }
 
         /// <summary>Creates the folder with the examples the first time, then (re)loads every PNG in it. Main thread.</summary>
         public static void Refresh()
@@ -40,6 +48,7 @@ namespace SuitTailor
                     Plugin.Log.LogInfo($"[ST] made the textures folder with examples: {Folder}");
                 }
                 var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                bool changed = false;
                 foreach (var file in Directory.GetFiles(Folder, "*.png"))
                 {
                     var name = Design.ClipTex(file);
@@ -48,9 +57,10 @@ namespace SuitTailor
                     var old = Get(name);
                     if (old != null && old.Stamp == stamp) continue;
                     var t = Load(file, name, stamp);
-                    if (t != null) lock (loaded) loaded[name] = t;
+                    if (t != null) { lock (loaded) loaded[name] = t; changed = true; }
                 }
-                lock (loaded) foreach (var gone in loaded.Keys.Where(k => !seen.Contains(k)).ToList()) loaded.Remove(gone);
+                lock (loaded) foreach (var gone in loaded.Keys.Where(k => !seen.Contains(k)).ToList()) { loaded.Remove(gone); changed = true; }
+                if (changed) Changed?.Invoke();
             }
             catch (Exception e) { Plugin.Log.LogError($"[ST] couldn't read the textures folder: {e.Message}"); }
         }
@@ -70,10 +80,23 @@ namespace SuitTailor
                     grey[i] = (byte)((0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b) * c.a / 255f + 0.5f);
                 }
                 Plugin.Log.LogInfo($"[ST] texture '{name}' {img.width}x{img.height}");
-                return new Tex { Name = name, W = img.width, H = img.height, Grey = grey, Stamp = stamp };
+                return new Tex { Name = name, W = img.width, H = img.height, Grey = grey, Stamp = stamp, Stock = IsExample(name, file) };
             }
             catch (Exception e) { Plugin.Log.LogWarning($"[ST] couldn't load {file}: {e.Message}"); return null; }
             finally { UnityEngine.Object.Destroy(img); }
+        }
+
+        /// <summary>One of the examples that come with the mod, unchanged: shared by its name, since everyone has it.</summary>
+        static bool IsExample(string name, string file)
+        {
+            if (!Examples.Contains(name.ToLowerInvariant())) return false;
+            using (var s = typeof(Textures).Assembly.GetManifestResourceStream($"SuitTailor.textures.{name.ToLowerInvariant()}.png"))
+            using (var ms = new MemoryStream())
+            {
+                if (s == null) return false;
+                s.CopyTo(ms);
+                return ms.ToArray().SequenceEqual(File.ReadAllBytes(file));
+            }
         }
 
         /// <summary>0..1 at a point in tile space (wraps), bilinear. Safe off the main thread.</summary>

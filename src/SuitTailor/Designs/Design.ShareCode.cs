@@ -19,6 +19,15 @@ namespace SuitTailor
         /// <summary>The look only (no name): two designs that look the same share a texture.</summary>
         public string LookKey() => B64(ToBytes(false));
 
+        /// <summary>The share code to send to other players: custom textures named by their shared id (TexShare), never by
+        /// their file name. Main thread.</summary>
+        public string NetCode()
+        {
+            var d = Clone();
+            foreach (var p in d.Parts) if (p != null && p.Pattern == Pattern.Texture) p.Tex = TexShare.NetName(p.Tex);
+            return d.ToCode();
+        }
+
         static byte Byte01(float x) => (byte)Mathf.RoundToInt(Mathf.Clamp01(x) * 255f);
 
         byte[] ToBytes(bool withName)

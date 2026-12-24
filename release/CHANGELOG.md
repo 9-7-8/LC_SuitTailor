@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+- **Custom textures are shared with the lobby.** The PNG textures on your suit now show for everyone with Suit Tailor 0.6.0, on you, on your body, on Masked copying you, on your saved suits on the rack, and on Crew Expendable's bodies. Players who join later get them too. They no longer need the same file in their own textures folder.
+- Only the picture's grey levels are sent, scaled down and compressed, named by a hash of its pixels: never the file name, where it is, or anything else in the file.
+- New settings, section `Texture sharing`: `ShareMyTextures` and `ReceiveTextures` (both on), `MaxTextureSide` (256 px; bigger textures are scaled down) and `MaxTextureKB` (128 KB; bigger ones aren't sent or accepted), and `DiskCache` (on: received textures are kept, so they aren't downloaded again).
+- Friends on 0.5.1 or older see a part with one of your own textures in colour 1, as before. The heart and star examples still show for them.
+
 ## 0.5.1
 - Fixed: with Suit Saver installed, a player whose last suit was one of the crew's shared suits came back in the default suit after joining. Suit Saver looks for the suit before the host has hung it on the rack; Suit Tailor now puts it back on once it's there. Put a shared suit on once with this version so it's remembered.
 

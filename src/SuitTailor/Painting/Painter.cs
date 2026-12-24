@@ -33,7 +33,13 @@ namespace SuitTailor
         internal static bool TemplateCanGlowForTest => templateIsGame;
 #endif
 
-        class Entry { public Material Mat; public Task<Painted> Work; public List<Action<Material>> Waiting = new List<Action<Material>>(); public float Used; }
+        /// <summary>A painted design. Missing: shared textures (TexShare ids) it was painted without, still on their way;
+        /// when one arrives the design is painted again (Redo) and the new pixels go into the same material.</summary>
+        class Entry
+        {
+            public Material Mat; public Task<Painted> Work, Redo; public List<Action<Material>> Waiting = new List<Action<Material>>(); public float Used;
+            public Design Copy; public HashSet<string> Missing;
+        }
         static readonly Dictionary<string, Entry> cache = new Dictionary<string, Entry>();
 
         /// <summary>Calls back with the painted material for a design (straight away if it's already painted).</summary>
@@ -44,14 +50,50 @@ namespace SuitTailor
             if (cache.TryGetValue(key, out var e))
             {
                 e.Used = Time.realtimeSinceStartup;
+                if (e.Missing != null) foreach (var id in e.Missing.ToList()) TexShare.Want(id);   // asks again if it was given up on
                 if (e.Mat != null) done(e.Mat); else e.Waiting.Add(done);
                 return;
             }
             var copy = d.Clone();
-            e = new Entry { Used = Time.realtimeSinceStartup };
+            var missing = new HashSet<string>(TexShare.IdsIn(copy).Where(id => !TexShare.Want(id)));
+            e = new Entry { Used = Time.realtimeSinceStartup, Copy = copy, Missing = missing.Count > 0 ? missing : null };
             e.Waiting.Add(done);
             e.Work = Task.Run(() => Paint(copy));
             cache[key] = e;
+        }
+
+        /// <summary>A shared texture arrived (TexShare): designs painted without it are painted again.</summary>
+        public static void TextureArrived(string id)
+        {
+            foreach (var e in cache.Values)
+            {
+                if (e.Missing == null || !e.Missing.Remove(id)) continue;
+                if (e.Missing.Count == 0) e.Missing = null;
+                var copy = e.Copy;
+                if (e.Mat == null) e.Work = Task.Run(() => Paint(copy));   // still being painted: its callers get the new one
+                else e.Redo = Task.Run(() => Paint(copy));
+            }
+        }
+
+        /// <summary>Puts a repainted design's pixels into its existing material, so whatever shows it updates.</summary>
+        static void Repaint(Entry e, Painted res, string key)
+        {
+            var m = e.Mat;
+            var oldTex = m.HasProperty("_BaseColorMap") ? m.GetTexture("_BaseColorMap") : null;
+            var oldEmis = m.HasProperty("_EmissiveColorMap") ? m.GetTexture("_EmissiveColorMap") : null;
+            var tex = NewTex(Size, "SuitTailor_" + key.Substring(0, Math.Min(8, key.Length)));
+            Upload(tex, res.Albedo, Size, true);
+            SetAlbedo(m, tex);
+            if (res.Emis != null)
+            {
+                var emis = NewTex(EmisSize, tex.name + "_glow");
+                Upload(emis, res.Emis, EmisSize, res.Rainbow == null);
+                StartCycling(emis, res.Emis, res.Rainbow);
+                SetGlow(m, emis);
+            }
+            else SetGlow(m, null);
+            if (oldTex != null && oldTex != tex) UnityEngine.Object.Destroy(oldTex);
+            if (oldEmis != null) UnityEngine.Object.Destroy(oldEmis);   // its rainbow cycling stops by itself
         }
 
         /// <summary>Called every frame: turns finished paint jobs into materials.</summary>
@@ -63,6 +105,13 @@ namespace SuitTailor
             foreach (var kv in cache.ToList())
             {
                 var e = kv.Value;
+                if (e.Mat != null && e.Redo != null && e.Redo.IsCompleted)
+                {
+                    var redo = e.Redo; e.Redo = null;
+                    if (redo.IsFaulted) Plugin.Log.LogError($"[ST] painting failed: {redo.Exception?.GetBaseException()}");
+                    else Repaint(e, redo.Result, kv.Key);
+                    continue;
+                }
                 if (e.Mat != null || e.Work == null || !e.Work.IsCompleted) continue;
                 if (e.Work.IsFaulted)
                 {

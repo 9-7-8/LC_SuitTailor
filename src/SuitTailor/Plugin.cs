@@ -16,15 +16,20 @@ namespace SuitTailor
     [BepInDependency(DawnLibCompat.Guid, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.5.1";
+        public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.6.0";
         internal static ManualLogSource Log;
 
         void Awake()
         {
             Log = Logger;
             Settings.Bind(Config);
-            LethalConfigSupport.TryRegister(Config, "Design your own suits, and share them with your crew.", Logger, "Shared suits/SavedSuitsOnRack");
+            LethalConfigSupport.TryRegister(Config, "Design your own suits, and share them with your crew.", Logger, "Shared suits/SavedSuitsOnRack",
+                "Texture sharing/ShareMyTextures", "Texture sharing/ReceiveTextures", "Texture sharing/MaxTextureSide", "Texture sharing/MaxTextureKB", "Texture sharing/DiskCache");
             Settings.SavedSuitsOnRack.SettingChanged += (_, __) => { SharedSuits.OfferMine(); SharedSuits.Arrange(); };
+            Settings.ShareTextures.SettingChanged += (_, __) => Net.SendAgain();
+            Settings.MaxTextureSide.SettingChanged += (_, __) => Net.SendAgain();
+            Settings.MaxTextureKB.SettingChanged += (_, __) => Net.SendAgain();
+            TexShare.Arrived += Painter.TextureArrived;
             try
             {
                 RegionMap.Load();

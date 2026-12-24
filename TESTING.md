@@ -3,6 +3,18 @@
 2026-11-27: The user tried it in game (menu, designing, presets, wearing it on the ship) and says it works great; scrolling, arrow keys and the backpack band were fixed after her feedback.
 Still unconfirmed: the **multiplayer** section below (needs a friend with the mod).
 
+## New in 0.6.0: custom textures for everyone (builds; not run in the game yet)
+Two players, A (host) and B, both on 0.6.0, with a PNG in A's textures folder that B doesn't have (say `dog.png`, black and white).
+1. **B sees A's texture:** A puts the Texture pattern `dog` on the shirt and wears the Tailored Suit. Within a few seconds B sees the dog shirt on A. A's log: `texture 'dog' is shared as ~…`; B's log: `texture ~… arrived (…x…, … KB)`.
+2. **The other way:** B uses one of B's own textures; A sees it (the host fetches it from B).
+3. **Late joiner:** a third player C (or B after leaving) joins after A is already wearing it: C sees the dog shirt.
+4. **Bodies:** A dies: the body shows the dog shirt on B's screen. With Crew Expendable (Suit Tailor bodies, host saved suits on), a body in one of the host's textured suits shows the texture on B's screen. A Masked copying A shows it too.
+5. **Rack:** A saves the textured suit: its rack copy shows the texture for B.
+6. **Opt-out:** B sets `ReceiveTextures` off and rejoins: A's shirt is in colour 1 on B's screen, nothing `arrived` in B's log. `ShareMyTextures` off on A: B sees colour 1.
+7. **Limits:** a 1024x1024 PNG arrives scaled to 256 a side; with `MaxTextureKB` at 8 and a noisy texture, A's log says it isn't sent.
+8. **Disk cache:** B leaves and A hosts again: B's log says `from the disk cache` and nothing is downloaded.
+9. **Old version:** a friend on 0.5.1 sees colour 1 (and the heart and star examples still as hearts and stars).
+
 ## New in 0.5.1 (builds; not run in the game yet)
 1. **Shared suit after rejoining, two clients, Suit Saver installed:** the guest saves a suit and puts on its rack copy, leaves and joins again. Within a few seconds they wear it on both screens, and the guest's log says `put your last shared suit back on`. Then the same after the host rehosts.
 2. **Other suits win:** with a shared suit remembered, the guest puts on a normal suit, leaves and rejoins: they wear the normal suit and the log has no such line.

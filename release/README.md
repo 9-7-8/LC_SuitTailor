@@ -75,7 +75,7 @@ Suit Tailor runs on its own. Without MoreCompany you get a suit button in the bo
 - Made to work for players who join late, and your suit also shows on your body and on Masked that copy you.
 - Change your suit mid-game from the quick menu (Suit Tailor's button, or MoreCompany's cosmetics screen).
 - Players without the mod see the Tailored Suit as the plain orange suit.
-- Custom textures are shared by name: friends need the same PNG in their textures folder to see it.
+- **Custom textures are sent to your friends** (new in 0.6.0): they see your PNG textures on your suit, your body and the rack without having the file. Only the picture is sent, never its file name. Settings in `Texture sharing`: turn sending or receiving off, and limit the size (default 256 px, 128 KB).
 - **Seeing each other's suits hasn't been tested with two people yet** (see Testing). If you try it, please tell us how it went.
 
 ## Compatibility

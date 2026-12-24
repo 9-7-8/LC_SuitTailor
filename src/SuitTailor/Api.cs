@@ -12,9 +12,10 @@ namespace SuitTailor
         public const string SuitName = Suits.SuitName;
 
         /// <summary>Share codes for the built-in presets, and for the suits saved on this PC if includeSaved is true. Send
-        /// a code to other players and everyone can paint the same suit. Codes include the suit's name.</summary>
+        /// a code to other players and everyone can paint the same suit. Codes include the suit's name. Since 0.6.0 custom
+        /// textures in them are named by their shared id, so other players get the texture when they paint the code.</summary>
         public static string[] GetDesigns(bool includeSaved) =>
-            Library.Presets.Concat(includeSaved ? Library.Mine : Enumerable.Empty<Design>()).Where(d => d != null).Select(d => d.ToCode()).ToArray();
+            Library.Presets.Concat(includeSaved ? Library.Mine : Enumerable.Empty<Design>()).Where(d => d != null).Select(d => d.NetCode()).ToArray();
 
         /// <summary>Adds a tab next to Suits in the tailor screen (MoreCompany's cosmetics screen, or Suit Tailor's own
         /// screen), for add-ons such as Armor Tailor. Call it from your plugin's Awake. Each time a tailor screen is built,
