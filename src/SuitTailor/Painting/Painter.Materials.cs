@@ -1,32 +1,34 @@
-using System;
 using System.Linq;
 using UnityEngine;
 
 namespace SuitTailor
 {
     /// <summary>Textures and materials: making and uploading textures, setting the albedo and the glow on a copy of
-    /// the template, destroying a painted material with its textures.</summary>
+    /// the template.</summary>
     internal static partial class Painter
     {
-        static void DestroyMat(Material m)
-        {
-            var tex = m.HasProperty("_BaseColorMap") ? m.GetTexture("_BaseColorMap") : null;
-            var emis = m.HasProperty("_EmissiveColorMap") ? m.GetTexture("_EmissiveColorMap") : null;
-            UnityEngine.Object.Destroy(m);
-            if (tex != null) UnityEngine.Object.Destroy(tex);
-            if (emis != null) UnityEngine.Object.Destroy(emis);
-        }
+        /// <summary>Every painted suit's material name starts with this; the rest tells designs apart.</summary>
+        const string MaterialName = "SuitTailor suit";
+        const string TextureName = "SuitTailor_";
 
-        static Texture2D NewTex(int size, string name) =>
-            new Texture2D(size, size, TextureFormat.RGBA32, true, false) { name = name, wrapMode = TextureWrapMode.Clamp, anisoLevel = 4 };
+        static bool Compressing(bool keep) => !keep && Settings.CompressSuits.Value;
 
-        /// <summary>Paint() works top-down; textures are bottom-up.</summary>
-        static void Upload(Texture2D tex, Color32[] px, int size, bool final)
+        /// <summary>A texture for painted pixels. keep: it will be painted again in place (the preview, a rainbow
+        /// glow), so it stays readable and is never compressed.</summary>
+        static Texture2D NewTex(int size, string name, bool keep) =>
+            // without an alpha channel Texture2D.Compress picks DXT1, half the size of DXT5
+            new Texture2D(size, size, Compressing(keep) ? TextureFormat.RGB24 : TextureFormat.RGBA32, true, false)
+            { name = name, wrapMode = TextureWrapMode.Clamp, anisoLevel = 4 };
+
+        /// <summary>Sends painted pixels (rows in texture order) to the graphics card. Unless the texture is kept
+        /// for repainting, its copy in system memory is let go, and with CompressSuitTextures it's compressed first.</summary>
+        static void Upload(Texture2D tex, Color32[] px, bool keep)
         {
-            var flipped = new Color32[px.Length];
-            for (int y = 0; y < size; y++) Array.Copy(px, y * size, flipped, (size - 1 - y) * size, size);
-            tex.SetPixels32(flipped);
-            tex.Apply(true, final);
+            tex.SetPixels32(px);
+            if (!Compressing(keep)) { tex.Apply(true, !keep); return; }
+            tex.Apply(true, false);     // mipmaps first: they can't be made from compressed pixels
+            tex.Compress(false);
+            tex.Apply(false, true);
         }
 
         static void SetAlbedo(Material m, Texture tex)
@@ -74,7 +76,8 @@ namespace SuitTailor
             template == null ? new string[0] : template.shaderKeywords.Where(k => k != "_DOUBLESIDED_ON").Concat(new[] { "_EMISSIVE_COLOR_MAP" }).Distinct().OrderBy(k => k).ToArray();
         /// <summary>Glow textures are this many texels square.</summary>
         internal const int GlowSize = EmisSize;
-        /// <summary>Starts a rainbow glow cycling on a glow texture (GlowSize square, uploaded readable; painted top-down).</summary>
-        internal static void CycleGlow(Texture2D tex, Color32[] paintedTopDown, RainbowGlow rb) => StartCycling(tex, paintedTopDown, rb);
+        /// <summary>Starts a rainbow glow cycling on a glow texture (GlowSize square, RGBA32, uploaded readable; the
+        /// painted pixels given top row first). With no rainbow, stops any cycling the texture had.</summary>
+        internal static void CycleGlow(Texture2D tex, Color32[] paintedTopDown, RainbowGlow rb) => StartCycling(tex, paintedTopDown, rb, topDown: true);
     }
 }

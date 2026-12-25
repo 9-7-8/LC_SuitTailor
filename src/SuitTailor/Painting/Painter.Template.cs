@@ -10,7 +10,6 @@ namespace SuitTailor
     internal static partial class Painter
     {
         static Color32[] basePx;
-        static float[] baseL;
         static float[] refL = new float[Regions];
         static Material template;
         static bool templateIsGame;   // the game's own suit material (MoreCompany's menu copy can't glow: its shader lacks the variants)
@@ -33,6 +32,10 @@ namespace SuitTailor
 
         public static bool Ready => basePx != null && template != null;
 
+        /// <summary>The template is as sure as a search by name can make it: looking through the loaded materials
+        /// again can't find a better one (only the lobby's rack suit can still replace it).</summary>
+        public static bool TemplateSettled => Ready && Rank(templateFrom) >= Rank(TemplateFrom.NameGuessed);
+
         /// <summary>Takes the vanilla suit material (from the ship's suit list, or MoreCompany's menu model) as the
         /// template for every painted suit. Reading the texture back has to happen on the main thread.</summary>
         public static void SetTemplate(Material m, TemplateFrom from)
@@ -46,6 +49,7 @@ namespace SuitTailor
             }
             var tex = (m.HasProperty("_BaseColorMap") ? m.GetTexture("_BaseColorMap") : null) ?? m.mainTexture;
             if (tex == null) return;
+            RegionMap.EnsureLoaded();
             var rt = RenderTexture.GetTemporary(Size, Size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             var prev = RenderTexture.active;
             Graphics.Blit(tex, rt);
@@ -60,11 +64,9 @@ namespace SuitTailor
             // ReadPixels rows run bottom-up; the region map was baked top-down
             basePx = new Color32[px.Length];
             for (int y = 0; y < Size; y++) Array.Copy(px, (Size - 1 - y) * Size, basePx, y * Size, Size);
-            baseL = new float[basePx.Length];
-            for (int i = 0; i < basePx.Length; i++) baseL[i] = PixelMath.Lum(basePx[i]);
             var per = new List<float>[Regions];
             for (int r = 0; r < Regions; r++) per[r] = new List<float>();
-            for (int i = 0; i < RegionMap.Region.Length; i++) if (RegionMap.Region[i] != 0 && RegionMap.Region[i] < Regions) per[RegionMap.Region[i]].Add(baseL[i]);
+            for (int i = 0; i < RegionMap.Region.Length; i++) if (RegionMap.Region[i] != 0 && RegionMap.Region[i] < Regions) per[RegionMap.Region[i]].Add(PixelMath.Lum(basePx[i]));
             for (int r = 1; r < Regions; r++)
             {
                 per[r].Sort();
@@ -81,8 +83,9 @@ namespace SuitTailor
         /// The texture read back at first stays the painting base (every copy is the same vanilla suit).</summary>
         static void UseGameTemplate(Material m, TemplateFrom from)
         {
-            foreach (var e in cache.Values) if (e.Mat != null) DestroyMat(e.Mat);
+            foreach (var e in cache.Values) Destroy(e);
             cache.Clear();
+            queue.Clear();
             DropPreview();
             template = m;
             templateFrom = from;

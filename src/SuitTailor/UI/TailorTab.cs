@@ -64,10 +64,15 @@ namespace SuitTailor
             // the game's own suit material if it's loaded (it can glow), else MoreCompany's menu copy. Some mods load
             // their own copies under the same name; with more than one we can't tell which is the game's, so painting
             // waits for the lobby's rack suit to glow (see Painter.TemplateFrom).
-            var named = Resources.FindObjectsOfTypeAll<Material>().Where(x => x != null && x.name == "DefaultPlayerSuit" && x.IsKeywordEnabled("_MASKMAP")).ToList();
-            if (named.Count > 1) Plugin.Log.LogInfo($"[ST] {named.Count} materials are called DefaultPlayerSuit (other mods' copies); glow shows once you're in a lobby");
-            if (named.Count > 0) Painter.SetTemplate(named[0], named.Count == 1 ? Painter.TemplateFrom.NameGuessed : Painter.TemplateFrom.NameAmbiguous);
-            else if (display.Length > 0) Painter.SetTemplate(display[0].sharedMaterial, Painter.TemplateFrom.MenuModel);
+            // The search walks every loaded material (tens of thousands in a big pack), so it's skipped once it
+            // can't find anything better than the template there already is.
+            if (!Painter.TemplateSettled)
+            {
+                var named = Resources.FindObjectsOfTypeAll<Material>().Where(x => x != null && x.name == "DefaultPlayerSuit" && x.IsKeywordEnabled("_MASKMAP")).ToList();
+                if (named.Count > 1) Plugin.Log.LogInfo($"[ST] {named.Count} materials are called DefaultPlayerSuit (other mods' copies); glow shows once you're in a lobby");
+                if (named.Count > 0) Painter.SetTemplate(named[0], named.Count == 1 ? Painter.TemplateFrom.NameGuessed : Painter.TemplateFrom.NameAmbiguous);
+                else if (display.Length > 0) Painter.SetTemplate(display[0].sharedMaterial, Painter.TemplateFrom.MenuModel);
+            }
             Build();
             ShowSuits(own);
             Painter.Request(Library.Worn, ShowOnModel);

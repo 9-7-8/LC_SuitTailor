@@ -16,7 +16,12 @@ namespace SuitTailor
     /// slot's own suit material, so the rack suit, whoever wears it, their body and a Masked copying them all show it
     /// through the game's own code. More Suits (and TooManySuits) sort the rack by suit number, so these come last.
     ///
-    /// A slot stays filled while anyone is wearing it, even after its owner leaves or deletes the design.</summary>
+    /// A slot stays filled while anyone is wearing it, even after its owner leaves or deletes the design.
+    ///
+    /// Painting waits until a slot is needed (setting PaintRackSuitsWhenSeen): its rack suit is being drawn (with
+    /// TooManySuits, its page is the one showing), or a player or a Masked wears it. Until then the slot keeps the
+    /// plain suit material, which nobody can see. In orbit, a slot nobody has needed for a while gives its paint back
+    /// (never on a moon: a body left there can still be wearing it).</summary>
     internal static class SharedSuits
     {
         public const int SlotCount = 64;
@@ -30,7 +35,12 @@ namespace SuitTailor
         static readonly List<UnlockableItem> items = new List<UnlockableItem>();
         static Material blank;
 
-        class Slot { public ulong Owner; public string Code; public Design Design; }
+        const float WatchEvery = 0.25f;     // how often the slots are checked for being needed
+        const float RackEvery = 1f;         // how often the rack's suits are looked up again
+        const float UnpaintAfter = 45f;     // in orbit: seconds a slot goes unneeded before its paint is given back
+
+        /// <summary>Asked: its paint was asked for (Mat arrives a moment later). Needed: when it was last seen or worn.</summary>
+        class Slot { public ulong Owner; public string Code; public Design Design; public bool Asked; public Material Mat; public float Needed; }
         static readonly Dictionary<int, Slot> slots = new Dictionary<int, Slot>();               // every machine
         static readonly Dictionary<ulong, List<string>> offered = new Dictionary<ulong, List<string>>();   // host
         static readonly Dictionary<int, NetworkObject> spawned = new Dictionary<int, NetworkObject>();     // host
@@ -38,7 +48,8 @@ namespace SuitTailor
 #if DEBUG
         public static List<string> ExtraForTest;   // the self-test "saves" a suit without touching designs.json
 #endif
-        static float nextCheck;
+        static float nextCheck, nextWatch, rackAt;
+        static UnlockableSuit[] rack = new UnlockableSuit[0];
         static bool warnedFull;
 
         static NetworkManager NM => NetworkManager.Singleton;
@@ -64,8 +75,8 @@ namespace SuitTailor
             return found;
         }
 
-        /// <summary>The painted materials the slots use: the painter must keep these even if no renderer shows them.</summary>
-        public static IEnumerable<Material> Materials => slots.Keys.Select(id => items[id - FirstSlot].suitMaterial).Where(m => m != null);
+        /// <summary>The painted materials the slots hold now: the painter must keep these even if no renderer shows them.</summary>
+        public static IEnumerable<Material> Materials => slots.Values.Where(s => s.Mat != null).Select(s => s.Mat);
 
         static string Placeholder(int i) => $"Shared suit {i + 1}";
 
@@ -238,10 +249,13 @@ namespace SuitTailor
             Net.Send(MSlots, client, Table());
         }
 
-        /// <summary>Host, every few seconds: frees slots that were only kept because someone was wearing them.</summary>
+        /// <summary>Every frame. Everyone: paints the slots that are needed (a few times a second). Host, every few
+        /// seconds: frees slots that were only kept because someone was wearing them.</summary>
         public static void Tick()
         {
-            if (!IsHost || FirstSlot < 0 || Time.realtimeSinceStartup < nextCheck) return;
+            if (FirstSlot < 0) return;
+            Watch();
+            if (!IsHost || Time.realtimeSinceStartup < nextCheck) return;
             nextCheck = Time.realtimeSinceStartup + 3f;
             var connected = new HashSet<ulong>(NM.ConnectedClientsIds);
             bool orphan = slots.Values.Any(s => !connected.Contains(s.Owner) || !offered.TryGetValue(s.Owner, out var l) || !l.Contains(s.Code) || !Settings.SavedSuitsOnRack.Value);
@@ -267,26 +281,82 @@ namespace SuitTailor
             foreach (var id in slots.Keys.Where(k => !seen.Contains(k)).ToList()) Fill(id, null);
         }
 
-        /// <summary>Puts a design in a slot (or empties it): its name on the rack, and its painted suit.</summary>
+        /// <summary>Puts a design in a slot (or empties it): its name on the rack, and its painted suit, straight
+        /// away if the slot was showing one (or painting isn't set to wait), else once the slot is needed.</summary>
         static void Fill(int id, Slot s)
         {
             if (!IsSlot(id)) return;
             var item = items[id - FirstSlot];
+            bool wasPainted = slots.TryGetValue(id, out var old) && old.Asked;
             if (s == null)
             {
                 slots.Remove(id);
                 item.unlockableName = Placeholder(id - FirstSlot);
                 item.suitMaterial = blank;
+                if (wasPainted) Painter.TrimSoon();
                 return;
             }
             slots[id] = s;
             item.unlockableName = s.Design.Name;
+            if (wasPainted || !Settings.PaintWhenSeen.Value) Paint(id, s);
+        }
+
+        static void Paint(int id, Slot s)
+        {
+            s.Asked = true;
+            s.Needed = Time.realtimeSinceStartup;
             Painter.Request(s.Design, m =>
             {
-                if (!slots.TryGetValue(id, out var now) || now != s) return;
-                item.suitMaterial = m;
+                if (!slots.TryGetValue(id, out var now) || now != s || !s.Asked) return;
+                s.Mat = m;
+                items[id - FirstSlot].suitMaterial = m;
                 Show(id, m);
             });
+        }
+
+        /// <summary>Gives a slot's paint back: the slot and its rack suit show the plain suit again, and the painter
+        /// may let the painted one go (it's painted again when the slot is next needed).</summary>
+        static void Unpaint(int id, Slot s)
+        {
+            s.Asked = false;
+            s.Mat = null;
+            items[id - FirstSlot].suitMaterial = blank;
+            Show(id, blank);
+            Painter.TrimSoon();
+        }
+
+        /// <summary>A suit is being put on (a player, a Masked): if it's a slot still waiting for its paint, paint it now.</summary>
+        public static void Need(int suitId)
+        {
+            if (!slots.TryGetValue(suitId, out var s)) return;
+            s.Needed = Time.realtimeSinceStartup;
+            if (!s.Asked) Paint(suitId, s);
+        }
+
+        /// <summary>A few times a second: paints the slots whose rack suit is being drawn or that someone wears, and in
+        /// orbit gives back the paint of slots nobody has needed for a while.</summary>
+        static void Watch()
+        {
+            float now = Time.realtimeSinceStartup;
+            if (slots.Count == 0 || now < nextWatch) return;
+            nextWatch = now + WatchEvery;
+            var sor = StartOfRound.Instance;
+            if (sor == null) return;
+            if (!Settings.PaintWhenSeen.Value)
+            {
+                foreach (var id in slots.Keys) Need(id);   // painting only changes a slot, never the table
+                return;
+            }
+            if (now - rackAt > RackEvery) { rack = UnityEngine.Object.FindObjectsOfType<UnlockableSuit>(); rackAt = now; }
+            foreach (var suit in rack)
+                if (suit != null && suit.suitRenderer != null && suit.suitRenderer.enabled && suit.gameObject.activeInHierarchy) Need(suit.syncedSuitID.Value);
+            foreach (var p in sor.allPlayerScripts)
+                if (p != null && (p.isPlayerControlled || p.isPlayerDead)) Need(p.currentSuitID);
+            foreach (var kv in slots)
+            {
+                if (Suits.MaskedWears(kv.Key)) Need(kv.Key);
+                else if (sor.inShipPhase && kv.Value.Asked && now - kv.Value.Needed > UnpaintAfter) Unpaint(kv.Key, kv.Value);
+            }
         }
 
         /// <summary>The painted suit on the rack, on whoever wears this slot, and on their bodies.</summary>

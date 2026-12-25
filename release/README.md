@@ -76,6 +76,7 @@ Suit Tailor runs on its own. Without MoreCompany you get a suit button in the bo
 - Change your suit mid-game from the quick menu (Suit Tailor's button, or MoreCompany's cosmetics screen).
 - Players without the mod see the Tailored Suit as the plain orange suit.
 - **Custom textures are sent to your friends** (new in 0.6.0): they see your PNG textures on your suit, your body and the rack without having the file. Only the picture is sent, never its file name. Settings in `Texture sharing`: turn sending or receiving off, and limit the size (default 256 px, 128 KB).
+- **Light on memory in big modpacks** (new in 0.6.1): a saved suit on the rack is painted when you look at its page or someone wears it, not all at once, and suits nobody has seen for a while give their memory back in orbit. Settings in `Memory`.
 - **Seeing each other's suits hasn't been tested with two people yet** (see Testing). If you try it, please tell us how it went.
 
 ## Compatibility

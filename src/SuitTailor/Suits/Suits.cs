@@ -77,7 +77,7 @@ namespace SuitTailor
         static void PaintBody(DeadBodyInfo body, Material m)
         {
             foreach (var r in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
-                if (r.sharedMaterial != null && (r.sharedMaterial == item?.suitMaterial || r.sharedMaterial.name.StartsWith("SuitTailor"))) r.sharedMaterial = m;
+                if (r.sharedMaterial != null && (r.sharedMaterial == item?.suitMaterial || r.sharedMaterial.name.StartsWith(Api.MaterialPrefix))) r.sharedMaterial = m;
         }
 
         // Masked in the Tailored Suit: which suit each was last given, and which player's paint that was meant for. A
@@ -95,7 +95,15 @@ namespace SuitTailor
             look.Suit = suitId;
             look.For = null;
             look.Job = ++jobs;   // anything still being painted for an earlier suit is dropped
+            SharedSuits.Need(suitId);   // a shared suit nobody has looked at yet is painted now; its paint reaches this Masked through RepaintMasksInSuit
             PaintMasked(masked);
+        }
+
+        /// <summary>Whether a living Masked wears this suit.</summary>
+        public static bool MaskedWears(int suitId)
+        {
+            foreach (var kv in masks) if (kv.Key != null && kv.Value.Suit == suitId) return true;
+            return false;
         }
 
         /// <summary>Paints a Masked in the Tailored Suit the way the player it copies looks right now. The game's own
@@ -118,7 +126,7 @@ namespace SuitTailor
             }
             // the player in the same suit already wears their painted suit: that's exactly what to copy
             var own = p.thisPlayerModel != null ? p.thisPlayerModel.sharedMaterial : null;
-            if (p.currentSuitID == SuitIndex && own != null && own.name == "SuitTailor suit") { Wear(own); return; }
+            if (p.currentSuitID == SuitIndex && Painter.IsPainted(own)) { Wear(own); return; }
             var d = DesignFor(p);
             if (d != null) Painter.Request(d, Wear);
         }

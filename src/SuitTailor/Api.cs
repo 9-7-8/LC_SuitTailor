@@ -11,6 +11,16 @@ namespace SuitTailor
         /// it's only a placeholder.</summary>
         public const string SuitName = Suits.SuitName;
 
+        /// <summary>Every material and texture Suit Tailor makes has a name starting with this. A painted suit's
+        /// material is "SuitTailor suit" plus eight hex digits for its design, its textures "SuitTailor_" plus the same
+        /// digits ("_glow" for the glow texture). Since 0.6.1.</summary>
+        public const string MaterialPrefix = "SuitTailor";
+
+        /// <summary>True if the material is one of Suit Tailor's painted suits. Its textures are made in code, shared
+        /// by everything showing that design, and freed by Suit Tailor itself once nothing shows it: a memory mod
+        /// should leave them alone (they can't be loaded again from any file). Since 0.6.1.</summary>
+        public static bool IsPaintedSuit(Material material) => Painter.IsPainted(material);
+
         /// <summary>Share codes for the built-in presets, and for the suits saved on this PC if includeSaved is true. Send
         /// a code to other players and everyone can paint the same suit. Codes include the suit's name. Since 0.6.0 custom
         /// textures in them are named by their shared id, so other players get the texture when they paint the code.</summary>

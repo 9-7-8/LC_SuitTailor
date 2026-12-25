@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.1
+- **Much less memory with many saved suits.** A saved suit on the rack is now painted when its rack page is showing or someone wears it, not the moment it's shared. Before, every player's saved suits were all painted on every computer and kept for the whole lobby: about 110 MB for 20 suits, 360 MB for a full rack of 64. In orbit, suits nobody has worn or looked at for 45 seconds give their paint back. A suit you see for the first time can show the plain suit for a moment while it's painted. Setting `PaintRackSuitsWhenSeen` (on) turns this off.
+- Joining a lobby with many shared suits no longer paints them all at once: two at a time, one finished suit a frame.
+- New setting `MaxPaintedSuits` (16): how many painted suits are kept once nothing shows them. Suits being worn or shown are always kept.
+- New setting `CompressSuitTextures` (off): compresses painted suits to about an eighth of the memory. Colours can band slightly on smooth shading, so compare before leaving it on.
+- 8 MB less memory all the time (a smaller suit map, loaded when it's first needed), 7 MB less once you've used the designer (its preview lets go of half its memory when you stop editing), and 2 MB less for each rainbow glow.
+- The designer opens faster in big modpacks after the first time (it no longer searches every loaded material again).
+- For other mods: each painted suit's material and textures now have their own name (`SuitTailor suit 1a2b3c4d`), and `Api.IsPaintedSuit` says whether a material is one of them. Nothing looks different.
+
 ## 0.6.0
 - **Custom textures are shared with the lobby.** The PNG textures on your suit now show for everyone with Suit Tailor 0.6.0, on you, on your body, on Masked copying you, on your saved suits on the rack, and on Crew Expendable's bodies. Players who join later get them too. They no longer need the same file in their own textures folder.
 - Only the picture's grey levels are sent, scaled down and compressed, named by a hash of its pixels: never the file name, where it is, or anything else in the file.

@@ -48,6 +48,8 @@ namespace SuitTailor
         static List<UnlockableItem> List => StartOfRound.Instance.unlockablesList.unlockables;
         static UnlockableSuit[] Rack => FindObjectsOfType<UnlockableSuit>().Where(s => s.NetworkObject != null && s.NetworkObject.IsSpawned).ToArray();
         static UnlockableSuit[] SharedRack => Rack.Where(s => SharedSuits.IsSlot(s.syncedSuitID.Value)).OrderBy(s => s.syncedSuitID.Value).ToArray();
+        /// <summary>Being drawn on the rack (TooManySuits turns the renderers of the other pages off).</summary>
+        static bool Showing(UnlockableSuit s) => s.suitRenderer != null && s.suitRenderer.enabled && s.gameObject.activeInHierarchy;
 
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
         static bool DawnRegistered(UnlockableItem it) => Dawn.UnlockableItemExtensions.GetDawnInfo(it)?.Key?.Namespace == "suit_tailor";
@@ -85,12 +87,14 @@ namespace SuitTailor
                 var others = Rack.Where(s => !SharedSuits.IsSlot(s.syncedSuitID.Value)).Select(s => s.syncedSuitID.Value).DefaultIfEmpty(-1).Max();
                 return SharedRack.All(s => s.syncedSuitID.Value > others) ? null : $"highest other #{others}";
             });
-            Check("each rack suit shows its painted design", () =>
+            // 0.6.1: a rack suit is painted once it's being drawn (with TooManySuits: its page is showing); the others wait
+            Check("each rack suit that's showing has its painted design", () =>
             {
                 var bad = SharedRack.Where(s => s.suitRenderer == null || s.suitRenderer.sharedMaterial == null || s.suitRenderer.sharedMaterial != List[s.syncedSuitID.Value].suitMaterial
-                    || s.suitRenderer.sharedMaterial.name != "SuitTailor suit").Select(s => $"#{s.syncedSuitID.Value}: {s.suitRenderer?.sharedMaterial?.name}").ToList();
+                    || (Showing(s) && !Painter.IsPainted(s.suitRenderer.sharedMaterial))).Select(s => $"#{s.syncedSuitID.Value}: {s.suitRenderer?.sharedMaterial?.name}").ToList();
                 return bad.Count == 0 ? null : string.Join(", ", bad);
             });
+            Note($"shared rack suits painted: {SharedRack.Count(s => Painter.IsPainted(s.suitRenderer?.sharedMaterial))} of {SharedRack.Length} ({SharedRack.Count(Showing)} showing; PaintRackSuitsWhenSeen {Settings.PaintWhenSeen.Value})");
             Check("each rack suit is named after its design", () =>
             {
                 var bad = SharedRack.Where(s => SharedSuits.DesignOf(s.syncedSuitID.Value) == null
@@ -131,7 +135,7 @@ namespace SuitTailor
             yield return new WaitForSecondsRealtime(6f);
             Check($"a newly saved suit shows up on the rack ({expect + 1})", () => SharedRack.Length == expect + 1 ? null : $"{SharedRack.Length}");
             Check("it hangs last", () => SharedSuits.DesignOf(SharedRack.Last().syncedSuitID.Value)?.Name == "Self-test suit" ? null : SharedSuits.DesignOf(SharedRack.Last().syncedSuitID.Value)?.Name);
-            Check("it shows its painted design", () => SharedRack.Last().suitRenderer.sharedMaterial == List[SharedRack.Last().syncedSuitID.Value].suitMaterial && SharedRack.Last().suitRenderer.sharedMaterial.name == "SuitTailor suit" ? null : SharedRack.Last().suitRenderer.sharedMaterial?.name);
+            Check("it shows its painted design", () => SharedRack.Last().suitRenderer.sharedMaterial == List[SharedRack.Last().syncedSuitID.Value].suitMaterial && (!Showing(SharedRack.Last()) || Painter.IsPainted(SharedRack.Last().suitRenderer.sharedMaterial)) ? null : SharedRack.Last().suitRenderer.sharedMaterial?.name);
             yield return Picture("rack-after-save");
 
             // the client stops sharing it: it comes down again (nobody wears it)
@@ -156,7 +160,7 @@ namespace SuitTailor
                                : StartOfRound.Instance.allPlayerScripts.FirstOrDefault(x => x != null && x.isPlayerControlled && x != GameNetworkManager.Instance.localPlayerController);
                 if (p == null) return "no host player";
                 var m = p.thisPlayerModel.sharedMaterial;
-                return p.currentSuitID == Suits.SuitIndex && m != null && m.name == "SuitTailor suit" ? null : $"suit #{p.currentSuitID} (Tailored #{Suits.SuitIndex}), {m?.name}";
+                return p.currentSuitID == Suits.SuitIndex && Painter.IsPainted(m) ? null : $"suit #{p.currentSuitID} (Tailored #{Suits.SuitIndex}), {m?.name}";
             });
             yield return WearAgainTest();
             yield return MaskedTest();
@@ -219,7 +223,7 @@ namespace SuitTailor
             yield return new WaitForSecondsRealtime(6f);
             var players = StartOfRound.Instance.allPlayerScripts.Where(p => p != null && p.isPlayerControlled).ToList();
             Check("Masked: both players wear the Tailored Suit in different paint", () =>
-                players.Count == 2 && players.All(p => p.currentSuitID == Suits.SuitIndex && p.thisPlayerModel.sharedMaterial?.name == "SuitTailor suit")
+                players.Count == 2 && players.All(p => p.currentSuitID == Suits.SuitIndex && Painter.IsPainted(p.thisPlayerModel.sharedMaterial))
                 && players[0].thisPlayerModel.sharedMaterial != players[1].thisPlayerModel.sharedMaterial ? null
                 : string.Join(", ", players.Select(p => $"#{p.playerClientId} suit {p.currentSuitID} {p.thisPlayerModel.sharedMaterial?.name}")));
             MaskedPlayerEnemy prefab = null;
@@ -267,7 +271,7 @@ namespace SuitTailor
             if (host != null && other != null)
             {
                 Check("Masked: the other player's new design arrived last and differs from the host's", () =>
-                    other.thisPlayerModel.sharedMaterial?.name == "SuitTailor suit" && other.thisPlayerModel.sharedMaterial != host.thisPlayerModel.sharedMaterial ? null
+                    Painter.IsPainted(other.thisPlayerModel.sharedMaterial) && other.thisPlayerModel.sharedMaterial != host.thisPlayerModel.sharedMaterial ? null
                     : $"other {other.thisPlayerModel.sharedMaterial?.name}, same as host {other.thisPlayerModel.sharedMaterial == host.thisPlayerModel.sharedMaterial}");
                 hold = new GameObject("ST-MaskedTest2"); hold.SetActive(false);
                 foreach (var order in new[] { "game (host side)", "game (client side) and Mirage", "suit with nobody yet" })
@@ -281,7 +285,7 @@ namespace SuitTailor
                     Check($"Masked copying the host ({order}) wears {(none ? "the plain suit, not the other player's paint" : "the host's paint, not the other player's")}", () =>
                     {
                         var want = host.thisPlayerModel.sharedMaterial;
-                        var bad = new[] { m.rendererLOD0, m.rendererLOD1, m.rendererLOD2 }.Where(r => r != null && (none ? r.sharedMaterial == null || r.sharedMaterial.name == "SuitTailor suit" : r.sharedMaterial != want)).Select(r => r.sharedMaterial == other.thisPlayerModel.sharedMaterial ? "THE OTHER PLAYER'S" : r.sharedMaterial?.name ?? "none").ToList();
+                        var bad = new[] { m.rendererLOD0, m.rendererLOD1, m.rendererLOD2 }.Where(r => r != null && (none ? r.sharedMaterial == null || Painter.IsPainted(r.sharedMaterial) : r.sharedMaterial != want)).Select(r => r.sharedMaterial == other.thisPlayerModel.sharedMaterial ? "THE OTHER PLAYER'S" : r.sharedMaterial?.name ?? "none").ToList();
                         return bad.Count == 0 ? null : $"wears {string.Join("/", bad)}";
                     });
                     Destroy(m.gameObject);
@@ -309,7 +313,7 @@ namespace SuitTailor
             Check($"wear again: clicking the Tailored Suit already worn puts it on painted ({(IsHost ? "host's own view" : "seen from the client")})", () =>
             {
                 var m = host.thisPlayerModel.sharedMaterial;
-                return host.currentSuitID == Suits.SuitIndex && m != null && m.name == "SuitTailor suit" && host.thisPlayerModelArms.sharedMaterial == m ? null : $"suit #{host.currentSuitID}, {m?.name}";
+                return host.currentSuitID == Suits.SuitIndex && Painter.IsPainted(m) && host.thisPlayerModelArms.sharedMaterial == m ? null : $"suit #{host.currentSuitID}, {m?.name}";
             });
         }
 

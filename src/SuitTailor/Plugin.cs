@@ -16,7 +16,7 @@ namespace SuitTailor
     [BepInDependency(DawnLibCompat.Guid, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.6.0";
+        public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.6.1";
         internal static ManualLogSource Log;
 
         void Awake()
@@ -24,16 +24,16 @@ namespace SuitTailor
             Log = Logger;
             Settings.Bind(Config);
             LethalConfigSupport.TryRegister(Config, "Design your own suits, and share them with your crew.", Logger, "Shared suits/SavedSuitsOnRack",
-                "Texture sharing/ShareMyTextures", "Texture sharing/ReceiveTextures", "Texture sharing/MaxTextureSide", "Texture sharing/MaxTextureKB", "Texture sharing/DiskCache");
+                "Texture sharing/ShareMyTextures", "Texture sharing/ReceiveTextures", "Texture sharing/MaxTextureSide", "Texture sharing/MaxTextureKB", "Texture sharing/DiskCache",
+                "Memory/PaintRackSuitsWhenSeen", "Memory/MaxPaintedSuits", "Memory/CompressSuitTextures");
             Settings.SavedSuitsOnRack.SettingChanged += (_, __) => { SharedSuits.OfferMine(); SharedSuits.Arrange(); };
             Settings.ShareTextures.SettingChanged += (_, __) => Net.SendAgain();
             Settings.MaxTextureSide.SettingChanged += (_, __) => Net.SendAgain();
             Settings.MaxTextureKB.SettingChanged += (_, __) => Net.SendAgain();
+            Settings.MaxPaintedSuits.SettingChanged += (_, __) => Painter.TrimSoon();
             TexShare.Arrived += Painter.TextureArrived;
             try
             {
-                RegionMap.Load();
-                SkeletonMask.Load();
                 Library.Load();
                 Textures.Refresh();
                 Library.WornChanged += Suits.ApplyAll;

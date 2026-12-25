@@ -8,6 +8,8 @@ namespace SuitTailor
         public static ConfigEntry<bool> SavedSuitsOnRack;
         public static ConfigEntry<bool> ShareTextures, ReceiveTextures, DiskCache;
         public static ConfigEntry<int> MaxTextureSide, MaxTextureKB;
+        public static ConfigEntry<bool> PaintWhenSeen, CompressSuits;
+        public static ConfigEntry<int> MaxPaintedSuits;
 
         public static void Bind(ConfigFile c)
         {
@@ -32,6 +34,19 @@ namespace SuitTailor
             DiskCache = c.Bind(S, "DiskCache", true,
                 "Keep textures you've received on disk (SuitTailor/texture-cache next to your saved suits, at most 200), so the same one " +
                 "isn't downloaded again in a later lobby.");
+            const string M = "Memory";
+            PaintWhenSeen = c.Bind(M, "PaintRackSuitsWhenSeen", true,
+                "Paint a saved suit on the rack only once its rack page is showing or someone wears it, instead of painting every player's saved suits " +
+                "as soon as they're shared (5.6 MB of graphics memory each, 7 MB if it glows). A suit you see for the first time shows the plain suit for a " +
+                "moment while it's painted. In orbit, suits nobody has worn or seen for 45 seconds go back to waiting. Off: every shared suit is painted " +
+                "straight away and kept, as before 0.6.1. Only your own game.");
+            MaxPaintedSuits = c.Bind(M, "MaxPaintedSuits", 16, new ConfigDescription(
+                "How many painted suits are kept in memory. Above this, painted suits that nothing is showing are let go, oldest first, and painted again " +
+                "if they're needed. Suits being worn or shown on the rack are always kept, so there can be more than this.", new AcceptableValueRange<int>(4, 128)));
+            CompressSuits = c.Bind(M, "CompressSuitTextures", false,
+                "Compress each painted suit in graphics memory: about 0.7 MB instead of 5.6 MB. Colours can band slightly on smooth shading, and painting a " +
+                "suit takes a little longer, so it's off until you've compared the two. The designer's preview and rainbow glows are never compressed. " +
+                "Only your own game; applies to suits painted after the change.");
         }
     }
 }

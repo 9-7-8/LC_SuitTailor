@@ -12,7 +12,9 @@ namespace SuitTailor
         /// <summary>Glow texels that cycle: index into the uploaded glow texture, place on the rainbow (0..255), strength.</summary>
         internal class RainbowGlow { public int[] Index; public byte[] Phase, Gain; }
 
-        class Cycling { public Texture2D Tex; public Color32[] Still, Work; public RainbowGlow Rb; }
+        /// <summary>A glow texture being recoloured. Still: the fixed glow under each cycling texel (same order as
+        /// Rb.Index); the other texels never change, so nothing else of the picture is kept.</summary>
+        class Cycling { public Texture2D Tex; public Color32[] Still; public RainbowGlow Rb; }
 
         const float RainbowSeconds = 4f;      // one trip round the colours
         const float RainbowStep = 1f / 15f;   // recolour 15 times a second
@@ -20,14 +22,24 @@ namespace SuitTailor
         static Color32[] rainbowLut;
         static float nextRainbow;
 
-        /// <summary>Starts recolouring a glow texture (uploaded readable, from the painted pixels).</summary>
-        static void StartCycling(Texture2D tex, Color32[] painted, RainbowGlow rb)
+        /// <summary>Starts recolouring a glow texture (uploaded readable, from the painted pixels: in texture order,
+        /// or top row first if topDown). With no rainbow, stops any cycling the texture had.</summary>
+        static void StartCycling(Texture2D tex, Color32[] painted, RainbowGlow rb, bool topDown = false)
         {
             cycling.RemoveAll(c => c.Tex == tex);
             if (rb == null || rb.Index.Length == 0) return;
-            var still = new Color32[painted.Length];   // the fixed glow, flipped the way Upload flips it
-            for (int y = 0; y < EmisSize; y++) System.Array.Copy(painted, y * EmisSize, still, (EmisSize - 1 - y) * EmisSize, EmisSize);
-            cycling.Add(new Cycling { Tex = tex, Still = still, Work = new Color32[still.Length], Rb = rb });
+            if (!tex.isReadable || tex.format != TextureFormat.RGBA32)
+            {
+                Plugin.Log.LogWarning($"[ST] the glow texture '{tex.name}' can't be recoloured ({tex.format}, readable {tex.isReadable}): its rainbow glow stays still");
+                return;
+            }
+            var still = new Color32[rb.Index.Length];
+            for (int k = 0; k < still.Length; k++)
+            {
+                int e = rb.Index[k];
+                still[k] = painted[topDown ? (EmisSize - 1 - e / EmisSize) * EmisSize + e % EmisSize : e];
+            }
+            cycling.Add(new Cycling { Tex = tex, Still = still, Rb = rb });
         }
 
         static void PumpRainbow()
@@ -44,17 +56,16 @@ namespace SuitTailor
             {
                 var c = cycling[n];
                 if (c.Tex == null) { cycling.RemoveAt(n); continue; }   // its material was dropped
-                System.Array.Copy(c.Still, c.Work, c.Still.Length);
+                var px = c.Tex.GetPixelData<Color32>(0);   // the texture's own pixels: only the cycling texels are rewritten
                 var rb = c.Rb;
                 for (int k = 0; k < rb.Index.Length; k++)
                 {
                     var col = rainbowLut[(rb.Phase[k] - shift) & 255];   // minus: the colours flow up the suit
-                    int g = rb.Gain[k], e = rb.Index[k];
-                    var o = c.Work[e];
-                    c.Work[e] = new Color32((byte)System.Math.Min(255, o.r + col.r * g / 255), (byte)System.Math.Min(255, o.g + col.g * g / 255),
-                                            (byte)System.Math.Min(255, o.b + col.b * g / 255), 255);
+                    int g = rb.Gain[k];
+                    var o = c.Still[k];
+                    px[rb.Index[k]] = new Color32((byte)System.Math.Min(255, o.r + col.r * g / 255), (byte)System.Math.Min(255, o.g + col.g * g / 255),
+                                                  (byte)System.Math.Min(255, o.b + col.b * g / 255), 255);
                 }
-                c.Tex.SetPixels32(c.Work);
                 c.Tex.Apply(true, false);
             }
         }

@@ -3,6 +3,18 @@
 2026-11-27: The user tried it in game (menu, designing, presets, wearing it on the ship) and says it works great; scrolling, arrow keys and the backpack band were fixed after her feedback.
 Still unconfirmed: the **multiplayer** section below (needs a friend with the mod).
 
+## New in 0.6.1: memory (builds; not run in the game yet)
+Needs More Suits; best with TooManySuits and two players, each with several saved suits (more than one rack page of shared suits).
+1. **Rack page:** in the ship, open the page with the shared suits: each shows its design within about a second (the plain suit for a moment is expected). Flip to the next page: the same. The log has no `painting failed`.
+2. **Wearing:** B puts on a shared suit from a page A has never opened: A sees B in the design (a moment of plain suit at most). A Masked copying B shows it too; B's body shows it after B dies.
+3. **Late joiner:** C joins while B wears a shared suit: C sees B's design without opening the rack.
+4. **Orbit:** with more than 16 shared suits, look at every page, land, play, return to orbit and wait a minute away from those pages: the log says `let go of N painted suits`. Open the pages again: every suit is painted again and looks the same.
+5. **Setting off:** `PaintRackSuitsWhenSeen` off: all shared suits are painted straight away, as in 0.6.0, and nothing is let go while it hangs on the rack.
+6. **Glow and rainbow glow:** a glowing suit and a rainbow-glow suit look and cycle as in 0.6.0, on players, the rack and the designer's preview; stop editing for 10 seconds, then edit again: the preview still updates.
+7. **Skeleton pattern, custom textures (0.6.0 list below), the Tailored Suit on rack/body/Masked:** unchanged.
+8. **`CompressSuitTextures` on:** pictures of the same suits with it off and on, side by side (smooth one-colour parts are where banding would show); rainbow glow still cycles.
+9. **Numbers:** `ram-audit/run_variant.sh` in the ship with 20+ shared suits, 0.6.0 against 0.6.1.
+
 ## New in 0.6.0: custom textures for everyone (builds; not run in the game yet)
 Two players, A (host) and B, both on 0.6.0, with a PNG in A's textures folder that B doesn't have (say `dog.png`, black and white).
 1. **B sees A's texture:** A puts the Texture pattern `dog` on the shirt and wears the Tailored Suit. Within a few seconds B sees the dog shirt on A. A's log: `texture 'dog' is shared as ~…`; B's log: `texture ~… arrived (…x…, … KB)`.

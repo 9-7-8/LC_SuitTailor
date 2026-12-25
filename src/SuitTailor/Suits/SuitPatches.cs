@@ -33,6 +33,7 @@ namespace SuitTailor
         static void Postfix(PlayerControllerB player, int suitID)
         {
             if (suitID == Suits.SuitIndex) Suits.Apply(player);
+            else SharedSuits.Need(suitID);   // a shared suit nobody here has looked at yet is painted now
         }
     }
 

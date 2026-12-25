@@ -7,7 +7,8 @@ namespace SuitTailor
 {
     /// <summary>The embedded regions.bin (built by tools/bake_regions.py): which part of the suit each texel of the
     /// 1024x1024 suit texture belongs to, and where on the body it sits (so stripes run straight round the body).
-    /// Loaded once at start-up; read-only after that, so the paint worker threads can share it.</summary>
+    /// Loaded when the first suit template is set (the first lobby, or the first time the designer opens); read-only
+    /// after that, so the paint worker threads can share it.</summary>
     internal static class RegionMap
     {
         public const int Size = 1024;
@@ -15,14 +16,15 @@ namespace SuitTailor
 
         /// <summary>Region of each texel, top-down.</summary>
         public static byte[] Region;
-        /// <summary>Body coordinates of each painted texel (up the body, round it), quantised to 0..65535.</summary>
+        /// <summary>Body coordinates of each painted texel (up the body, round it), quantised to 0..65535. One entry per
+        /// texel whose region isn't 0, in texel order: walk Region and count.</summary>
         public static ushort[] QUp, QSide;
-        /// <summary>Texel -> index into QUp/QSide (-1 if the texel isn't painted).</summary>
-        public static int[] CoordIndex;
         public static float UpMin, UpMax, SideMin, SideMax;
 
-        public static void Load()
+        /// <summary>Reads regions.bin the first time it's called (main thread).</summary>
+        public static void EnsureLoaded()
         {
+            if (Region != null) return;
             using (var s = typeof(Painter).Assembly.GetManifestResourceStream("SuitTailor.regions.bin"))
             using (var gz = new GZipStream(s, CompressionMode.Decompress))
             using (var ms = new MemoryStream())
@@ -34,20 +36,16 @@ namespace SuitTailor
                 if (size != Size) throw new Exception($"regions.bin is {size}, expected {Size}");
                 UpMin = BitConverter.ToSingle(b, 6); UpMax = BitConverter.ToSingle(b, 10);
                 SideMin = BitConverter.ToSingle(b, 14); SideMax = BitConverter.ToSingle(b, 18);
-                Region = new byte[Size * Size];
-                Buffer.BlockCopy(b, 22, Region, 0, Region.Length);
-                int n = Region.Count(r => r != 0), off = 22 + Region.Length;
+                var region = new byte[Size * Size];
+                Buffer.BlockCopy(b, 22, region, 0, region.Length);
+                int n = region.Count(r => r != 0), off = 22 + region.Length;
                 QUp = new ushort[n]; QSide = new ushort[n];
-                CoordIndex = new int[Region.Length];
-                int k = 0;
-                for (int i = 0; i < Region.Length; i++)
+                for (int k = 0; k < n; k++)
                 {
-                    if (Region[i] == 0) { CoordIndex[i] = -1; continue; }
-                    CoordIndex[i] = k;
                     QUp[k] = BitConverter.ToUInt16(b, off + k * 4);
                     QSide[k] = BitConverter.ToUInt16(b, off + k * 4 + 2);
-                    k++;
                 }
+                Region = region;
                 Plugin.Log.LogInfo($"[ST] regions loaded: {n} painted texels, body height {UpMax - UpMin:0.00}");
             }
         }
