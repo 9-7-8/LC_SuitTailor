@@ -6,109 +6,60 @@
 ![who needs it: everyone, to see suits](https://img.shields.io/badge/who%20needs%20it-everyone%2C%20to%20see%20suits-d6409f?style=flat-square&labelColor=1d1f24)
 [![licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-d6409f?style=flat-square&labelColor=1d1f24)](https://github.com/9-7-8/LC_SuitTailor/blob/HEAD/LICENSE)
 
-**Stop looking like every other orange employee.** Suit Tailor lets you design your own **custom suit** right inside Lethal Company: pick the colours, stripes, patterns, textures and glow for every part of it, put on the **Tailored Suit** from the ship's rack, and your whole crew sees your look. No image editing, no texture packs, no hunting for the right suit mod: click the suit button in the corner of the menu (or MoreCompany's cosmetics screen, if you have it) on Lethal Company v81 and start designing. And every suit your friends save **hangs on the ship's rack**, so the whole crew can try on each other's looks.
+**Stop looking like every other orange employee.** Suit Tailor lets you design your own **custom suit** inside Lethal Company: pick the colours, stripes, patterns, textures and glow for every part of it, put on the **Tailored Suit** from the ship's rack, and your whole crew sees your look. No image editing, no texture packs, no hunting for the right suit mod.
 
 ![A suit covered in pink hearts](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/texture-heart.jpg)
 
-## Why install it
-
-- **Be recognisable.** Tell your friends apart at a glance on the moon, and make your suit glow in the dark.
-- **Make it yours in seconds.** A live preview shows every change as you drag the colour picker.
-- **Never run out of ideas.** 164 ready-made colour schemes to start from, plus a **Random** button.
-- **Share your designs.** Copy a short code, paste it to a friend, and they have your suit.
-- **One suit, endless looks.** Only one new suit is added to the rack, so it doesn't crowd out your other suit mods.
-
 ## Problems this solves
-
 - "How do I make my own suit in Lethal Company?" without Unity, Photoshop or a custom suit pack
 - Everyone on the crew looks the same, so you can't tell who's who
 - Suit mods only give you a fixed set of skins you didn't choose
 - Too many suit packs cluttering the suit rack
 - Wanting matching team colours for a crew or a stream
 
-## Design every part of the suit
-
-- **Colour every part**: shirt, pants (or keep them matching), straps, helmet, oxygen tanks and their bands, gloves and boots, and the visor.
+## What you get
+- **Colour every part**: shirt, pants (or keep them matching), straps, helmet, oxygen tanks and their bands, gloves and boots, and a tinted visor. A live preview shows every change.
 - **Patterns**: vertical, horizontal and diagonal stripes or a checkerboard, in any two colours, each with its own size slider.
-- **Skeleton suit**: put bones on the shirt, pants, or gloves and boots: a ribcage, spine, arm and leg bones, bony hands. Pick the bone and suit colours, mix it per part, and make the bones glow for a spooky glow-in-the-dark skeleton costume.
-- **Custom textures**: drop black-and-white PNGs into the textures folder and tile them on any part. White takes colour 1, black colour 2, and greys blend between them. A heart and a star are included.
-- **Glow**: make any part, or the visor, glow in its own colours. On stripes, checks, textures and the skeleton, pick which colour glows: one, the other, or both. Glow-in-the-dark bones, neon stripes, glowing hearts.
-- **Tinted visor**, as faint or as strong as you like.
-- **Colour picker**: a colour square and hue bar, a hex box, and a **Random** button.
+- **Skeleton suit**: bones on the shirt, pants, or gloves and boots. Pick the bone and suit colours.
+- **Custom textures**: drop black-and-white PNGs into the textures folder and tile them on any part. A heart and a star are included. Your friends see them too: only the picture is sent, never its file name.
+- **Glow**: make any part, or the visor, glow. On a pattern, pick which colour glows, or choose a flowing rainbow.
+- **164 preset suits** to start from, a **Random** button, and as many saved suits as you like. They stay across save files, mod profiles and updates.
+- **Share codes**: *Copy code* gives you a short code (`ST1-...`). A friend pastes it and has your suit.
+- **Your crew's suits on the rack** (with More Suits): every suit anyone in the lobby saves hangs on the ship's rack, painted and named, for everyone to wear.
+- **One suit, endless looks.** One new suit goes on the rack, the **Tailored Suit**. Everyone who wears it shows their own design, on their body and on Masked that copy them too.
 
 ![The suit editor with the Bubblegum preset](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/presets-bubblegum.jpg)
 
 ![The Skeleton pattern: white bones on a black suit](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/skeleton.jpg)
 
-![Hearts with bright straps](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/hearts-straps.jpg)
-
-## 164 preset suits
-
-Start from **164 ready-made suit colour schemes**, kept in their own Presets folder so they don't clutter your suits. Flick through them with the mouse wheel or the up and down arrow keys; in a lobby, picking a suit wears it straight away. *Save copy* turns a preset into your own suit to edit.
-
-![The Icy Blue Berry Red preset](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/presets-icy-blue.jpg)
-
-## Save and share suits
-
-- **Save as many custom suits as you like.** They stay across save files, mod profiles and updates.
-- **Share codes**: *Copy code* gives you a short code (`ST1-...`). Send it to a friend, and *Paste code* adds the suit to their list.
-
-## Your crew's suits on the rack
-
-- **Save a suit and it appears on the ship's suit rack** for everyone in the lobby to wear, painted in your design and named after it.
-- Your friends' saved suits show up too, after all the other suits, so a crew can match outfits or swap looks in seconds.
-- Delete a suit or leave and it comes down (unless someone is still wearing it). Presets stay off the rack.
-- Pairs well with **More Suits** and **TooManySuits**, which give the rack more pages.
-- Don't want it? Turn off `SavedSuitsOnRack` in the config (or in LethalConfig, in game).
-
-## No MoreCompany? No problem
-
-Suit Tailor runs on its own. Without MoreCompany you get a suit button in the bottom-right corner of the main menu and the pause (quick) menu, right where MoreCompany's cosmetics button would be. It opens straight into the suit designer, with a 3D model of you to turn and admire.
+## What it needs
+- Lethal Company v81 and BepInEx. Nothing else is required.
+- Everyone who should see the suits needs Suit Tailor, in the same version. Players without it see the Tailored Suit as the plain orange suit.
+- **MoreCompany is optional.** With it, the suit maker is a Suits tab in its cosmetics screen. Without it, Suit Tailor has its own button in the bottom-right corner of the main menu and the pause menu.
+- **More Suits** is needed for the crew's saved suits on the rack. **TooManySuits** gives the rack more pages.
+- **Crew Expendable** can dress the bodies of earlier crews in Suit Tailor's suits. **Armor Tailor** adds an Armor tab.
 
 ![Suit Tailor's own button in the pause menu](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/own-button.jpg)
 
-![The suit designer, opened from Suit Tailor's own button](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/own-screen.jpg)
+## Settings
+In the BepInEx config file, or in LethalConfig in game: `SavedSuitsOnRack` (on), *Texture sharing* (send and receive custom textures, size limits of 256 px and 128 KB) and *Memory* (how many painted suits are kept).
 
-## Playing with friends
-
-- There's one new suit on the ship's rack, the **Tailored Suit**. Everyone who wears it shows their own design, and everyone with the mod sees everyone's.
-- Made to work for players who join late, and your suit also shows on your body and on Masked that copy you.
-- Change your suit mid-game from the quick menu (Suit Tailor's button, or MoreCompany's cosmetics screen).
-- Players without the mod see the Tailored Suit as the plain orange suit.
-- **Custom textures are sent to your friends** (new in 0.6.0): they see your PNG textures on your suit, your body and the rack without having the file. Only the picture is sent, never its file name. Settings in `Texture sharing`: turn sending or receiving off, and limit the size (default 256 px, 128 KB).
-- **Light on memory in big modpacks** (new in 0.6.1): a saved suit on the rack is painted when you look at its page or someone wears it, not all at once, and suits nobody has seen for a while give their memory back in orbit. Settings in `Memory`.
-- **Seeing each other's suits hasn't been tested with two people yet** (see Testing). If you try it, please tell us how it went.
-
-## Compatibility
-
-- **MoreCompany is optional**: with it, the suit maker is a Suits tab in its cosmetics screen next to your hats; without it, Suit Tailor has its own button.
-- Works alongside More Suits, TooManySuits and other suit mods.
-- **Crew Expendable** can dress the bodies of earlier crews in Suit Tailor's presets and the host's saved suits.
-- Everyone in the lobby should have Suit Tailor (the same version) to see each other's suits.
-- **LethalConfig** (optional) shows the setting in game.
+## Known limits
+- Everyone needs the same suit mods, as with any suit mod.
+- Up to 64 crew suits on the rack at once.
+- With MoreCompany, glow doesn't show in the main-menu preview. It shows in a lobby.
 
 ## Links
-
-- Source code: [LC_SuitTailor on GitHub](https://github.com/9-7-8/LC_SuitTailor)
+- Source code and developer notes: [LC_SuitTailor on GitHub](https://github.com/9-7-8/LC_SuitTailor)
 - Bugs and ideas: [GitHub issues](https://github.com/9-7-8/LC_SuitTailor/issues)
 
-![MoreCompany's cosmetics screen with the new Suits tab](https://raw.githubusercontent.com/9-7-8/LC_SuitTailor/master/docs/screenshots/cosmetics-tab.jpg)
-
 ## Making a video?
-
-**We'd love to see our mods in YouTube videos!** If you use one, please [open an issue on GitHub](https://github.com/9-7-8/LC_SuitTailor/issues/new) and leave us a comment with the link, so we can watch it.
+**We'd love to see our mods in YouTube videos.** If you use one, please [open an issue on GitHub](https://github.com/9-7-8/LC_SuitTailor/issues/new) and leave us a comment with the link, so we can watch it.
 
 ## Testing
+Played by hand on Lethal Company v81 with one player, and checked with automated tests on two copies of the game over LAN, with and without MoreCompany. Sending custom textures to friends has not been run in the game yet. Not yet played with a second player: if you try it, please tell us how it went. Logs are in [test-logs on GitHub](https://github.com/9-7-8/LC_SuitTailor/tree/master/test-logs).
 
-Played by hand on Lethal Company v81 with **one player**: designing suits, presets, glow, the main-menu Suits tab and wearing the Tailored Suit on the ship. It was also used in Crew Expendable's automated self-tests (one player), which dressed bodies in Suit Tailor presets and saved suits. **Multiplayer hasn't been tested by people yet**, so seeing each other's designs, late joiners and sharing codes between two people are still unchecked.
-
-On 2026-12-02 there were also two automated two-client LAN checks (two copies of the game on one PC, driven by a test plugin; not human play, and they didn't check suits): 0.2.1 alone passed, with only the errors every session that day showed; in the combined pack of all our mods the client couldn't join because of another mod (the Diversity v81 Patch). Their logs are in [test-logs on GitHub](https://github.com/9-7-8/LC_SuitTailor/tree/master/test-logs).
-
-On 2026-12-03, 0.3.0 passed its own automated two-copy checks with and without MoreCompany: crew suits on the rack (painted, named, last, coming and going), wearing one, and the corner button and designer. Still automated, not people playing.
-
-On 2026-12-06, 0.4.0 passed the same kind of automated two-copy check with the Core essentials modpack (MoreCompany, LethalConfig, Lategame Upgrades and more): putting the Tailored Suit back on with one click, and Masked wearing the right player's suit. Still automated, not two people playing.
-
-<details><summary>Every test run (33)</summary>
+<details><summary>Every test run (34)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -148,3 +99,6 @@ On 2026-12-06, 0.4.0 passed the same kind of automated two-copy check with the C
 | 2026-12-09 | 0.4.1 (before release; Debug) | v81 | 2 copies (LAN) | Core essentials without MoreCompany (so the quick menu's own button is used), More Suits, TooManySuits, DawnLib, Blame Finder | Self-test after replacing the OpenQuickMenu/CloseQuickMenu patches with a watcher (test-logs/2026-12-09-automated-2client-lan-0.4.1) | 43/43 on each side, all quick-menu checks included; Blame Finder: 2 errors, both game-only |
 
 </details>
+
+## Licence and credits
+GPL-3.0. Presets come from Company R&D's robot palettes. The Skeleton pattern's bone shapes come from [More Suits](https://github.com/x753/Lethal-Company-More-Suits)' skeleton suit by x753 (MIT; notice in [CREDITS.md](https://github.com/9-7-8/LC_SuitTailor/blob/master/CREDITS.md)). With [MoreCompany](https://thunderstore.io/c/lethal-company/p/notnotnotswipez/MoreCompany/) (by notnotnotswipez) the designer is built into its cosmetics screen, and without it Suit Tailor's own button sits where MoreCompany's does (our own code and picture); the Tailored Suit is added the way More Suits adds suits.
