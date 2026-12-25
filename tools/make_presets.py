@@ -11,7 +11,7 @@ greyed and darkened by k; "RAINBOW" becomes the rainbow pattern."""
 import json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(os.path.dirname(ROOT), "lethal-company", "unity-assets", "Robot", "Textures", "palettes.json")
+SRC = os.path.join(os.path.dirname(ROOT), "company-rnd", "unity-assets", "Robot", "Textures", "palettes.json")
 OUT = os.path.join(ROOT, "src", "SuitTailor", "Resources", "presets.json")
 FACTORY = {"body": "#0f1626", "accent": "#824b0d", "metal": "#444248"}
 
