@@ -71,7 +71,7 @@
   </ItemGroup>
 
   <!-- After each build, copy the plugin into the CE-SelfTest-Mods profile, but never while the game is running. -->
-  <Target Name="DeployToProfile" AfterTargets="Build">
+  <Target Name="DeployToProfile" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug'">
     <Exec Command="tasklist /FI &quot;IMAGENAME eq Lethal Company.exe&quot; /NH" ConsoleToMSBuild="true" StandardOutputImportance="low" IgnoreExitCode="true">
       <Output TaskParameter="ConsoleOutput" PropertyName="GameRunning" />
     </Exec>
