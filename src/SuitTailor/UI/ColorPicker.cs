@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -17,16 +18,18 @@ namespace SuitTailor
         readonly TMP_InputField hex;
         readonly Image swatch;
         bool quiet;
-        readonly System.Collections.Generic.List<GameObject> parts = new System.Collections.Generic.List<GameObject>();
+        readonly List<GameObject> parts = new List<GameObject>();
 
-        const int Tex = 64;
+        const int Tex = 64;          // the square's texture, texels a side
+        const int HueSteps = 128;    // the hue bar's texture, texels high
+        readonly Color32[] squarePx = new Color32[Tex * Tex];   // scratch for repainting the square
 
         public ColorPicker(Transform parent, float left, float top, float size)
         {
             // the square
             var sq = Ui.TL("SV", parent, left, top, size, size);
             square = sq.gameObject.AddComponent<RawImage>();
-            squareTex = new Texture2D(Tex, Tex, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            squareTex = new Texture2D(Tex, Tex, TextureFormat.RGBA32, false) { name = "SuitTailor colour square", wrapMode = TextureWrapMode.Clamp };
             square.texture = squareTex;
             sq.gameObject.AddComponent<Drag>().OnDrag = p => { s = Mathf.Clamp01(p.x); v = Mathf.Clamp01(p.y); Moved(); };
             squareCursor = Ui.Rect("Cursor", sq, 0, 0, 12, 12);
@@ -37,8 +40,8 @@ namespace SuitTailor
             // the hue bar
             var hb = Ui.TL("Hue", parent, left + size + 10, top, 26, size);
             var hueImg = hb.gameObject.AddComponent<RawImage>();
-            hueTex = new Texture2D(1, 128, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-            for (int y = 0; y < 128; y++) hueTex.SetPixel(0, y, Color.HSVToRGB(y / 127f, 1, 1));
+            hueTex = new Texture2D(1, HueSteps, TextureFormat.RGBA32, false) { name = "SuitTailor hue bar", wrapMode = TextureWrapMode.Clamp };
+            for (int y = 0; y < HueSteps; y++) hueTex.SetPixel(0, y, Color.HSVToRGB(y / (HueSteps - 1f), 1, 1));
             hueTex.Apply();
             hueImg.texture = hueTex;
             hb.gameObject.AddComponent<Drag>().OnDrag = p => { h = Mathf.Clamp01(p.y) * 0.9999f; Paint(); Moved(); };
@@ -105,11 +108,10 @@ namespace SuitTailor
 
         void Paint()
         {
-            var px = new Color32[Tex * Tex];
             for (int y = 0; y < Tex; y++)
                 for (int x = 0; x < Tex; x++)
-                    px[y * Tex + x] = Color.HSVToRGB(h, x / (Tex - 1f), y / (Tex - 1f));
-            squareTex.SetPixels32(px);
+                    squarePx[y * Tex + x] = Color.HSVToRGB(h, x / (Tex - 1f), y / (Tex - 1f));
+            squareTex.SetPixels32(squarePx);
             squareTex.Apply();
         }
 

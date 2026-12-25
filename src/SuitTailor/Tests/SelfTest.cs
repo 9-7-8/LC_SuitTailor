@@ -76,73 +76,73 @@ namespace SuitTailor
                     SharedSuits.FirstSlot == -1 && Suits.SuitIndex == List.Count - 1 ? null : $"first {SharedSuits.FirstSlot}, Tailored {Suits.SuitIndex}, list {List.Count}");
             else
             {
-            Check("shared slots registered after every other suit", () =>
-                SharedSuits.FirstSlot > Suits.SuitIndex && SharedSuits.FirstSlot + SharedSuits.SlotCount == List.Count ? null : $"first {SharedSuits.FirstSlot}, Tailored {Suits.SuitIndex}, list {List.Count}");
-            Check("the shared slots are never unlocked (not spawned or saved by the game)", () =>
-                Enumerable.Range(SharedSuits.FirstSlot, SharedSuits.SlotCount).All(i => !List[i].alreadyUnlocked && !List[i].hasBeenUnlockedByPlayer) ? null : "one is");
-            int expect = 2 * Library.Mine.Count;   // both copies read the same designs.json: each player shares the same ones
-            Check($"every player's saved suits are on the rack ({expect})", () => SharedRack.Length == expect && SharedSuits.Filled == expect ? null : $"{SharedRack.Length} on the rack, {SharedSuits.Filled} slots filled");
-            Check("they come after every other suit", () =>
-            {
-                var others = Rack.Where(s => !SharedSuits.IsSlot(s.syncedSuitID.Value)).Select(s => s.syncedSuitID.Value).DefaultIfEmpty(-1).Max();
-                return SharedRack.All(s => s.syncedSuitID.Value > others) ? null : $"highest other #{others}";
-            });
-            // 0.6.1: a rack suit is painted once it's being drawn (with TooManySuits: its page is showing); the others wait
-            Check("each rack suit that's showing has its painted design", () =>
-            {
-                var bad = SharedRack.Where(s => s.suitRenderer == null || s.suitRenderer.sharedMaterial == null || s.suitRenderer.sharedMaterial != List[s.syncedSuitID.Value].suitMaterial
-                    || (Showing(s) && !Painter.IsPainted(s.suitRenderer.sharedMaterial))).Select(s => $"#{s.syncedSuitID.Value}: {s.suitRenderer?.sharedMaterial?.name}").ToList();
-                return bad.Count == 0 ? null : string.Join(", ", bad);
-            });
-            Note($"shared rack suits painted: {SharedRack.Count(s => Painter.IsPainted(s.suitRenderer?.sharedMaterial))} of {SharedRack.Length} ({SharedRack.Count(Showing)} showing; PaintRackSuitsWhenSeen {Settings.PaintWhenSeen.Value})");
-            Check("each rack suit is named after its design", () =>
-            {
-                var bad = SharedRack.Where(s => SharedSuits.DesignOf(s.syncedSuitID.Value) == null
-                    || s.GetComponent<InteractTrigger>().hoverTip != "Change: " + SharedSuits.DesignOf(s.syncedSuitID.Value).Name).Select(s => s.GetComponent<InteractTrigger>().hoverTip).ToList();
-                return bad.Count == 0 ? null : string.Join(", ", bad);
-            });
-            yield return Picture("rack");
-
-            // the client puts on the first shared suit; the host should see it on them
-            int first = SharedRack.Select(s => s.syncedSuitID.Value).DefaultIfEmpty(-1).First();
-            if (!IsHost && first >= 0)
-            {
-                SharedRack[0].SwitchSuitToThis(GameNetworkManager.Instance.localPlayerController);
-                yield return new WaitForSecondsRealtime(1f);
-                Check("client: wearing it paints you in the design", () =>
+                Check("shared slots registered after every other suit", () =>
+                    SharedSuits.FirstSlot > Suits.SuitIndex && SharedSuits.FirstSlot + SharedSuits.SlotCount == List.Count ? null : $"first {SharedSuits.FirstSlot}, Tailored {Suits.SuitIndex}, list {List.Count}");
+                Check("the shared slots are never unlocked (not spawned or saved by the game)", () =>
+                    Enumerable.Range(SharedSuits.FirstSlot, SharedSuits.SlotCount).All(i => !List[i].alreadyUnlocked && !List[i].hasBeenUnlockedByPlayer) ? null : "one is");
+                int expect = 2 * Library.Mine.Count;   // both copies read the same designs.json: each player shares the same ones
+                Check($"every player's saved suits are on the rack ({expect})", () => SharedRack.Length == expect && SharedSuits.Filled == expect ? null : $"{SharedRack.Length} on the rack, {SharedSuits.Filled} slots filled");
+                Check("they come after every other suit", () =>
                 {
-                    var p = GameNetworkManager.Instance.localPlayerController;
-                    return p.currentSuitID == first && p.thisPlayerModel.sharedMaterial == List[first].suitMaterial ? null : $"suit #{p.currentSuitID}, {p.thisPlayerModel.sharedMaterial?.name}";
+                    var others = Rack.Where(s => !SharedSuits.IsSlot(s.syncedSuitID.Value)).Select(s => s.syncedSuitID.Value).DefaultIfEmpty(-1).Max();
+                    return SharedRack.All(s => s.syncedSuitID.Value > others) ? null : $"highest other #{others}";
                 });
-            }
-            yield return new WaitForSecondsRealtime(4f);
-            if (IsHost && first >= 0)
-                Check("host: the client is drawn in the shared suit they put on", () =>
+                // 0.6.1: a rack suit is painted once it's being drawn (with TooManySuits: its page is showing); the others wait
+                Check("each rack suit that's showing has its painted design", () =>
                 {
-                    var p = StartOfRound.Instance.allPlayerScripts.FirstOrDefault(x => x != null && x.isPlayerControlled && x != GameNetworkManager.Instance.localPlayerController);
-                    return p == null ? "no client" : p.currentSuitID == first && p.thisPlayerModel.sharedMaterial == List[first].suitMaterial ? null : $"suit #{p.currentSuitID}, {p.thisPlayerModel.sharedMaterial?.name}";
+                    var bad = SharedRack.Where(s => s.suitRenderer == null || s.suitRenderer.sharedMaterial == null || s.suitRenderer.sharedMaterial != List[s.syncedSuitID.Value].suitMaterial
+                        || (Showing(s) && !Painter.IsPainted(s.suitRenderer.sharedMaterial))).Select(s => $"#{s.syncedSuitID.Value}: {s.suitRenderer?.sharedMaterial?.name}").ToList();
+                    return bad.Count == 0 ? null : string.Join(", ", bad);
                 });
+                Note($"shared rack suits painted: {SharedRack.Count(s => Painter.IsPainted(s.suitRenderer?.sharedMaterial))} of {SharedRack.Length} ({SharedRack.Count(Showing)} showing; PaintRackSuitsWhenSeen {Settings.PaintWhenSeen.Value})");
+                Check("each rack suit is named after its design", () =>
+                {
+                    var bad = SharedRack.Where(s => SharedSuits.DesignOf(s.syncedSuitID.Value) == null
+                        || s.GetComponent<InteractTrigger>().hoverTip != "Change: " + SharedSuits.DesignOf(s.syncedSuitID.Value).Name).Select(s => s.GetComponent<InteractTrigger>().hoverTip).ToList();
+                    return bad.Count == 0 ? null : string.Join(", ", bad);
+                });
+                yield return Picture("rack");
 
-            // the client saves one more suit: it should show up for both, last
-            if (!IsHost)
-            {
-                var d = (Library.Mine.FirstOrDefault() ?? Design.Default()).Clone();
-                d.Name = "Self-test suit";
-                d.Parts[Design.Shirt].A = new Color32(250, 40, 200, 255);
-                SharedSuits.ExtraForTest = new List<string> { d.ToCode() };
-                SharedSuits.OfferMine();
-            }
-            yield return new WaitForSecondsRealtime(6f);
-            Check($"a newly saved suit shows up on the rack ({expect + 1})", () => SharedRack.Length == expect + 1 ? null : $"{SharedRack.Length}");
-            Check("it hangs last", () => SharedSuits.DesignOf(SharedRack.Last().syncedSuitID.Value)?.Name == "Self-test suit" ? null : SharedSuits.DesignOf(SharedRack.Last().syncedSuitID.Value)?.Name);
-            Check("it shows its painted design", () => SharedRack.Last().suitRenderer.sharedMaterial == List[SharedRack.Last().syncedSuitID.Value].suitMaterial && (!Showing(SharedRack.Last()) || Painter.IsPainted(SharedRack.Last().suitRenderer.sharedMaterial)) ? null : SharedRack.Last().suitRenderer.sharedMaterial?.name);
-            yield return Picture("rack-after-save");
+                // the client puts on the first shared suit; the host should see it on them
+                int first = SharedRack.Select(s => s.syncedSuitID.Value).DefaultIfEmpty(-1).First();
+                if (!IsHost && first >= 0)
+                {
+                    SharedRack[0].SwitchSuitToThis(GameNetworkManager.Instance.localPlayerController);
+                    yield return new WaitForSecondsRealtime(1f);
+                    Check("client: wearing it paints you in the design", () =>
+                    {
+                        var p = GameNetworkManager.Instance.localPlayerController;
+                        return p.currentSuitID == first && p.thisPlayerModel.sharedMaterial == List[first].suitMaterial ? null : $"suit #{p.currentSuitID}, {p.thisPlayerModel.sharedMaterial?.name}";
+                    });
+                }
+                yield return new WaitForSecondsRealtime(4f);
+                if (IsHost && first >= 0)
+                    Check("host: the client is drawn in the shared suit they put on", () =>
+                    {
+                        var p = StartOfRound.Instance.allPlayerScripts.FirstOrDefault(x => x != null && x.isPlayerControlled && x != GameNetworkManager.Instance.localPlayerController);
+                        return p == null ? "no client" : p.currentSuitID == first && p.thisPlayerModel.sharedMaterial == List[first].suitMaterial ? null : $"suit #{p.currentSuitID}, {p.thisPlayerModel.sharedMaterial?.name}";
+                    });
 
-            // the client stops sharing it: it comes down again (nobody wears it)
-            if (!IsHost) { SharedSuits.ExtraForTest = null; SharedSuits.OfferMine(); }
-            yield return new WaitForSecondsRealtime(8f);
-            Check("a suit nobody shares or wears any more comes down", () => SharedRack.Length == expect ? null : $"{SharedRack.Length}");
-            Check("one still worn stays up", () => first < 0 || SharedRack.Any(s => s.syncedSuitID.Value == first) ? null : "it was taken down");
+                // the client saves one more suit: it should show up for both, last
+                if (!IsHost)
+                {
+                    var d = (Library.Mine.FirstOrDefault() ?? Design.Default()).Clone();
+                    d.Name = "Self-test suit";
+                    d.Parts[Design.Shirt].A = new Color32(250, 40, 200, 255);
+                    SharedSuits.ExtraForTest = new List<string> { d.ToCode() };
+                    SharedSuits.OfferMine();
+                }
+                yield return new WaitForSecondsRealtime(6f);
+                Check($"a newly saved suit shows up on the rack ({expect + 1})", () => SharedRack.Length == expect + 1 ? null : $"{SharedRack.Length}");
+                Check("it hangs last", () => SharedSuits.DesignOf(SharedRack.Last().syncedSuitID.Value)?.Name == "Self-test suit" ? null : SharedSuits.DesignOf(SharedRack.Last().syncedSuitID.Value)?.Name);
+                Check("it shows its painted design", () => SharedRack.Last().suitRenderer.sharedMaterial == List[SharedRack.Last().syncedSuitID.Value].suitMaterial && (!Showing(SharedRack.Last()) || Painter.IsPainted(SharedRack.Last().suitRenderer.sharedMaterial)) ? null : SharedRack.Last().suitRenderer.sharedMaterial?.name);
+                yield return Picture("rack-after-save");
+
+                // the client stops sharing it: it comes down again (nobody wears it)
+                if (!IsHost) { SharedSuits.ExtraForTest = null; SharedSuits.OfferMine(); }
+                yield return new WaitForSecondsRealtime(8f);
+                Check("a suit nobody shares or wears any more comes down", () => SharedRack.Length == expect ? null : $"{SharedRack.Length}");
+                Check("one still worn stays up", () => first < 0 || SharedRack.Any(s => s.syncedSuitID.Value == first) ? null : "it was taken down");
             }
             // the host puts on the Tailored Suit; then a ship sync (what a player joining causes) must not undo the paint
             if (IsHost)

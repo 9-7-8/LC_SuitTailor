@@ -1,9 +1,10 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace SuitTailor
 {
-    /// <summary>Rainbow glow (her call, 2026-12-04: "our own rainbow"): parts set to glow Rainbow get no fixed glow colour;
+    /// <summary>Rainbow glow: parts set to glow Rainbow get no fixed glow colour;
     /// instead their glow texels are recoloured a few times a second from a rainbow that flows over the suit, the same
     /// stripes as the Rainbow pattern, moving with time. Only the glow texture changes, so the suit keeps the game's own
     /// shader, folds and shading. Each painted design has one glow texture, shared by everyone wearing it.</summary>
@@ -63,8 +64,8 @@ namespace SuitTailor
                     var col = rainbowLut[(rb.Phase[k] - shift) & 255];   // minus: the colours flow up the suit
                     int g = rb.Gain[k];
                     var o = c.Still[k];
-                    px[rb.Index[k]] = new Color32((byte)System.Math.Min(255, o.r + col.r * g / 255), (byte)System.Math.Min(255, o.g + col.g * g / 255),
-                                                  (byte)System.Math.Min(255, o.b + col.b * g / 255), 255);
+                    px[rb.Index[k]] = new Color32((byte)Math.Min(255, o.r + col.r * g / 255), (byte)Math.Min(255, o.g + col.g * g / 255),
+                                                  (byte)Math.Min(255, o.b + col.b * g / 255), 255);
                 }
                 c.Tex.Apply(true, false);
             }

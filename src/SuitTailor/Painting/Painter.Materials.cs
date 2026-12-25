@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using UnityEngine;
 
@@ -10,6 +11,14 @@ namespace SuitTailor
         /// <summary>Every painted suit's material name starts with this; the rest tells designs apart.</summary>
         const string MaterialName = "SuitTailor suit";
         const string TextureName = "SuitTailor_";
+
+        // the game's suit shader (HDRP/Lit): the properties and keywords set here
+        const string BaseColorMap = "_BaseColorMap", MainTex = "_MainTex";
+        const string EmissiveColor = "_EmissiveColor", EmissiveColorMap = "_EmissiveColorMap", EmissiveColorLdr = "_EmissiveColorLDR";
+        const string DoubleSidedKeyword = "_DOUBLESIDED_ON", EmissiveMapKeyword = "_EMISSIVE_COLOR_MAP";
+        const float CullBack = 2f;   // UnityEngine.Rendering.CullMode.Back
+        /// <summary>What a glowing suit sets these to (single-sided, back faces culled); a plain suit keeps the template's.</summary>
+        static readonly (string prop, float glowValue)[] SidedProps = { ("_DoubleSidedEnable", 0f), ("_CullMode", CullBack), ("_CullModeForward", CullBack) };
 
         static bool Compressing(bool keep) => !keep && Settings.CompressSuits.Value;
 
@@ -33,25 +42,29 @@ namespace SuitTailor
 
         static void SetAlbedo(Material m, Texture tex)
         {
-            if (m.HasProperty("_BaseColorMap")) m.SetTexture("_BaseColorMap", tex);
-            if (m.HasProperty("_MainTex")) m.SetTexture("_MainTex", tex);
+            if (m.HasProperty(BaseColorMap)) m.SetTexture(BaseColorMap, tex);
+            if (m.HasProperty(MainTex)) m.SetTexture(MainTex, tex);
         }
 
         // The game only ships the shader variants its own materials use. The suit's keywords (double-sided, mask map,
         // normal map) plus the emission map aren't one of them: switching the emission map on makes the WHOLE suit glow
-        // white (tested 2026-11-27). The same set without double-sided is one (the Woodpecker's material uses exactly
+        // white. The same set without double-sided is one (the Woodpecker's material uses exactly
         // _DISABLE_SSR_TRANSPARENT _EMISSIVE_COLOR_MAP _MASKMAP _NORMALMAP _NORMALMAP_TANGENT_SPACE), so a glowing suit drops
         // double-sided and culls back faces like the Woodpecker does.
         static string[] plainKeywords, glowKeywords;
         static bool glowMenuNoted;
 
+        /// <summary>A material's keywords with the glow map on and double-sided off: the variant the game ships.</summary>
+        static string[] WithGlow(string[] keywords) =>
+            keywords.Where(k => k != DoubleSidedKeyword).Concat(new[] { EmissiveMapKeyword }).Distinct().OrderBy(k => k).ToArray();
+
         static void SetGlow(Material m, Texture emis)
         {
-            if (!m.HasProperty("_EmissiveColor")) return;
+            if (!m.HasProperty(EmissiveColor)) return;
             if (plainKeywords == null)
             {
                 plainKeywords = template.shaderKeywords;
-                glowKeywords = plainKeywords.Where(k => k != "_DOUBLESIDED_ON").Concat(new[] { "_EMISSIVE_COLOR_MAP" }).Distinct().OrderBy(k => k).ToArray();
+                glowKeywords = WithGlow(plainKeywords);
                 Plugin.Log.LogInfo($"[ST] suit keywords: {string.Join(" ", plainKeywords)}; glowing suits use: {string.Join(" ", glowKeywords)}");
             }
             bool on = emis != null && templateIsGame;
@@ -61,19 +74,19 @@ namespace SuitTailor
                 Plugin.Log.LogInfo("[ST] glow shows once you are in a lobby: the game's own suit material isn't known yet");
             }
             m.shaderKeywords = on ? glowKeywords : plainKeywords;
-            m.SetTexture("_EmissiveColorMap", on ? emis : null);
-            m.SetColor("_EmissiveColor", on ? Color.white * GlowStrength : Color.black);
-            if (m.HasProperty("_EmissiveColorLDR")) m.SetColor("_EmissiveColorLDR", on ? Color.white : Color.black);
-            foreach (var (prop, glowValue) in new[] { ("_DoubleSidedEnable", 0f), ("_CullMode", 2f), ("_CullModeForward", 2f) })
+            m.SetTexture(EmissiveColorMap, on ? emis : null);
+            m.SetColor(EmissiveColor, on ? Color.white * GlowStrength : Color.black);
+            if (m.HasProperty(EmissiveColorLdr)) m.SetColor(EmissiveColorLdr, on ? Color.white : Color.black);
+            foreach (var (prop, glowValue) in SidedProps)
                 if (m.HasProperty(prop)) m.SetFloat(prop, on ? glowValue : template.GetFloat(prop));
         }
 
-        // ---------------- for Armor Tailor (InternalsVisibleTo, 0.5.0) ----------------
+        // ---------------- for Armor Tailor (InternalsVisibleTo) ----------------
         /// <summary>The game's own suit material, which can glow; null until one is known (glow shows once in a lobby).</summary>
         internal static Material GlowTemplate => Ready && templateIsGame ? template : null;
         /// <summary>The template's keywords with the glow map on and double-sided off (see SetGlow for why).</summary>
         internal static string[] GlowKeywords =>
-            template == null ? new string[0] : template.shaderKeywords.Where(k => k != "_DOUBLESIDED_ON").Concat(new[] { "_EMISSIVE_COLOR_MAP" }).Distinct().OrderBy(k => k).ToArray();
+            template == null ? Array.Empty<string>() : WithGlow(template.shaderKeywords);
         /// <summary>Glow textures are this many texels square.</summary>
         internal const int GlowSize = EmisSize;
         /// <summary>Starts a rainbow glow cycling on a glow texture (GlowSize square, RGBA32, uploaded readable; the

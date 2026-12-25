@@ -7,6 +7,13 @@ namespace SuitTailor
     /// <summary>The painting itself (worker thread): a design in, the suit's pixels (and glow) out.</summary>
     internal static partial class Painter
     {
+        const int VisorRegion = 6, BandsRegion = 7;                  // region numbers in regions.bin (the full list is in PaintTopDown)
+        const float QMax = 65535f;                                   // body coordinates are stored as 0..65535
+        const float ShadeMin = 0.6f, ShadeMax = 1.35f;               // how far the suit's folds may darken or lighten a painted colour
+        const float VisorShadeMin = 0.5f, VisorShadeMax = 1.6f;      // the glass keeps stronger highlights
+        const float Diagonal = 0.7071f;                              // 1 / sqrt(2): diagonal stripes as wide as straight ones
+        const float RainbowTurns = 2f;                               // times the rainbow repeats over the body's height
+
         /// <summary>Paints a design. The result's rows are in texture order (bottom row first), ready to upload.</summary>
         static Painted Paint(Design d)
         {
@@ -39,7 +46,7 @@ namespace SuitTailor
             for (int r = 1; r < Regions; r++)
             {
                 if (parts[r] == null) continue;
-                size[r] = height / Math.Max(2, (int)parts[r].Count);
+                size[r] = height / Math.Max((int)Part.MinCount, (int)parts[r].Count);
                 if (parts[r].Pattern == Pattern.Texture) texs[r] = Textures.Get(parts[r].Tex);
                 if (parts[r].Pattern == Pattern.Skeleton) bones = SkeletonMask.Bone;
             }
@@ -51,22 +58,22 @@ namespace SuitTailor
                 int k = painted++;
                 if (r >= Regions) continue;
                 float shade = (float)Math.Sqrt(Lum(basePx[i]) / refL[r]);
-                if (r == 6)
+                if (r == VisorRegion)
                 {
                     // visor: tint the glass, keeping its reflections
                     float a = d.VisorAlpha;
                     if (a <= 0f) continue;
-                    shade = Clamp(shade, 0.5f, 1.6f);
+                    shade = Clamp(shade, VisorShadeMin, VisorShadeMax);
                     var o = basePx[i];
                     outPx[i] = new Color32(
                         Mix(o.r, d.Visor.r * shade, a), Mix(o.g, d.Visor.g * shade, a), Mix(o.b, d.Visor.b * shade, a), 255);
                     if (glow && d.VisorGlow > 0) AddGlow(glowSum, i, ef, Scale(d.Visor, d.VisorGlow * a));
                     continue;
                 }
-                shade = Clamp(shade, 0.6f, 1.35f);
+                shade = Clamp(shade, ShadeMin, ShadeMax);
                 var p = parts[r];
-                float u = RegionMap.UpMin + RegionMap.QUp[k] / 65535f * height;
-                float s = RegionMap.SideMin + RegionMap.QSide[k] / 65535f * (RegionMap.SideMax - RegionMap.SideMin);
+                float u = RegionMap.UpMin + RegionMap.QUp[k] / QMax * height;
+                float s = RegionMap.SideMin + RegionMap.QSide[k] / QMax * (RegionMap.SideMax - RegionMap.SideMin);
                 float w = size[r];
                 // a: how much of colour 1 (the rest is colour 2)
                 float a1;
@@ -74,10 +81,10 @@ namespace SuitTailor
                 {
                     case Pattern.Vertical: a1 = Odd(s / w) ? 0f : 1f; break;
                     case Pattern.Horizontal: a1 = Odd(u / w) ? 0f : 1f; break;
-                    case Pattern.DiagonalL: a1 = Odd((u + s) * 0.7071f / w) ? 0f : 1f; break;
-                    case Pattern.DiagonalR: a1 = Odd((u - s) * 0.7071f / w) ? 0f : 1f; break;
+                    case Pattern.DiagonalL: a1 = Odd((u + s) * Diagonal / w) ? 0f : 1f; break;
+                    case Pattern.DiagonalR: a1 = Odd((u - s) * Diagonal / w) ? 0f : 1f; break;
                     case Pattern.Checker: a1 = (Floor(u / w) + Floor(s / w)) % 2 != 0 ? 0f : 1f; break;
-                    case Pattern.TwoTone: a1 = r == 7 ? 0f : 1f; break;   // backpack: tanks / the bands round them
+                    case Pattern.TwoTone: a1 = r == BandsRegion ? 0f : 1f; break;   // backpack: tanks / the bands round them
                     case Pattern.Texture:
                         var t = texs[r];
                         a1 = t == null ? 1f : Textures.Sample(t, s / w, u / w);   // white = colour 1, black = colour 2
@@ -85,7 +92,7 @@ namespace SuitTailor
                     case Pattern.Skeleton: a1 = bones == null ? 1f : bones[i] / 255f; break;   // bones = colour 1
                     default: a1 = 1f; break;
                 }
-                Color32 c = p.Pattern == Pattern.Rainbow ? Rainbow((u - RegionMap.UpMin + s - RegionMap.SideMin) / height * 2f)
+                Color32 c = p.Pattern == Pattern.Rainbow ? Rainbow((u - RegionMap.UpMin + s - RegionMap.SideMin) / height * RainbowTurns)
                           : a1 >= 1f ? p.A : a1 <= 0f ? p.B : Lerp(p.B, p.A, a1);
                 outPx[i] = new Color32(B(c.r * shade), B(c.g * shade), B(c.b * shade), 255);
                 if (glow && p.Glow > 0 && p.GlowOn == GlowOn.Rainbow)
@@ -93,7 +100,7 @@ namespace SuitTailor
                     if (rbGain == null) { rbGain = new float[EmisSize * EmisSize]; rbPhase = new float[EmisSize * EmisSize]; }
                     int e = GlowTexel(i, ef);
                     rbGain[e] += p.Glow;
-                    float ph = (u - RegionMap.UpMin + s - RegionMap.SideMin) / height * 2f;
+                    float ph = (u - RegionMap.UpMin + s - RegionMap.SideMin) / height * RainbowTurns;
                     rbPhase[e] = ph - (float)Math.Floor(ph);   // the same flow as the Rainbow pattern
                 }
                 else if (glow && p.Glow > 0)

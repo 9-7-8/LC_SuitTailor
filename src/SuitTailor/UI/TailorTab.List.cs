@@ -9,6 +9,8 @@ namespace SuitTailor
     /// <summary>The folder list (My suits / Presets) and wearing what's picked.</summary>
     internal partial class TailorTab
     {
+        const float RowPitch = 28f;   // a 26 px row plus the list's 2 px spacing
+
         List<Design> Folder => presets ? Library.Presets : Library.Mine;
 
         void ShowFolder(bool showPresets, bool selectWorn = false, string selectName = null)
@@ -76,7 +78,7 @@ namespace SuitTailor
         {
             if (sel < 0 || scroll == null) return;
             Canvas.ForceUpdateCanvases();
-            float row = 28f, view = ((RectTransform)scroll.viewport).rect.height;
+            float row = RowPitch, view = ((RectTransform)scroll.viewport).rect.height;
             float total = Mathf.Max(listContent.rect.height, rows.Count * row + 6);
             if (total <= view) return;
             float top = 3 + sel * row, y = listContent.anchoredPosition.y;
@@ -97,7 +99,7 @@ namespace SuitTailor
             ScrollToSelected();
             ShowEditor();
             Status("");
-            WearSoon(0.35f);
+            WearSoon(WearAfterPick);
         }
 
         // ------------------------------------------------------------ wearing: whatever is picked (and its edits) is worn

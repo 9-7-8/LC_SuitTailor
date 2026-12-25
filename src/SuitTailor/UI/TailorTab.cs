@@ -28,7 +28,8 @@ namespace SuitTailor
         TextMeshProUGUI glowLabel;
         UiButton glowWhich;
         RectTransform optionSliderRt, patternRow, slotRow;
-        readonly UiButton[] partTabs = new UiButton[7];
+        const int PartTabCount = Design.PartCount + 1;   // the six parts and the visor
+        readonly UiButton[] partTabs = new UiButton[PartTabCount];
         UiButton patternBtn;
         RectTransform dropList;   // the pattern dropdown's open list (null when closed)
         ColorPicker picker;
@@ -60,7 +61,7 @@ namespace SuitTailor
                 var t = screen.Find(n);
                 if (t != null) cosmeticsBits.Add(t.gameObject);
             }
-            display = model != null ? model.GetComponentsInChildren<SkinnedMeshRenderer>(true).Where(r => r.name.StartsWith("LOD")).ToArray() : new SkinnedMeshRenderer[0];
+            display = model != null ? model.GetComponentsInChildren<SkinnedMeshRenderer>(true).Where(r => r.name.StartsWith("LOD")).ToArray() : Array.Empty<SkinnedMeshRenderer>();
             // the game's own suit material if it's loaded (it can glow), else MoreCompany's menu copy. Some mods load
             // their own copies under the same name; with more than one we can't tell which is the game's, so painting
             // waits for the lobby's rack suit to glow (see Painter.TemplateFrom).
@@ -99,7 +100,7 @@ namespace SuitTailor
         internal void ShowForTest(Design d) { draft = d; ShowEditor(); }
 
         /// <summary>Self-test only: edit a preset without saving, look at My suits, come back: the edits must still be
-        /// there (her bug report, 2026-12-04). Leaves the saved designs and the last-picked suit as they were.</summary>
+        /// there. Leaves the saved designs and the last-picked suit as they were.</summary>
         internal string KeepEditsForTest()
         {
             bool lastPresets = Library.LastPresets; string lastName = Library.LastName;
@@ -134,16 +135,15 @@ namespace SuitTailor
         internal static readonly List<(string label, Func<RectTransform, Transform, Action<bool>> build)> Extra = new List<(string, Func<RectTransform, Transform, Action<bool>>)>();
         /// <summary>This screen's add-on tabs: button, panel, and what to call when it's shown or hidden.</summary>
         readonly List<(UiButton btn, RectTransform panel, Action<bool> shown)> extras = new List<(UiButton, RectTransform, Action<bool>)>();
-        int showing = -2;       // -1 = MoreCompany's cosmetics (or the own screen closed), 0 = suits, 1.. = add-on tabs
         int lastTab;            // own screen: the tab to reopen on
         bool cosHidden;
 
         void ShowSuits(bool on) => ShowTab(on ? (own ? lastTab : 0) : -1);
 
+        /// <summary>-1 = MoreCompany's cosmetics (or the own screen closed), 0 = suits, 1.. = add-on tabs.</summary>
         void ShowTab(int t)
         {
             if (t > extras.Count) t = 0;
-            showing = t;
             if (t >= 0) lastTab = t;
             if (t >= 0 && !cosHidden)
             {

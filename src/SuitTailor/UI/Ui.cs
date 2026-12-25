@@ -89,14 +89,6 @@ namespace SuitTailor
             return sides;
         }
 
-        /// <summary>A 2 px orange rule across a panel.</summary>
-        public static Image Rule(Transform parent, float left, float top, float w)
-        {
-            var img = Box(TL("Rule", parent, left, top, w, Line), Orange);
-            img.raycastTarget = false;
-            return img;
-        }
-
         public static TextMeshProUGUI Text(Transform parent, string text, float size, TextAlignmentOptions align = TextAlignmentOptions.Center, Color? col = null)
         {
             var rt = Rect("Text", parent, 0, 0, 0, 0);

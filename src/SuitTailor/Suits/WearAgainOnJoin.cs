@@ -9,8 +9,8 @@ namespace SuitTailor
 {
     /// <summary>Suit Saver (Hexnet) puts your last suit back on when you join, but it looks for the suit once, by name,
     /// right after you connect. A shared suit isn't on the rack yet then: the host hangs it only after the joining player
-    /// has sent their designs. So anyone whose last suit was a shared one came back in the default suit (friends session,
-    /// 2026-12-18). With Suit Saver installed, this remembers the shared suit's design and puts it on once it hangs on
+    /// has sent their designs. So anyone whose last suit was a shared one came back in the default suit.
+    /// With Suit Saver installed, this remembers the shared suit's design and puts it on once it hangs on
     /// the rack. Choosing any suit by hand ends the wait. Without Suit Saver it does nothing: the game itself doesn't
     /// keep suits between lobbies.</summary>
     internal static class WearAgainOnJoin
@@ -19,6 +19,7 @@ namespace SuitTailor
         const float WaitSeconds = 120f;     // after the local player is in the ship
         const float SettleSeconds = 10f;    // the host's "everyone's suits" message can still arrive and undo it
         const int MaxTries = 5;
+        const float TryEvery = 0.5f;
 
         static bool Wanted => Chainloader.PluginInfos.ContainsKey(SuitSaverGuid);
 
@@ -45,7 +46,7 @@ namespace SuitTailor
         {
             if (pending == null || Time.realtimeSinceStartup < nextTry) return;
             float now = Time.realtimeSinceStartup;
-            nextTry = now + 0.5f;
+            nextTry = now + TryEvery;
             var p = GameNetworkManager.Instance?.localPlayerController;
             if (p == null || !p.isPlayerControlled || StartOfRound.Instance == null) return;
             if (giveUp == 0f) giveUp = now + WaitSeconds;

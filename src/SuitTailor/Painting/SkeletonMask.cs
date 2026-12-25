@@ -41,6 +41,7 @@ namespace SuitTailor
                 {
                     gz.CopyTo(ms);
                     var b = ms.ToArray();
+                    // "STK1", size (2 bytes), size x size mask bytes
                     if (b[0] != 'S' || b[1] != 'T' || b[2] != 'K' || b[3] != '1') throw new Exception("bad header");
                     int size = BitConverter.ToUInt16(b, 4);
                     if (size != RegionMap.Size) throw new Exception($"size {size}, expected {RegionMap.Size}");

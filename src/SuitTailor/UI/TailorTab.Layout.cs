@@ -38,7 +38,7 @@ namespace SuitTailor
             // left: folders and the list
             folderMine = Ui.Button(Ui.TL("Mine", panel, 10, 10, 82, 30), "My suits", () => SwitchFolder(false), 14);
             folderPresets = Ui.Button(Ui.TL("Presets", panel, 98, 10, 82, 30), "Presets", () => SwitchFolder(true), 14);
-            var sr = Ui.ScrollList(Ui.TL("List", panel, 10, 46, 152, 384), Ui.Field, 152, 28f * 3, out listContent);
+            var sr = Ui.ScrollList(Ui.TL("List", panel, 10, 46, 152, 384), Ui.Field, 152, RowPitch * 3, out listContent);
             panel.gameObject.AddComponent<ArrowKeys>().Step = d => { if (sel >= 0) Select(Mathf.Clamp(sel + d, 0, Folder.Count - 1)); };
             var ticker = panel.gameObject.AddComponent<Ticker>();
             ticker.Tick = Tick;
@@ -58,12 +58,11 @@ namespace SuitTailor
             status = Ui.Text(Ui.TL("Status", panel, X, 80, 398, 22), "", 13, TextAlignmentOptions.Left);
 
             // parts
-            for (int i = 0; i < 7; i++)
+            for (int i = 0; i < PartTabCount; i++)
             {
                 int k = i;
-                partTabs[i] = Ui.Button(Ui.TL("Part" + i, panel, X + i * 57, 106, 53, 30), PartLabels[i], () => { part = k; slot = 0; ShowEditor(); }, i == 5 ? 10 : 12);
+                partTabs[i] = Ui.Button(Ui.TL("Part" + i, panel, X + i * 57, 106, 53, 30), PartLabels[i], () => { part = k; slot = 0; ShowEditor(); }, i == Design.Gear ? 10 : 12);   // "Gloves & boots" takes two lines
             }
-            // patterns
             // pattern: a dropdown (solid, stripes, checks, then every texture in the textures folder)
             patternRow = Ui.TL("Patterns", panel, X, 144, 398, 30);
             patternBtn = Ui.Button(Ui.TL("Pattern", patternRow, 0, 0, 260, 30), "", ToggleDropdown, 13);

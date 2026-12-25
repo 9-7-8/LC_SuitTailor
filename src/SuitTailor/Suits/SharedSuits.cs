@@ -38,6 +38,9 @@ namespace SuitTailor
         const float WatchEvery = 0.25f;     // how often the slots are checked for being needed
         const float RackEvery = 1f;         // how often the rack's suits are looked up again
         const float UnpaintAfter = 45f;     // in orbit: seconds a slot goes unneeded before its paint is given back
+        const float OrphanCheckEvery = 3f;  // host: how often slots kept only because someone wore them are looked at again
+        // where the game itself hangs a rack suit (StartOfRound.SpawnUnlockable); More Suits then lines the rack up
+        static readonly Vector3 RackOffset = new Vector3(-2.45f, 2.75f, -8.41f), RackTurn = new Vector3(0f, 90f, 0f);
 
         /// <summary>Asked: its paint was asked for (Mat arrives a moment later). Needed: when it was last seen or worn.</summary>
         class Slot { public ulong Owner; public string Code; public Design Design; public bool Asked; public Material Mat; public float Needed; }
@@ -49,7 +52,7 @@ namespace SuitTailor
         public static List<string> ExtraForTest;   // the self-test "saves" a suit without touching designs.json
 #endif
         static float nextCheck, nextWatch, rackAt;
-        static UnlockableSuit[] rack = new UnlockableSuit[0];
+        static UnlockableSuit[] rack = Array.Empty<UnlockableSuit>();
         static bool warnedFull;
 
         static NetworkManager NM => NetworkManager.Singleton;
@@ -225,7 +228,7 @@ namespace SuitTailor
             no.Spawn();
             spawned[id] = no;
             var ap = go.GetComponent<AutoParentToShip>();
-            if (ap != null) { ap.overrideOffset = true; ap.positionOffset = new Vector3(-2.45f, 2.75f, -8.41f); ap.rotationOffset = new Vector3(0f, 90f, 0f); }
+            if (ap != null) { ap.overrideOffset = true; ap.positionOffset = RackOffset; ap.rotationOffset = RackTurn; }
         }
 
         static void TakeDown(int id)
@@ -256,7 +259,7 @@ namespace SuitTailor
             if (FirstSlot < 0) return;
             Watch();
             if (!IsHost || Time.realtimeSinceStartup < nextCheck) return;
-            nextCheck = Time.realtimeSinceStartup + 3f;
+            nextCheck = Time.realtimeSinceStartup + OrphanCheckEvery;
             var connected = new HashSet<ulong>(NM.ConnectedClientsIds);
             bool orphan = slots.Values.Any(s => !connected.Contains(s.Owner) || !offered.TryGetValue(s.Owner, out var l) || !l.Contains(s.Code) || !Settings.SavedSuitsOnRack.Value);
             if (orphan) Arrange();
@@ -377,8 +380,7 @@ namespace SuitTailor
             foreach (var p in sor.allPlayerScripts)
             {
                 if (p == null || p.currentSuitID != id) continue;
-                foreach (var r in new[] { p.thisPlayerModel, p.thisPlayerModelLOD1, p.thisPlayerModelLOD2, p.thisPlayerModelArms })
-                    if (r != null) r.sharedMaterial = m;
+                Suits.SetPlayerMaterial(p, m);
             }
         }
     }

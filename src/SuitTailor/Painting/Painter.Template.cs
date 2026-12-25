@@ -9,8 +9,11 @@ namespace SuitTailor
     /// once as the starting point for painting.</summary>
     internal static partial class Painter
     {
+        const float MinReferenceBrightness = 0.02f;       // keeps the shade (a division by it) finite on a black region
+        const float DefaultReferenceBrightness = 0.5f;    // a region with no texels
+
         static Color32[] basePx;
-        static float[] refL = new float[Regions];
+        static readonly float[] refL = new float[Regions];   // each region's median brightness in the vanilla suit
         static Material template;
         static bool templateIsGame;   // the game's own suit material (MoreCompany's menu copy can't glow: its shader lacks the variants)
         static TemplateFrom templateFrom;
@@ -18,7 +21,7 @@ namespace SuitTailor
         /// <summary>Where a template came from, least to most sure it's the game's own suit material. Several mods
         /// (Crest, Outpost 31, FNAF Moon, Wesley's Enemy Variants, Blood Witch, Lategame Upgrades...) ship their own
         /// copy called DefaultPlayerSuit in their asset bundles, with their own copy of the shader that lacks the glow
-        /// variant: painting onto one of those turns a glowing suit all white (her friends session, 2026-12-04).</summary>
+        /// variant: painting onto one of those turns a glowing suit all white.</summary>
         public enum TemplateFrom
         {
             MenuModel,     // MoreCompany's or our preview model's material: can't glow
@@ -47,7 +50,7 @@ namespace SuitTailor
                 if (Rank(from) > Rank(templateFrom) || (from == TemplateFrom.Rack && m != template)) UseGameTemplate(m, from);
                 return;
             }
-            var tex = (m.HasProperty("_BaseColorMap") ? m.GetTexture("_BaseColorMap") : null) ?? m.mainTexture;
+            var tex = (m.HasProperty(BaseColorMap) ? m.GetTexture(BaseColorMap) : null) ?? m.mainTexture;
             if (tex == null) return;
             RegionMap.EnsureLoaded();
             var rt = RenderTexture.GetTemporary(Size, Size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
@@ -70,7 +73,7 @@ namespace SuitTailor
             for (int r = 1; r < Regions; r++)
             {
                 per[r].Sort();
-                refL[r] = per[r].Count > 0 ? Math.Max(per[r][per[r].Count / 2], 0.02f) : 0.5f;
+                refL[r] = per[r].Count > 0 ? Math.Max(per[r][per[r].Count / 2], MinReferenceBrightness) : DefaultReferenceBrightness;
             }
             template = m;
             templateFrom = from;

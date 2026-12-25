@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using GameNetcodeStuff;
 using UnityEngine;
@@ -31,6 +32,23 @@ namespace SuitTailor
             Plugin.Log.LogInfo($"[ST] Tailored Suit registered as unlockable #{SuitIndex}");
         }
 
+        /// <summary>Puts a suit material on a player's body: the three detail levels and the first-person arms.</summary>
+        internal static void SetPlayerMaterial(PlayerControllerB p, Material m)
+        {
+            if (p.thisPlayerModel != null) p.thisPlayerModel.sharedMaterial = m;
+            if (p.thisPlayerModelLOD1 != null) p.thisPlayerModelLOD1.sharedMaterial = m;
+            if (p.thisPlayerModelLOD2 != null) p.thisPlayerModelLOD2.sharedMaterial = m;
+            if (p.thisPlayerModelArms != null) p.thisPlayerModelArms.sharedMaterial = m;
+        }
+
+        /// <summary>Puts a suit material on a Masked's three detail levels.</summary>
+        static void SetMaskedMaterial(MaskedPlayerEnemy masked, Material m)
+        {
+            if (masked.rendererLOD0 != null) masked.rendererLOD0.sharedMaterial = m;
+            if (masked.rendererLOD1 != null) masked.rendererLOD1.sharedMaterial = m;
+            if (masked.rendererLOD2 != null) masked.rendererLOD2.sharedMaterial = m;
+        }
+
         public static Design DesignFor(PlayerControllerB p)
         {
             if (p == null) return null;
@@ -48,8 +66,7 @@ namespace SuitTailor
             Painter.Request(d, m =>
             {
                 if (p == null || p.currentSuitID != SuitIndex) return;
-                foreach (var r in new[] { p.thisPlayerModel, p.thisPlayerModelLOD1, p.thisPlayerModelLOD2, p.thisPlayerModelArms })
-                    if (r != null) r.sharedMaterial = m;
+                SetPlayerMaterial(p, m);
                 if (p.deadBody != null) PaintBody(p.deadBody, m);
                 RepaintMasksOf(p);
             });
@@ -83,7 +100,7 @@ namespace SuitTailor
         // Masked in the Tailored Suit: which suit each was last given, and which player's paint that was meant for. A
         // paint job finishing late only counts if it is still the latest one for that Masked.
         class MaskedLook { public int Suit; public PlayerControllerB For; public int Job; }
-        static readonly System.Collections.Generic.Dictionary<MaskedPlayerEnemy, MaskedLook> masks = new System.Collections.Generic.Dictionary<MaskedPlayerEnemy, MaskedLook>();
+        static readonly Dictionary<MaskedPlayerEnemy, MaskedLook> masks = new Dictionary<MaskedPlayerEnemy, MaskedLook>();
         static int jobs;
 
         /// <summary>The game's SetSuit was called on a Masked (MaskedSuitPatch).</summary>
@@ -121,8 +138,7 @@ namespace SuitTailor
             void Wear(Material m)
             {
                 if (masked == null || m == null || look.Job != job || masked.mimickingPlayer != p) return;
-                foreach (var r in new[] { masked.rendererLOD0, masked.rendererLOD1, masked.rendererLOD2 })
-                    if (r != null) r.sharedMaterial = m;
+                SetMaskedMaterial(masked, m);
             }
             // the player in the same suit already wears their painted suit: that's exactly what to copy
             var own = p.thisPlayerModel != null ? p.thisPlayerModel.sharedMaterial : null;
@@ -139,8 +155,7 @@ namespace SuitTailor
             foreach (var kv in masks.Where(k => k.Key != null && k.Value.Suit == suitId).ToList())
             {
                 kv.Value.Job = ++jobs;
-                foreach (var r in new[] { kv.Key.rendererLOD0, kv.Key.rendererLOD1, kv.Key.rendererLOD2 })
-                    if (r != null) r.sharedMaterial = m;
+                SetMaskedMaterial(kv.Key, m);
             }
         }
 

@@ -18,6 +18,8 @@ namespace SuitTailor
         static bool IsHost => NM != null && NM.IsServer;
         static bool hooked;
         internal const int MaxCode = 320;   // 0.5.1 and older take at most 200
+        const int WriterHeadroom = 16;      // on top of the string itself (its length prefix)
+        const int MaxMessageBytes = 1 << 16;
 
         public static void Init()
         {
@@ -115,7 +117,7 @@ namespace SuitTailor
         /// <summary>Sends one named message with a string payload to one client.</summary>
         internal static void Send(string name, ulong to, string payload)
         {
-            using (var w = new FastBufferWriter(FastBufferWriter.GetWriteSize(payload) + 16, Allocator.Temp, 1 << 16))
+            using (var w = new FastBufferWriter(FastBufferWriter.GetWriteSize(payload) + WriterHeadroom, Allocator.Temp, MaxMessageBytes))
             {
                 w.WriteValueSafe(payload);
                 NM.CustomMessagingManager.SendNamedMessage(name, to, w, NetworkDelivery.ReliableFragmentedSequenced);

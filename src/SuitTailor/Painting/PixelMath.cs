@@ -21,10 +21,13 @@ namespace SuitTailor
         public static byte B(float x) => (byte)(x < 0 ? 0 : x > 255 ? 255 : x + 0.5f);
         public static byte Mix(byte o, float t, float a) => B(o * (1 - a) + t * a);
 
+        const float RainbowSaturation = 0.85f;
+
+        /// <summary>The rainbow's colour at h (any number; it repeats every 1).</summary>
         public static Color32 Rainbow(float h)
         {
             h -= (float)Math.Floor(h);
-            Color c = Color.HSVToRGB(h, 0.85f, 1f);
+            Color c = Color.HSVToRGB(h, RainbowSaturation, 1f);
             return c;
         }
     }

@@ -170,8 +170,9 @@ namespace SuitTailor
         /// another mod's list (a hash of the whole look, so two designs with the same shirt still differ).</summary>
         static string ShortId(string key)
         {
-            uint h = 2166136261;
-            foreach (char c in key) h = (h ^ c) * 16777619;
+            const uint FnvOffset = 2166136261, FnvPrime = 16777619;   // FNV-1a, 32 bits
+            uint h = FnvOffset;
+            foreach (char c in key) h = (h ^ c) * FnvPrime;
             return h.ToString("x8");
         }
 

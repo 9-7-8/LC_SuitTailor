@@ -60,7 +60,7 @@ namespace SuitTailor
             bool wasOpen;
             void Update()
             {
-                bool open = QuickMenuManager_IsOpen();
+                bool open = QuickMenuIsOpen();
                 if (open == wasOpen) return;
                 wasOpen = open;
                 QuickMenuToggled(open);
@@ -107,7 +107,7 @@ namespace SuitTailor
                 var raw = Ui.Rect("Image", view, 0f, 0f, 356f, 466f).gameObject.AddComponent<RawImage>();
                 preview = PreviewModel.Create(raw, 356, 466);
                 Ui.Text(Ui.TL("Hint", view, 8, 444, 344, 20), "Drag to turn", 12, TextAlignmentOptions.Center);
-                var close = Ui.Button(Ui.Rect("SuitTailorClose", s, 450f, 225f, 40f, 34f), "X", () => Show(false), 18);
+                Ui.Button(Ui.Rect("SuitTailorClose", s, 450f, 225f, 40f, 34f), "X", () => Show(false), 18);
                 tab = TailorTab.AttachOwn(s, preview?.Model);
                 screen.SetActive(false);
                 Plugin.Log.LogInfo($"[ST] own suit button and screen built ({(game ? "quick menu" : "main menu")}); preview model: {(preview?.Model != null ? "yes" : "none")}");
@@ -121,11 +121,11 @@ namespace SuitTailor
             screen.SetActive(open);
             preview?.SetActive(open);
             tab?.Opened(open);
-            if (inGame) button.SetActive(!open && QuickMenuManager_IsOpen());
+            if (inGame) button.SetActive(!open && QuickMenuIsOpen());
             else button.SetActive(!open);
         }
 
-        static bool QuickMenuManager_IsOpen()
+        static bool QuickMenuIsOpen()
         {
             var q = GameNetworkManager.Instance?.localPlayerController?.quickMenuManager;
             return q != null && q.isMenuOpen;
@@ -146,7 +146,7 @@ namespace SuitTailor
             using (var m = new MemoryStream())
             {
                 s.CopyTo(m);
-                var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false) { name = "SuitTailor button" };
                 tex.LoadImage(m.ToArray());
                 tex.wrapMode = TextureWrapMode.Clamp;
                 buttonSprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
@@ -155,6 +155,7 @@ namespace SuitTailor
         }
     }
 
+    /// <summary>The main menu has loaded: without MoreCompany, this is where Suit Tailor's own button goes on it.</summary>
     [HarmonyPatch(typeof(MenuManager), "Start")]
     internal static class OwnMenuMainMenuPatch
     {
@@ -165,6 +166,7 @@ namespace SuitTailor
         }
     }
 
+    /// <summary>A lobby's quick menu exists: without MoreCompany, this is where Suit Tailor's own button goes on the HUD.</summary>
     [HarmonyPatch(typeof(QuickMenuManager), "Start")]
     internal static class OwnMenuQuickMenuPatch
     {

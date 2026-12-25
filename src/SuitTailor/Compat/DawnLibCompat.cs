@@ -9,7 +9,7 @@ namespace SuitTailor
     /// <summary>DawnLib is optional. When it takes stock of the ship's unlockables (its own StartOfRound.Start prefix,
     /// which runs after ours), any it doesn't know and that aren't unlocked and have no shop entry get the warning
     /// "Unlockable Shared suit N has no shop selection node and is not already unlocked" (64 of them, one per shared-suit
-    /// slot). So the slots are registered with DawnLib first, under Suit Tailor's own keys (her call, 2026-12-04). Only the
+    /// slot). So the slots are registered with DawnLib first, under Suit Tailor's own keys. Only the
     /// NoInlining method mentions DawnLib's types, and it only runs when DawnLib is installed.</summary>
     internal static class DawnLibCompat
     {
@@ -48,7 +48,7 @@ namespace SuitTailor
 
         /// <summary>A named method made into a delegate with `new`, never a lambda or a bare method group: those are cached
         /// in a static field of a hidden class, typed with DawnLib's builder. Without DawnLib that field's type can't load,
-        /// and Unity's input system, which looks at every type in every mod, then failed to start (2026-12-05 run).</summary>
+        /// and Unity's input system, which looks at every type in every mod, then fails to start.</summary>
         [MethodImpl(MethodImplOptions.NoInlining)]
         static void Free(UnlockableInfoBuilder b) => b.SetCost(0);
     }

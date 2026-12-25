@@ -14,6 +14,7 @@ namespace SuitTailor
     internal class PreviewModel : MonoBehaviour, IDragHandler
     {
         static readonly Vector3 Place = new Vector3(0f, -2400f, 0f);
+        const float TurnPerPixel = 0.5f;   // degrees the model turns for each pixel dragged
         GameObject stage;
         Camera cam;
         RenderTexture rt;
@@ -121,7 +122,7 @@ namespace SuitTailor
 
         public void OnDrag(PointerEventData e)
         {
-            turn -= e.delta.x * 0.5f;
+            turn -= e.delta.x * TurnPerPixel;
             if (Model != null) Model.localRotation = Quaternion.Euler(0f, turn, 0f);
         }
 

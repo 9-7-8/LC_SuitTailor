@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace SuitTailor
 {
-    /// <summary>Custom textures for everyone in the lobby (0.6.0). A design sent over the network names each custom
+    /// <summary>Custom textures for everyone in the lobby. A design sent over the network names each custom
     /// texture by an id made from its pixels ("~" + 16 characters of a SHA-256 hash), never by its file name. Whoever
     /// paints a design with an id it doesn't have asks for it: clients ask the host, the host sends it if it has it,
     /// and otherwise asks the player whose design uses it, then passes it on. What's sent is only the texture's grey
@@ -22,7 +22,10 @@ namespace SuitTailor
     internal static class TexShare
     {
         public const char Mark = '~';
-        const int IdChars = 16;   // 12 bytes of the hash, base64url
+        const int IdBytes = 12;   // of the SHA-256 hash
+        const int IdChars = 16;   // those bytes in base64url
+        const int DiskHeader = 12;   // a cache file: "STX1", width, height (4 bytes each), then the deflated grey levels
+        const float RetryEvery = 2f;   // how often the unanswered requests are looked at
         const string MWant = "SuitTailor.TexWant", MPart = "SuitTailor.TexPart";
         const int Chunk = 4096, ChunksPerFrame = 4, HardSide = 1024, MaxInMemory = 128, MaxOnDisk = 200, MaxTries = 3;
         const float AskAgainAfter = 20f;
@@ -70,8 +73,8 @@ namespace SuitTailor
                 var head = new byte[] { (byte)w, (byte)(w >> 8), (byte)h, (byte)(h >> 8) };
                 sha.TransformBlock(head, 0, head.Length, null, 0);
                 sha.TransformFinalBlock(grey, 0, grey.Length);
-                var b = new byte[12];
-                Array.Copy(sha.Hash, b, 12);
+                var b = new byte[IdBytes];
+                Array.Copy(sha.Hash, b, IdBytes);
                 return Mark + Convert.ToBase64String(b).Replace('+', '-').Replace('/', '_');
             }
         }
@@ -249,7 +252,7 @@ namespace SuitTailor
                 budget--;
             }
             if (Time.unscaledTime < nextRetry || asked.Count == 0) return;
-            nextRetry = Time.unscaledTime + 2f;
+            nextRetry = Time.unscaledTime + RetryEvery;
             foreach (var kv in asked.ToList())
             {
                 if (Has(kv.Key) || kv.Value.Tries >= MaxTries) continue;
@@ -299,7 +302,7 @@ namespace SuitTailor
             if (grey == null || grey.Length != w * h || MakeId(w, h, grey) != id)
             {
                 Plugin.Log.LogWarning($"[ST] texture {id} didn't match its id; dropped");
-                if (fromDisk) try { File.Delete(DiskPath(id)); } catch { }
+                if (fromDisk) try { File.Delete(DiskPath(id)); } catch { }   // still there: it's only read and refused again next time
                 return false;
             }
             var paintGrey = Fit(grey, w, h, Settings.MaxTextureSide.Value, out int pw, out int ph);
@@ -335,11 +338,11 @@ namespace SuitTailor
                 var path = DiskPath(id);
                 if (!File.Exists(path)) return false;
                 var b = File.ReadAllBytes(path);
-                if (b.Length < 12 || b[0] != 'S' || b[1] != 'T' || b[2] != 'X' || b[3] != '1') return false;
+                if (b.Length < DiskHeader || b[0] != 'S' || b[1] != 'T' || b[2] != 'X' || b[3] != '1') return false;
                 int w = BitConverter.ToInt32(b, 4), h = BitConverter.ToInt32(b, 8);
                 if (w < 1 || h < 1 || w > HardSide || h > HardSide) return false;
-                var blob = new byte[b.Length - 12];
-                Array.Copy(b, 12, blob, 0, blob.Length);
+                var blob = new byte[b.Length - DiskHeader];
+                Array.Copy(b, DiskHeader, blob, 0, blob.Length);
                 File.SetLastWriteTimeUtc(path, DateTime.UtcNow);
                 return Accept(id, w, h, blob, true);
             }
@@ -412,7 +415,7 @@ namespace SuitTailor
                     return o;
                 }
             }
-            catch { return null; }
+            catch { return null; }   // not deflate data: the caller drops the texture and says so
         }
     }
 }

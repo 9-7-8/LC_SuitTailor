@@ -189,15 +189,14 @@ namespace SuitTailor
                 int x = i % RegionMap.Size, y = i / RegionMap.Size;
                 var e = emis[(y / f) * es + x / f];
                 float v = (e.r + e.g + e.b) / 3f;
-                byte m = SkeletonMask.Bone[i];
                 // only texels whose whole glow block is one kind (bone or not)
                 bool allBone = true, noBone = true;
                 for (int dy = 0; dy < f; dy++) for (int dx = 0; dx < f; dx++)
-                {
-                    int j = (y / f * f + dy) * RegionMap.Size + x / f * f + dx;
-                    if (RegionMap.Region[j] != 1 || SkeletonMask.Bone[j] < 250) allBone = false;
-                    if (RegionMap.Region[j] != 1 || SkeletonMask.Bone[j] > 0) noBone = false;
-                }
+                    {
+                        int j = (y / f * f + dy) * RegionMap.Size + x / f * f + dx;
+                        if (RegionMap.Region[j] != 1 || SkeletonMask.Bone[j] < 250) allBone = false;
+                        if (RegionMap.Region[j] != 1 || SkeletonMask.Bone[j] > 0) noBone = false;
+                    }
                 if (allBone) { sb += v; nb++; } else if (noBone) { ss += v; ns++; }
             }
             bone = nb > 0 ? (float)(sb / nb) : -1; suit = ns > 0 ? (float)(ss / ns) : -1;

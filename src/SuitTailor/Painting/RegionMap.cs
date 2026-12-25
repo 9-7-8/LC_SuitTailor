@@ -31,6 +31,8 @@ namespace SuitTailor
             {
                 gz.CopyTo(ms);
                 var b = ms.ToArray();
+                // "STR1", size (2 bytes), UpMin, UpMax, SideMin, SideMax (4 bytes each), size x size region bytes,
+                // then (up, side) as two 2-byte numbers for each texel whose region isn't 0
                 if (b[0] != 'S' || b[1] != 'T' || b[2] != 'R' || b[3] != '1') throw new Exception("regions.bin: bad header");
                 int size = BitConverter.ToUInt16(b, 4);
                 if (size != Size) throw new Exception($"regions.bin is {size}, expected {Size}");

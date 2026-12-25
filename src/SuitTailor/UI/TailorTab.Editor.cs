@@ -5,6 +5,10 @@ namespace SuitTailor
     /// <summary>The part editor: part tabs, colour slots, pattern, stripe size / visor tint, glow.</summary>
     internal partial class TailorTab
     {
+        const int MaxCount = 60;            // the most stripes or tiles the slider gives (the fewest: Part.MinCount)
+        const byte TextureStartCount = 10;  // tiles start bigger than stripes
+        const float WearAfterEdit = 1f, WearAfterPick = 0.35f;   // seconds before an edit, or a newly picked suit, is worn
+
         Part CurrentPart => part < Visor ? (part == Design.Pants && draft.PantsMatch ? draft.Parts[Design.Shirt] : draft.Parts[part]) : null;
 
         void ShowEditor()
@@ -16,7 +20,7 @@ namespace SuitTailor
             saveBtn.Label.fontSize = srcPresets || srcSel < 0 ? 12 : 14;
             deleteBtn.Button.interactable = !presets && sel >= 0;
             deleteBtn.Paint();   // dims to 40% when it can't be used
-            for (int i = 0; i < 7; i++) Ui.SetOn(partTabs[i], i == part);
+            for (int i = 0; i < PartTabCount; i++) Ui.SetOn(partTabs[i], i == part);
 
             bool visor = part == Visor, pantsLinked = part == Design.Pants && draft.PantsMatch;
             var p = CurrentPart;
@@ -37,7 +41,7 @@ namespace SuitTailor
             if (p != null) swatchB.color = p.B;
 
             // option row
-            matchBtn.Button.gameObject.SetActive(part == 1);
+            matchBtn.Button.gameObject.SetActive(part == Design.Pants);
             matchBtn.Label.text = "Same as shirt: " + (draft.PantsMatch ? "Yes" : "No");
             Ui.SetOn(matchBtn, draft.PantsMatch);
             bool stripes = !visor && !pantsLinked && p != null && (p.Pattern >= Pattern.Vertical && p.Pattern <= Pattern.Checker || p.Pattern == Pattern.Texture);
@@ -53,8 +57,8 @@ namespace SuitTailor
             else if (stripes)
             {
                 optionLabel.text = p.Pattern == Pattern.Texture ? "Texture size" : "Stripe size";
-                optionSlider.wholeNumbers = true; optionSlider.minValue = 2; optionSlider.maxValue = 60;
-                optionSlider.value = 62 - p.Count;   // right = bigger
+                optionSlider.wholeNumbers = true; optionSlider.minValue = Part.MinCount; optionSlider.maxValue = MaxCount;
+                optionSlider.value = Part.MinCount + MaxCount - p.Count;   // right = bigger
             }
             if (!pantsLinked) picker.Set(visor ? draft.Visor : slot == 0 ? p.A : p.B);
             glowLabel.gameObject.SetActive(!pantsLinked);
@@ -73,7 +77,7 @@ namespace SuitTailor
             dirty = true;
             if (!srcPresets && srcSel >= 0) saveBtn.Label.text = "Save*";
             Painter.Preview(draft, ShowOnModel);
-            WearSoon(1f);   // you wear your edits too, a moment after you stop changing things
+            WearSoon(WearAfterEdit);   // you wear your edits too, a moment after you stop changing things
         }
 
         /// <summary>The "which colour glows" button: only for parts with two colours, once they glow.</summary>
@@ -118,8 +122,8 @@ namespace SuitTailor
         {
             var p = CurrentPart;
             if (p == null) return;
-            if (pat == Pattern.Texture && p.Pattern != Pattern.Texture) p.Count = 10;   // tiles start bigger than stripes
-            else if (pat >= Pattern.Vertical && pat <= Pattern.Checker && p.Pattern == Pattern.Texture) p.Count = 28;
+            if (pat == Pattern.Texture && p.Pattern != Pattern.Texture) p.Count = TextureStartCount;
+            else if (pat >= Pattern.Vertical && pat <= Pattern.Checker && p.Pattern == Pattern.Texture) p.Count = Part.DefaultCount;
             p.Pattern = pat;
             p.Tex = pat == Pattern.Texture ? tex : "";
             Dirty(); ShowEditor();
@@ -157,7 +161,7 @@ namespace SuitTailor
         {
             if (quiet || draft == null) return;
             if (part == Visor) { draft.VisorAlpha = v; optionLabel.text = $"Tint {Mathf.RoundToInt(v * 100)}%"; }
-            else { var p = CurrentPart; if (p == null) return; p.Count = (byte)Mathf.Clamp(62 - Mathf.RoundToInt(v), 2, 60); }
+            else { var p = CurrentPart; if (p == null) return; p.Count = (byte)Mathf.Clamp(Part.MinCount + MaxCount - Mathf.RoundToInt(v), Part.MinCount, MaxCount); }
             Dirty();
         }
     }

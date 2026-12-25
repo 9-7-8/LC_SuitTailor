@@ -4,7 +4,7 @@ using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
 
-// Armor Tailor (our add-on, 2026-12-10) reuses the designer's parts, colour picker and pattern painting.
+// Armor Tailor (our add-on) reuses the designer's parts, colour picker and pattern painting.
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ArmorTailor")]
 
 namespace SuitTailor
@@ -16,7 +16,7 @@ namespace SuitTailor
     [BepInDependency(DawnLibCompat.Guid, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.6.1";
+        public const string Guid = "nine78.suittailor", Name = "Suit Tailor", Version = "0.6.2";
         internal static ManualLogSource Log;
 
         void Awake()

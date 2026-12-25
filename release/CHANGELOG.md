@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.2
+- Code clean-up; no change in behaviour.
+
 ## 0.6.1
 - **Much less memory with many saved suits.** A saved suit on the rack is now painted when its rack page is showing or someone wears it, not the moment it's shared. Before, every player's saved suits were all painted on every computer and kept for the whole lobby: about 110 MB for 20 suits, 360 MB for a full rack of 64. In orbit, suits nobody has worn or looked at for 45 seconds give their paint back. A suit you see for the first time can show the plain suit for a moment while it's painted. Setting `PaintRackSuitsWhenSeen` (on) turns this off.
 - Joining a lobby with many shared suits no longer paints them all at once: two at a time, one finished suit a frame.
